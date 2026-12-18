@@ -108,6 +108,31 @@ class RecitationPlaybackServiceTest {
         } finally { main { binder.stop() }; scenario.close(); file.delete() }
     }
 
+    @Test fun sustainedBackgroundSampleAdvancesAndStopsCleanly() {
+        val scenario = ActivityScenario.launch(MainActivity::class.java)
+        val (catalog, assets, file) = fixture(90000)
+        val binder = start(scenario)
+        try {
+            main { binder.load(catalog, assets) }
+            await("Ready") { binder.snapshot().phase == LocalRecitationQueue.Phase.READY }
+            main { binder.play() }
+            await("Playing") { binder.snapshot().phase == LocalRecitationQueue.Phase.PLAYING }
+            scenario.moveToState(Lifecycle.State.CREATED)
+            var last = binder.snapshot().playback!!.positionMs
+            repeat(6) {
+                Thread.sleep(10000)
+                val state = binder.snapshot()
+                assertEquals(LocalRecitationQueue.Phase.PLAYING, state.phase)
+                assertNotNull(notification())
+                val current = state.playback!!.positionMs
+                assertTrue("Position stalled", current > last)
+                last = current
+            }
+            main { binder.stop() }
+            await("Notification removed") { notification() == null }
+        } finally { main { binder.stop() }; scenario.close(); file.delete() }
+    }
+
     @Test fun finiteRangeCompletionStopsServiceAndReleasesNotification() {
         val scenario = ActivityScenario.launch(MainActivity::class.java)
         val (catalog, assets, file) = fixture(400)

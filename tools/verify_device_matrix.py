@@ -49,10 +49,16 @@ def profile(archive, source):
             require(len(count) == 1 and not re.search('FAILURES!!!|shortMsg=|INSTRUMENTATION_FAILED', log),
                     'Unsuccessful instrumentation')
             counts.append(int(count[0]))
+        benchmark = None
+        if 'history-benchmark.json' in z.namelist():
+            benchmark = json.loads(read('history-benchmark.json'))
+            require(benchmark['rows'] == 20 and benchmark['samples'] == 5 and
+                    all(type(benchmark[k]) is int and benchmark[k] > 0 for k in ('scan_ns','snapshot_ns')),
+                    'Invalid sparse-history probe')
         technical = json.loads(read('native-asr-technical.json'))
         require(technical['native_inference_completed'] is True and technical['real_speech_samples'] == 0
                 and technical['asr_accuracy_evaluated'] is False, 'Unexpected inference evidence')
-        return dict(api=identity[0], display=identity[1], screenshots=total, executions=counts,
+        return dict(api=identity[0], display=identity[1], screenshots=total, executions=counts, history=benchmark,
                     archive_sha256=hashlib.sha256(Path(archive).read_bytes()).hexdigest(),
                     worker={k:v for k,v in technical.items() if k.startswith('worker_') or k=='abstained'})
 

@@ -67,6 +67,7 @@ if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|shortMsg=' ui-proof/instrumentat
 for page in home introduction english-guide follow-up cohorts regions questions matches content-notes country reader today exercises chapters search practice recall similar insights reverse alias short-practice study-goal focus audio-storage calendar coverage settings privacy sources teachers help about reciters recitation-range partitions range private-audio asr asr-microphone agenda agenda-filters saved-places appearance-settings reader-light reader-dark navigation notebook-date-picker notebook-time-picker library-playback library-paused asr-draft-review; do
   adb exec-out run-as com.nexvary.hifzai cat "files/hifz-$page.png" > "ui-proof/hifz-$page.png"
 done
+adb exec-out run-as com.nexvary.hifzai cat files/history-benchmark.json > ui-proof/history-benchmark.json
 adb exec-out run-as com.nexvary.hifzai cat files/hifz-native-asr.json > ui-proof/native-asr-technical.json
 cat ui-proof/native-asr-technical.json; echo
 adb exec-out run-as com.nexvary.hifzai cat files/hifz-asr-microphone.json > ui-proof/asr-microphone-privacy.json

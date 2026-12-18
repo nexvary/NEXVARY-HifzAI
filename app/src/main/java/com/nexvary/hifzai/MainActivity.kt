@@ -327,7 +327,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     val verse = verses[index]
     val currentCard = cards[verse.id] ?: ReviewCard(verse.id)
     val fingerprint = memories[verse.id] ?: MemoryFingerprint(verse.id)
-    val currentHistory = store.history(verse.id)
+    val currentHistory = remember(store, verse.id, fingerprint) { store.history(verse.id) }
     val recommendation = LearningTrends.recentRecommendation(currentHistory, today)
         ?: MemoryCoach.recommend(currentCard, fingerprint)
     val cardSnapshot = cards.toMap()
@@ -1001,9 +1001,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     LaunchedEffect(attempts, store, corpus, today) {
                         observations = withContext(Dispatchers.IO) {
-                            val log = corpus.verses.mapNotNull { v ->
-                                store.history(v.id).takeIf { it.isNotEmpty() }?.let { v.id to it }
-                            }.toMap()
+                            val log = store.retainedHistories(corpus)
                             log.values.flatten() to com.nexvary.hifzai.learning.RecallFollowUp.from(log, today)
                         }
                     }

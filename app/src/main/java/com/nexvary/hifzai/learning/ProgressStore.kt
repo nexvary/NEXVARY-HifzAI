@@ -250,8 +250,24 @@ class ProgressStore(context: Context) {
     private fun workloadJson(work: DailyWork): String = JSONObject().put("day", work.epochDay)
         .put("new", JSONArray(work.newVerseIds.sorted())).put("reviews", JSONArray(work.reviewVerseIds.sorted())).toString()
 
-    fun history(id: Int): List<RecallObservation> = runCatching {
-        val a = JSONArray(prefs.getString("history_$id", "[]"))
+    fun history(id: Int): List<RecallObservation> =
+        decodeHistory(runCatching { prefs.getString("history_$id", null) }.getOrNull())
+
+    /** Read one consistent snapshot. Skip absent, malformed and out-of-corpus keys. */
+    fun retainedHistories(corpus: QuranCorpus): Map<Int, List<RecallObservation>> {
+        val result = sortedMapOf<Int, List<RecallObservation>>()
+        prefs.all.forEach { (key, value) ->
+            if (value !is String || !key.startsWith("history_")) return@forEach
+            val id = key.substringAfter('_').toIntOrNull() ?: return@forEach
+            if (key != "history_$id" || corpus.find(id / 1000, id % 1000) == null) return@forEach
+            val rows = decodeHistory(value)
+            if (rows.isNotEmpty()) result[id] = rows
+        }
+        return result
+    }
+
+    private fun decodeHistory(raw: String?): List<RecallObservation> = runCatching {
+        val a = JSONArray(raw ?: return emptyList())
         (0 until a.length()).map { i ->
             val j = a.getJSONObject(i)
             RecallObservation(j.getLong("day"), RecallGrade.valueOf(j.getString("grade")),
