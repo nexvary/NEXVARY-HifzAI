@@ -21,6 +21,10 @@ import org.junit.Before
 import android.os.ParcelFileDescriptor
 import com.nexvary.hifzai.learning.RuntimeResetStore
 import com.nexvary.hifzai.learning.ProgressStore
+import com.nexvary.hifzai.learning.RecallObservation
+import com.nexvary.hifzai.learning.DifficultyTag
+import com.nexvary.hifzai.learning.PracticeKind
+import com.nexvary.hifzai.learning.RecallGrade
 import com.nexvary.hifzai.learning.TeacherNotebook
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -402,6 +406,10 @@ class HifzUiSmokeTest {
         repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
         click("تدرّب على الآيات المتشابهة لفظيًا")
         screenshot("hifz-similar.png")
+        val fixture = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        val anchor = java.time.LocalDate.now().toEpochDay() - 90
+        for (offset in listOf(0, 30, 90)) fixture.observe(1001, RecallObservation(anchor + offset,
+            if (offset == 30) RecallGrade.HARD else RecallGrade.GOOD, 0, false, DifficultyTag.NONE, PracticeKind.RECALL))
         rule.onNodeWithText("تقدمي").performClick()
         rule.waitUntil(15000) {
             rule.onAllNodesWithText("آخر ٣٠ يومًا").fetchSemanticsNodes().isNotEmpty()
@@ -411,7 +419,8 @@ class HifzUiSmokeTest {
         rule.onNodeWithText("الاسترجاع بعد يوم وأسبوع وأسبوعين").performScrollTo().assertIsDisplayed()
         screenshot("hifz-follow-up.png")
         click("متابعة ٣٠ و٦٠ و٩٠ يومًا")
-        rule.onNodeWithText("مجموعة شهر أول نجاح محفوظ").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("مجموعة شهر أول نجاح محفوظ").assertExists()
+        rule.onNodeWithText("بعد 90 يومًا • 100%").performScrollTo().assertIsDisplayed()
         screenshot("hifz-cohorts.png")
         click("إخفاء الأشهر")
         click("إغلاق متابعة الاسترجاع")

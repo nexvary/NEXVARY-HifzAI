@@ -79,7 +79,18 @@ jobs:
       - name: Calculate APK checksum
         run: |
           cd app/build/outputs/apk/debug
-          sha256sum *.apk > SHA256SUMS
+          sha256sum app-debug.apk > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          git rev-parse HEAD > SOURCE_COMMIT
+          cat SOURCE_COMMIT SHA256SUMS
+      - name: Preserve only source and digest of verified debug build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HifzAI-debug-receipt
+          path: |
+            app/build/outputs/apk/debug/SOURCE_COMMIT
+            app/build/outputs/apk/debug/SHA256SUMS
+          if-no-files-found: error
       - name: Encrypt explicitly requested internal test build
         # A public certificate is not a secret. The private key never enters GitHub or the APK.
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/dev/foundation' && contains(github.event.head_commit.message, '[internal-apk]')
