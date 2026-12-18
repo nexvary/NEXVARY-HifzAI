@@ -23,9 +23,15 @@ object LexicalAligner {
         val distance = Array(a.size + 1) { ShortArray(b.size + 1) }
         for (i in 0..a.size) distance[i][0] = i.toShort()
         for (j in 0..b.size) distance[0][j] = j.toShort()
-        for (i in 1..a.size) for (j in 1..b.size) distance[i][j] = minOf(
-            distance[i-1][j] + 1, distance[i][j-1] + 1,
-            distance[i-1][j-1] + if (a[i-1] == b[j-1]) 0 else 1).toShort()
+        for (i in 1..a.size) {
+            val previous = distance[i - 1]
+            val row = distance[i]
+            val word = a[i - 1]
+            for (j in 1..b.size) {
+                row[j] = if (word == b[j - 1]) previous[j - 1]
+                    else (1 + minOf(previous[j].toInt(), row[j - 1].toInt(), previous[j - 1].toInt())).toShort()
+            }
+        }
         val result = mutableListOf<WordEdit>()
         var i = a.size; var j = b.size
         while (i > 0 || j > 0) {
