@@ -17,6 +17,7 @@ import com.nexvary.hifzai.learning.NotebookRules
 import com.nexvary.hifzai.learning.QuranCorpus
 import com.nexvary.hifzai.learning.QuranSearchIndex
 import com.nexvary.hifzai.learning.NotebookLesson
+import com.nexvary.hifzai.learning.LessonRegion
 import com.nexvary.hifzai.learning.NotebookAssignment
 import java.time.LocalDate
 
@@ -30,6 +31,7 @@ internal class NotebookDraft {
     val alias = mutableStateOf("")
     val consent = mutableStateOf(false)
     val studentId = mutableStateOf<String?>(null)
+    val regionFilter = mutableStateOf<LessonRegion?>(null)
     val teacher = mutableStateOf("")
     val time = mutableStateOf("")
     val note = mutableStateOf("")
@@ -182,16 +184,41 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
         OutlinedTextField(value = note, onValueChange = { note = it.take(500) },
             label = { Text("هدف الجلسة وملاحظات الحفظ") }, modifier = Modifier.fillMaxWidth())
         Button(onClick = { act {
-            notebook.addLesson(studentId!!, teacher, time, note); note = ""
+            notebook.addLesson(studentId!!, teacher, time, note); note = ""; draft.regionFilter.value = null
         } }, enabled = studentId != null && teacher.isNotBlank() && time.isNotBlank(),
             modifier = Modifier.fillMaxWidth()) { Text("احفظ الموعد المحلي") }
         Text("المواعيد تنظيمية داخل الجهاز؛ لا ترسل دعوة للمعلم ولا تتأكد من تفرغه")
-        lessons.forEach { lesson ->
+        var filter by draft.regionFilter
+        var filtering by remember { mutableStateOf(false) }
+        var tagging by remember { mutableStateOf<String?>(null) }
+        val visible = lessons.filter { filter == null || it.region == filter }
+        OutlinedButton(onClick = { filtering = !filtering }, modifier = Modifier.fillMaxWidth()) {
+            Text("بلد الجلسة • " + (filter?.label ?: "كل البلدان") + " • " + visible.size)
+        }
+        if (filtering) {
+            Text("تصنيف اختياري للمواعيد المحفوظة هنا. لا يطلب موقعك ولا يتحقق من بلد المعلم.")
+            (listOf(null) + LessonRegion.entries).forEach { region ->
+                TextButton(onClick = { filter = region; filtering = false; tagging = null }) {
+                    Text("عرض • " + (region?.label ?: "كل البلدان"))
+                }
+            }
+        }
+        if (filter != null && visible.isEmpty()) Text("لا توجد جلسات بهذا التصنيف")
+        visible.forEach { lesson ->
             Card {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(students.firstOrNull { it.id == lesson.studentId }?.alias ?: "طالب محذوف")
                     Text(lesson.teacherLabel + " • " + NotebookRules.displayDateTime(lesson.dateTime))
                     Text(lesson.note)
+                    OutlinedButton(onClick = { tagging = if (tagging == lesson.id) null else lesson.id }) {
+                        Text("تصنيف البلد • " + lesson.region.label)
+                    }
+                    if (tagging == lesson.id) LessonRegion.entries.forEach { region ->
+                        TextButton(onClick = { act {
+                            notebook.setLessonRegion(lesson.id, region)
+                            tagging = null
+                        } }) { Text("تعيين • " + region.label) }
+                    }
                     OutlinedButton(onClick = { beginLessonEdit(lesson) }) { Text("تعديل الموعد والملاحظات") }
                     OutlinedButton(onClick = { act { notebook.updateLesson(lesson.id, lesson.note, !lesson.completed) } }) {
                         Text(if (lesson.completed) "مكتملة • أعد فتحها" else "سجّل اكتمال الجلسة")
@@ -201,7 +228,7 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
                 }
             }
         }
-        notebook.complaints().forEach { Text("ملاحظة مشكلة محفوظة: " + it.note) }
+        notebook.complaints().filter { issue -> visible.any { it.id == issue.lessonId } }.forEach { Text("ملاحظة مشكلة محفوظة: " + it.note) }
     } else {
         NotebookAgendaScreen(students, lessons, assignments, corpus, today,
             editLesson = ::beginLessonEdit,

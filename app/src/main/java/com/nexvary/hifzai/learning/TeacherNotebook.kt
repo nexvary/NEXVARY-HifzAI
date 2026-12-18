@@ -10,9 +10,14 @@ import java.util.UUID
 
 /** Personal offline organisation, not a verified academy or remote identity service. */
 data class NotebookStudent(val id: String, val alias: String, val guardianConsent: Boolean)
+enum class LessonRegion(val label: String) {
+    UNSPECIFIED("غير محدد"), EGYPT("مصر"), SAUDI_ARABIA("السعودية")
+}
+
 data class NotebookLesson(
     val id: String, val studentId: String, val teacherLabel: String,
-    val dateTime: String, val note: String, val completed: Boolean = false
+    val dateTime: String, val note: String, val completed: Boolean = false,
+    val region: LessonRegion = LessonRegion.UNSPECIFIED
 )
 data class NotebookComplaint(val lessonId: String, val note: String)
 data class NotebookAssignment(val id: String, val studentId: String, val chapter: Int,
@@ -46,7 +51,8 @@ class TeacherNotebook(context: Context) {
         val data = JSONArray(prefs.getString("lessons", "[]"))
         (0 until data.length()).map { i -> data.getJSONObject(i).let {
             NotebookLesson(it.getString("id"), it.getString("student"), it.getString("teacher"),
-                it.getString("time"), it.getString("note"), it.optBoolean("completed"))
+                it.getString("time"), it.getString("note"), it.optBoolean("completed"),
+                LessonRegion.entries.find { region -> region.name == it.optString("region") } ?: LessonRegion.UNSPECIFIED)
         } }.sortedBy { it.dateTime }
     }.getOrDefault(emptyList())
     fun addStudent(alias: String, consent: Boolean) {
@@ -75,6 +81,11 @@ class TeacherNotebook(context: Context) {
         val existing = lessons()
         require(existing.size < 500) { "الحد المحلي 500 جلسة" }
         saveLessons(existing + NotebookLesson(UUID.randomUUID().toString(), studentId, teacher.trim(), dateTime, note))
+    }
+    fun setLessonRegion(id: String, region: LessonRegion) {
+        val current = lessons()
+        require(current.any { it.id == id })
+        saveLessons(current.map { if (it.id == id) it.copy(region = region) else it })
     }
     fun updateLesson(id: String, note: String, completed: Boolean) {
         require(note.length <= 500)
@@ -145,7 +156,8 @@ class TeacherNotebook(context: Context) {
     private fun lessonJson(lessons: List<NotebookLesson>): JSONArray = JSONArray().also { data ->
         lessons.forEach {
             data.put(JSONObject().put("id", it.id).put("student", it.studentId).put("teacher", it.teacherLabel)
-                .put("time", it.dateTime).put("note", it.note).put("completed", it.completed))
+                .put("time", it.dateTime).put("note", it.note).put("completed", it.completed)
+                .put("region", it.region.name))
         }
     }
     private fun saveLessons(lessons: List<NotebookLesson>) {
@@ -170,11 +182,7 @@ class TeacherNotebook(context: Context) {
         existingStudents.filter { it.id != id }.forEach {
             studentData.put(JSONObject().put("id", it.id).put("alias", it.alias).put("consent", it.guardianConsent))
         }
-        val lessonData = JSONArray()
-        existingLessons.filter { it.studentId != id }.forEach {
-            lessonData.put(JSONObject().put("id", it.id).put("student", it.studentId).put("teacher", it.teacherLabel)
-                .put("time", it.dateTime).put("note", it.note).put("completed", it.completed))
-        }
+        val lessonData = lessonJson(existingLessons.filter { it.studentId != id })
         val complaintData = JSONArray()
         complaints().filter { it.lessonId !in removedLessonIds }.forEach {
             complaintData.put(JSONObject().put("lesson", it.lessonId).put("note", it.note))

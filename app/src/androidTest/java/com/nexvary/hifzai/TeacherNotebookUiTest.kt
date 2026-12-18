@@ -78,6 +78,36 @@ class TeacherNotebookUiTest {
         notebook.addStudent("ملف اختبار أ", true)
         notebook.addStudent("ملف اختبار ب", true)
     }
+    @Test fun migrateLegacyLessonAndFilterWithoutLeakingOtherNotes() {
+        val students = notebook.students()
+        val old = org.json.JSONObject().put("id", "legacy").put("student", students.first().id)
+            .put("teacher", "تجربة").put("time", "2030-01-01T10:00").put("note", "الموعد الأول")
+        val other = org.json.JSONObject(old.toString()).put("id", "other").put("student", students.last().id)
+            .put("note", "الموعد الثاني").put("region", "unknown")
+        check(context.getSharedPreferences("teacher_notebook_v1", 0).edit()
+            .putString("lessons", org.json.JSONArray().put(old).put(other).toString()).commit())
+        assertTrue(notebook.lessons().all { it.region == LessonRegion.UNSPECIFIED })
+        notebook.recordComplaint("legacy", "ملاحظة أولى")
+        notebook.setLessonRegion("other", LessonRegion.SAUDI_ARABIA)
+        openNotebook()
+        click("الجلسات")
+        click("تصنيف البلد • غير محدد")
+        click("تعيين • مصر")
+        click("بلد الجلسة • كل البلدان • 2")
+        click("عرض • السعودية")
+        rule.onNodeWithText("الموعد الأول").assertDoesNotExist()
+        rule.onNodeWithText("ملاحظة أولى", substring = true).assertDoesNotExist()
+        rule.onNodeWithText("تصنيف البلد • السعودية").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-regions.png")
+        click("بلد الجلسة • السعودية • 1")
+        click("عرض • مصر")
+        rule.onNodeWithText("الموعد الأول").assertExists()
+        rule.onNodeWithText("الموعد الثاني").assertDoesNotExist()
+        notebook.updateLesson("legacy", "معدّل", true)
+        notebook.removeStudent(students.last().id)
+        assertEquals(LessonRegion.EGYPT, notebook.lessons().single().region)
+        assertTrue(notebook.lessons().single().completed)
+    }
     @After fun clean() { notebook.clear() }
 
     @Test fun renameKeepsTheSelectedProfile() {
