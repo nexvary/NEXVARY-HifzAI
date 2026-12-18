@@ -162,6 +162,9 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
                         OutlinedButton(onClick = { act { notebook.completeAssignment(task.id, !task.completed) } }) {
                             Text(if (task.completed) "مكتملة • أعد فتح المهمة" else "سجّل اكتمال المراجعة")
                         }
+                        if (task.completed && student.guardianConsent) {
+                            CompletionCard(task, corpus)
+                        }
                         OutlinedButton(onClick = { beginAssignmentEdit(task) }) { Text("تعديل نطاق المراجعة وموعده") }
                         OutlinedButton(onClick = { deleteAssignment = task }) { Text("حذف مهمة المراجعة") }
                     }
@@ -352,4 +355,23 @@ private fun NotebookPickerButton(onOpen: () -> Unit, modifier: Modifier = Modifi
         focus.clearFocus(force = true)
         onOpen()
     }, modifier = modifier, content = content)
+}
+
+
+@Composable
+private fun CompletionCard(task: NotebookAssignment, corpus: QuranCorpus) {
+    if (task.firstAyah > task.lastAyah || corpus.find(task.chapter, task.firstAyah) == null ||
+        corpus.find(task.chapter, task.lastAyah) == null) return
+    var shown by remember(task) { mutableStateOf(false) }
+    OutlinedButton(onClick = { shown = !shown }) {
+        Text(if (shown) "إغلاق بطاقة الإنجاز" else "عرض بطاقة إنجاز المهمة")
+    }
+    if (shown) Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(
+        containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("إتمام مهمة مراجعة", style = MaterialTheme.typography.titleLarge)
+            Text(corpus.info(task.chapter).arabicName + " • " + task.firstAyah + "–" + task.lastAyah)
+            Text("سُجّل إتمام المهمة في هذا الدفتر. لا تثبت البطاقة إتقان التلاوة ولا تمنح إجازة أو اعتمادًا.")
+        }
+    }
 }

@@ -78,6 +78,21 @@ class TeacherNotebookUiTest {
         notebook.addStudent("ملف اختبار أ", true)
         notebook.addStudent("ملف اختبار ب", true)
     }
+    @Test fun completionCardRequiresCurrentCompletion() {
+        val student = notebook.students().first()
+        val corpus = QuranCorpus.load(context)
+        notebook.assignRange(student.id, 1, 1, 3, LocalDate.now().toString(), corpus)
+        openNotebook()
+        rule.onNodeWithText("عرض بطاقة إنجاز المهمة").assertDoesNotExist()
+        click("سجّل اكتمال المراجعة")
+        click("عرض بطاقة إنجاز المهمة")
+        rule.onNodeWithText("سُجّل إتمام المهمة", substring = true).performScrollTo().assertIsDisplayed()
+        screenshot("hifz-completion.png")
+        click("مكتملة • أعد فتح المهمة")
+        rule.onNodeWithText("إتمام مهمة مراجعة").assertDoesNotExist()
+        rule.onNodeWithText("عرض بطاقة إنجاز المهمة").assertDoesNotExist()
+    }
+
     @Test fun migrateLegacyLessonAndFilterWithoutLeakingOtherNotes() {
         val students = notebook.students()
         val old = org.json.JSONObject().put("id", "legacy").put("student", students.first().id)

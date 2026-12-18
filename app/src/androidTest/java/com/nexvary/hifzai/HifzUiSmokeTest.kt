@@ -354,9 +354,12 @@ class HifzUiSmokeTest {
         rule.onNodeWithText("الإعدادات").performClick()
         click("تدريب الأطفال بإشراف محلي")
         click("English")
+        click("One verse")
         click("Practice as a guest")
         click("I read it • Hide the verse")
         click("I remembered it")
+        rule.onNodeWithText("All done. Take a break.").performScrollTo().assertIsDisplayed()
+        check(store.history(1001).isEmpty())
         click("End practice")
         check(ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext).schedule == saved)
     }

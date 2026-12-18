@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -45,7 +46,9 @@ internal fun ShortPractice(corpus: QuranCorpus, start: VerifiedVerse, exit: () -
     var index by rememberSaveable { mutableIntStateOf(0) }
     var hidden by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
-    val verses = remember(start) { corpus.chapter(start.chapter).drop(start.verse - 1).take(3) }
+    val available = remember(start) { corpus.chapter(start.chapter).drop(start.verse - 1).take(3) }
+    var length by rememberSaveable(start.id) { mutableIntStateOf(available.size) }
+    val verses = available.take(length.coerceIn(1, available.size))
     val unlock = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         supervisor = it.resultCode == Activity.RESULT_OK && keyguard.isDeviceSecure
         if (supervisor) { slot = -1; confirm = 0; supervised = false }
@@ -119,6 +122,18 @@ internal fun ShortPractice(corpus: QuranCorpus, start: VerifiedVerse, exit: () -
                     else LargeAction(label("إنهاء التدريب", "End practice")) { exit() }
                 } else {
                     Text(label("حتى ثلاث آيات من الموضع الحالي. يبقى تقدم القارئ منفصلًا.", "Up to three verses from here. Reader progress stays separate."))
+                    Text(label("اختر طول التدريب", "Choose a practice length"), Modifier.semantics { heading() })
+                    for (n in 1..available.size) {
+                        OutlinedButton(onClick = { length = n }, modifier = Modifier.fillMaxWidth().semantics {
+                            selected = n == length
+                        }) {
+                            Text(when (n) {
+                                1 -> label("آية واحدة", "One verse")
+                                2 -> label("آيتان", "Two verses")
+                                else -> label("ثلاث آيات", "Three verses")
+                            })
+                        }
+                    }
                     LargeAction(label("تدريب بلا ملف", "Practice as a guest")) { begin(0) }
                     if (!keyguard.isDeviceSecure) Text(label("إدارة الملفات تتطلب قفل شاشة آمنًا على الجهاز.", "Set a secure screen lock to manage profiles."))
                     else if (!supervisor) {

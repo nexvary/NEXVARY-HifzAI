@@ -8,7 +8,7 @@ import sys
 import zlib
 from pathlib import Path
 
-PAGES = 'home introduction english-guide follow-up cohorts regions questions matches catch-up content-notes country reader today exercises chapters search practice recall similar insights reverse alias short-practice study-goal focus audio-storage calendar coverage settings privacy sources teachers help about reciters recitation-range partitions range private-audio asr asr-microphone agenda agenda-filters saved-places appearance-settings reader-light reader-dark navigation notebook-date-picker notebook-time-picker library-playback library-paused asr-draft-review'.split()
+PAGES = 'home introduction english-guide follow-up cohorts regions questions matches catch-up completion content-notes country reader today exercises chapters search practice recall similar insights reverse alias short-practice study-goal focus audio-storage calendar coverage settings privacy sources teachers help about reciters recitation-range partitions range private-audio asr asr-microphone agenda agenda-filters saved-places appearance-settings reader-light reader-dark navigation notebook-date-picker notebook-time-picker library-playback library-paused asr-draft-review'.split()
 
 def verify_png(path):
     data = path.read_bytes()
