@@ -5,6 +5,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import com.nexvary.hifzai.learning.*
@@ -25,19 +28,21 @@ internal fun StartHere(store: ProgressStore, plan: () -> Unit, practice: () -> U
         "التلميح والكشف مساعدة. تقييمك الذاتي يحدد موعد المراجعة ولا يثبت الإتقان.",
         "حدّد حصة ليوم أو ٧ أو ٣٠ يومًا. يمكنك التدريب دون إنترنت أو ميكروفون."
     )
-    Card(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text((if (english) "Getting started" else "خطوات البداية") + " • ${step + 1}/3",
-                Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-            Text(tips[step], Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-            if (step < 2) Button(onClick = { step++ }) { Text(if (english) "Next tip" else "النصيحة التالية") }
-            else {
-                Button(onClick = { done(); plan() }) { Text(if (english) "Choose a goal" else "اختيار هدف الحفظ") }
-                OutlinedButton(onClick = { done(); practice() }) { Text(if (english) "Practice now" else "ابدأ التدريب الآن") }
-            }
-            Row {
-                TextButton(onClick = { english = !english }) { Text(if (english) "العربية" else "English") }
-                TextButton(onClick = ::done) { Text(if (english) "Dismiss guide" else "إخفاء الدليل") }
+    StudyLanguage(english) {
+        Card(Modifier.fillMaxWidth().semantics { isTraversalGroup = true }) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text((if (english) "Getting started" else "خطوات البداية") + " • ${step + 1}/3",
+                    Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                Text(tips[step], Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                if (step < 2) Button(onClick = { step++ }) { Text(if (english) "Next tip" else "النصيحة التالية") }
+                else {
+                    Button(onClick = { done(); plan() }) { Text(if (english) "Choose a goal" else "اختيار هدف الحفظ") }
+                    OutlinedButton(onClick = { done(); practice() }) { Text(if (english) "Practice now" else "ابدأ التدريب الآن") }
+                }
+                Row {
+                    TextButton(onClick = { english = !english }) { Text(if (english) "العربية" else "English") }
+                    TextButton(onClick = ::done) { Text(if (english) "Dismiss guide" else "إخفاء الدليل") }
+                }
             }
         }
     }
@@ -69,5 +74,15 @@ internal fun TodayPortion(schedule: StudySchedule, corpus: QuranCorpus, today: L
             }
             OutlinedButton(onClick = manage) { Text("إدارة الحصص") }
         }
+    }
+}
+
+/** Scope direction to translated controls without altering any verse string. */
+@Composable
+internal fun StudyLanguage(english: Boolean, content: @Composable () -> Unit) {
+    val layout = if (english) LayoutDirection.Ltr else LayoutDirection.Rtl
+    val direction = if (english) TextDirection.Ltr else TextDirection.Rtl
+    CompositionLocalProvider(LocalLayoutDirection provides layout) {
+        ProvideTextStyle(LocalTextStyle.current.copy(textDirection = direction), content)
     }
 }

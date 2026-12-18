@@ -4,6 +4,10 @@ import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.ResolvedTextDirection
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -224,6 +228,11 @@ class HifzUiSmokeTest {
 
     @Test fun introductionAndPortionSurviveRecreationAndStayLocal() {
         click("English")
+        val tip = rule.onNodeWithText("Read the verse.", substring = true)
+        val layouts = mutableListOf<TextLayoutResult>()
+        tip.performScrollTo().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        check(layouts.isNotEmpty() && layouts.all { it.getParagraphDirection(0) == ResolvedTextDirection.Ltr })
+        screenshot("hifz-english-guide.png")
         click("Next tip")
         click("Next tip")
         click("Choose a goal")

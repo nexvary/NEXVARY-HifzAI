@@ -94,59 +94,61 @@ internal fun ShortPractice(corpus: QuranCorpus, start: VerifiedVerse, exit: () -
     BackHandler { if (slot > 0 && keyguard.isDeviceSecure) authenticate() else exit() }
     val scroll = rememberScrollState()
     LaunchedEffect(index, hidden, slot, supervisor) { scroll.scrollTo(0) }
-    Surface(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(label("تدريب قصير بإشراف محلي", "Short supervised practice"), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-            Text(label("نسخة تجريبية • لا تسجيل ولا مشاركة", "Preview • No recording or sharing"))
-            TextButton(onClick = { english = !english }) { Text(if (english) "العربية" else "English") }
-            if (error) Text(label("تعذر إتمام العملية على الجهاز.", "Unable to complete this action on the device."))
-            if (slot >= 0) {
-                if (index < verses.size) {
-                    val verse = verses[index]
-                    Text(label("${corpus.info(verse.chapter).arabicName} • ${index + 1} من ${verses.size}", "${corpus.info(verse.chapter).arabicName} • ${index + 1} of ${verses.size}"))
-                    if (!hidden) {
-                        CanonicalQuranText(corpus, verse, 32)
-                        LargeAction(label("قرأت الآية • أخفها", "I read it • Hide the verse")) { hidden = true }
-                    } else {
-                        Text(label("سمّع من ذاكرتك ثم اختر بنفسك", "Recite from memory, then rate yourself"))
-                        LargeAction(label("تذكّرتها", "I remembered it")) { grade(true) }
-                        LargeAction(label("أحتاج إلى مراجعة", "I need more practice")) { grade(false) }
-                    }
-                } else Text(label("انتهى التدريب. يمكنك أخذ استراحة.", "All done. Take a break."))
-                if (slot > 0 && keyguard.isDeviceSecure) LargeAction(label("العودة إلى المشرف", "Return to supervisor")) { authenticate() }
-                else LargeAction(label("إنهاء التدريب", "End practice")) { exit() }
-            } else {
-                Text(label("حتى ثلاث آيات من الموضع الحالي. يبقى تقدم القارئ منفصلًا.", "Up to three verses from here. Reader progress stays separate."))
-                LargeAction(label("تدريب بلا ملف", "Practice as a guest")) { begin(0) }
-                if (!keyguard.isDeviceSecure) Text(label("إدارة الملفات تتطلب قفل شاشة آمنًا على الجهاز.", "Set a secure screen lock to manage profiles."))
-                else if (!supervisor) {
-                    Text(label("يفتح قفل الجهاز السجلات لمن يملكه. لا نتحقق من صفة ولي الأمر.", "Anyone with the device credential can access records. Parental identity is unverified."))
-                    LargeAction(label("إدارة ملفات التدريب", "Manage profiles")) { authenticate() }
+    StudyLanguage(english) {
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(label("تدريب قصير بإشراف محلي", "Short supervised practice"), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+                Text(label("نسخة تجريبية • لا تسجيل ولا مشاركة", "Preview • No recording or sharing"))
+                TextButton(onClick = { english = !english }) { Text(if (english) "العربية" else "English") }
+                if (error) Text(label("تعذر إتمام العملية على الجهاز.", "Unable to complete this action on the device."))
+                if (slot >= 0) {
+                    if (index < verses.size) {
+                        val verse = verses[index]
+                        Text(label("${corpus.info(verse.chapter).arabicName} • ${index + 1} من ${verses.size}", "${corpus.info(verse.chapter).arabicName} • ${index + 1} of ${verses.size}"))
+                        if (!hidden) {
+                            StudyLanguage(false) { CanonicalQuranText(corpus, verse, 32) }
+                            LargeAction(label("قرأت الآية • أخفها", "I read it • Hide the verse")) { hidden = true }
+                        } else {
+                            Text(label("سمّع من ذاكرتك ثم اختر بنفسك", "Recite from memory, then rate yourself"))
+                            LargeAction(label("تذكّرتها", "I remembered it")) { grade(true) }
+                            LargeAction(label("أحتاج إلى مراجعة", "I need more practice")) { grade(false) }
+                        }
+                    } else Text(label("انتهى التدريب. يمكنك أخذ استراحة.", "All done. Take a break."))
+                    if (slot > 0 && keyguard.isDeviceSecure) LargeAction(label("العودة إلى المشرف", "Return to supervisor")) { authenticate() }
+                    else LargeAction(label("إنهاء التدريب", "End practice")) { exit() }
                 } else {
-                    val list = remember(revision) { profiles.all() }
-                    Text(label("التقييمات ذاتية. لا تُحفظ أسماء حقيقية أو تسجيلات.", "Self-ratings only. No real names or recordings are stored."))
-                    if (list.size < 8) {
-                        OutlinedButton(onClick = { supervised = !supervised }) {
-                            Text(if (supervised) label("الإشراف مُقرّ • تراجع", "Supervision acknowledged • Undo") else label("أقرّ بأنني أشرف على التدريب", "I supervise this practice"))
-                        }
-                        if (supervised) LargeAction(label("إضافة ملف باسم مستعار", "Add a profile with a nickname")) {
-                            error = runCatching { profiles.create(true); revision++; supervised = false }.isFailure
-                        }
-                    }
-                    list.forEach { profile ->
-                        Text(label("${profile.alias} • تذكّر ذاتي ${profile.recalled} من ${profile.attempts}", "${profile.alias} • Self-recalled ${profile.recalled} of ${profile.attempts}"))
-                        LargeAction(label("ابدأ مع ${profile.alias}", "Start with ${profile.alias}")) { begin(profile.slot) }
-                        if (confirm == profile.slot) {
-                            Text(label("سيُحذف هذا الملف وحده نهائيًا", "Only this profile will be permanently deleted"))
-                            LargeAction(label("تأكيد حذف ${profile.alias}", "Confirm deletion of ${profile.alias}")) {
-                                error = runCatching { profiles.delete(profile.slot); revision++; confirm = 0 }.isFailure
+                    Text(label("حتى ثلاث آيات من الموضع الحالي. يبقى تقدم القارئ منفصلًا.", "Up to three verses from here. Reader progress stays separate."))
+                    LargeAction(label("تدريب بلا ملف", "Practice as a guest")) { begin(0) }
+                    if (!keyguard.isDeviceSecure) Text(label("إدارة الملفات تتطلب قفل شاشة آمنًا على الجهاز.", "Set a secure screen lock to manage profiles."))
+                    else if (!supervisor) {
+                        Text(label("يفتح قفل الجهاز السجلات لمن يملكه. لا نتحقق من صفة ولي الأمر.", "Anyone with the device credential can access records. Parental identity is unverified."))
+                        LargeAction(label("إدارة ملفات التدريب", "Manage profiles")) { authenticate() }
+                    } else {
+                        val list = remember(revision) { profiles.all() }
+                        Text(label("التقييمات ذاتية. لا تُحفظ أسماء حقيقية أو تسجيلات.", "Self-ratings only. No real names or recordings are stored."))
+                        if (list.size < 8) {
+                            OutlinedButton(onClick = { supervised = !supervised }) {
+                                Text(if (supervised) label("الإشراف مُقرّ • تراجع", "Supervision acknowledged • Undo") else label("أقرّ بأنني أشرف على التدريب", "I supervise this practice"))
                             }
-                            TextButton(onClick = { confirm = 0 }) { Text(label("تراجع", "Cancel")) }
-                        } else OutlinedButton(onClick = { confirm = profile.slot }) { Text(label("حذف ملف ${profile.alias}", "Delete profile ${profile.alias}")) }
+                            if (supervised) LargeAction(label("إضافة ملف باسم مستعار", "Add a profile with a nickname")) {
+                                error = runCatching { profiles.create(true); revision++; supervised = false }.isFailure
+                            }
+                        }
+                        list.forEach { profile ->
+                            Text(label("${profile.alias} • تذكّر ذاتي ${profile.recalled} من ${profile.attempts}", "${profile.alias} • Self-recalled ${profile.recalled} of ${profile.attempts}"))
+                            LargeAction(label("ابدأ مع ${profile.alias}", "Start with ${profile.alias}")) { begin(profile.slot) }
+                            if (confirm == profile.slot) {
+                                Text(label("سيُحذف هذا الملف وحده نهائيًا", "Only this profile will be permanently deleted"))
+                                LargeAction(label("تأكيد حذف ${profile.alias}", "Confirm deletion of ${profile.alias}")) {
+                                    error = runCatching { profiles.delete(profile.slot); revision++; confirm = 0 }.isFailure
+                                }
+                                TextButton(onClick = { confirm = 0 }) { Text(label("تراجع", "Cancel")) }
+                            } else OutlinedButton(onClick = { confirm = profile.slot }) { Text(label("حذف ملف ${profile.alias}", "Delete profile ${profile.alias}")) }
+                        }
                     }
+                    OutlinedButton(onClick = exit, modifier = Modifier.fillMaxWidth()) { Text(label("العودة للإعدادات", "Back to settings")) }
                 }
-                OutlinedButton(onClick = exit, modifier = Modifier.fillMaxWidth()) { Text(label("العودة للإعدادات", "Back to settings")) }
             }
         }
     }
