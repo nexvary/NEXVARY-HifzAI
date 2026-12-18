@@ -1723,13 +1723,18 @@
       "required_function": "Provide uncertainty thresholds",
       "status": "partial_unaccepted",
       "implementation": [
-        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt"
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt",
+        "app/src/main/cpp/draft_gate.h",
+        "app/src/main/cpp/hifz_whisper.cpp"
       ],
       "implementation_commits": {
-        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt": "c2f06fa47e7608bc7b231570a0f6451a0dff8635"
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt": "c2f06fa47e7608bc7b231570a0f6451a0dff8635",
+        "app/src/main/cpp/draft_gate.h": "163a3748e46a4e625c0398d3f55eae6649b0a60f",
+        "app/src/main/cpp/hifz_whisper.cpp": "163a3748e46a4e625c0398d3f55eae6649b0a60f"
       },
       "tests_or_checks": [
-        "app/src/test/java/com/nexvary/hifzai/learning/RecitationSafetyTest.kt"
+        "app/src/test/java/com/nexvary/hifzai/learning/RecitationSafetyTest.kt",
+        "tests/test_native_draft_gate.py"
       ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
       "problems": "واجهة قارئ صوت ومقارنة محدودة مع حالة عدم اليقين؛ لا نموذج تعرف صوتي مستقل التقييم",
@@ -1746,13 +1751,18 @@
       "required_function": "Suppress low-confidence automated judgments",
       "status": "partial_unaccepted",
       "implementation": [
-        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt"
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt",
+        "app/src/main/cpp/draft_gate.h",
+        "app/src/main/cpp/hifz_whisper.cpp"
       ],
       "implementation_commits": {
-        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt": "c2f06fa47e7608bc7b231570a0f6451a0dff8635"
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationAssessment.kt": "c2f06fa47e7608bc7b231570a0f6451a0dff8635",
+        "app/src/main/cpp/draft_gate.h": "163a3748e46a4e625c0398d3f55eae6649b0a60f",
+        "app/src/main/cpp/hifz_whisper.cpp": "163a3748e46a4e625c0398d3f55eae6649b0a60f"
       },
       "tests_or_checks": [
-        "app/src/test/java/com/nexvary/hifzai/learning/RecitationSafetyTest.kt"
+        "app/src/test/java/com/nexvary/hifzai/learning/RecitationSafetyTest.kt",
+        "tests/test_native_draft_gate.py"
       ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
       "problems": "واجهة قارئ صوت ومقارنة محدودة مع حالة عدم اليقين؛ لا نموذج تعرف صوتي مستقل التقييم",
@@ -4154,18 +4164,20 @@
       "status": "partial_unaccepted",
       "implementation": [
         "app/src/main/java/com/nexvary/hifzai/ShortPractice.kt",
-        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt"
+        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt",
+        "app/src/main/java/com/nexvary/hifzai/ScheduleControls.kt"
       ],
       "implementation_commits": {
         "app/src/main/java/com/nexvary/hifzai/ShortPractice.kt": "45de446934dd1e290845649916a5fef44678552d",
-        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt": "49b41311ce87154892ef43ff3d7429debe03884a"
+        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt": "49b41311ce87154892ef43ff3d7429debe03884a",
+        "app/src/main/java/com/nexvary/hifzai/ScheduleControls.kt": "163a3748e46a4e625c0398d3f55eae6649b0a60f"
       },
       "tests_or_checks": [
         "app/src/androidTest/java/com/nexvary/hifzai/HifzUiSmokeTest.kt",
         "app/src/androidTest/java/com/nexvary/hifzai/LocalDataAndAudioTest.kt"
       ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير فقط، يلزم تدقيق شامل"
+      "problems": "العربية والإنجليزية للتدريب القصير وإعداد الهدف فقط، يلزم تدقيق شامل"
     },
     {
       "phase": "209",
@@ -4340,5 +4352,5 @@
   },
   "latest_continuation_source_revision": "6829762760de2c87304ef66e2c3df1f53661dfab",
   "local_060_implementation_revision": "bfd9c43cfe4e7ce42dc7f3a05f68a78fbeb31251",
-  "local_070_implementation_revision": "9412938f59589a0d0d808c5ddf68166c0bcf10e7"
+  "local_070_implementation_revision": "163a3748e46a4e625c0398d3f55eae6649b0a60f"
 }

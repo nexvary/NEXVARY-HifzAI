@@ -52,7 +52,7 @@
 | 041 | Implement single-screen focus practice | جزئي / غير مقبول نهائيًا | RangePracticeScreen.kt, MainActivity.kt • إخفاء التنقل والأدوات في النطاق، يلزم اختبار استخدام ميداني |
 | 042 | Design clear home dashboard | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 043 | Provide full in-app back navigation | جزئي / غير مقبول نهائيًا | MainActivity.kt؛ تنفيذ الواجهة موجود؛ فحص الهاتف والتابلت وTalkBack والخط الكبير ليس مثبتًا بعد |
-| 044 | Make large readable touch targets | جزئي / غير مقبول نهائيًا | ShortPractice.kt, ChildProfiles.kt • أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير فقط، يلزم تدقيق شامل |
+| 044 | Make large readable touch targets | جزئي / غير مقبول نهائيًا | ShortPractice.kt, ChildProfiles.kt • أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير وإعداد الهدف، يلزم تدقيق شامل |
 | 045 | Support tablets and foldables | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 046 | Design authentic Quran reading typography | جزئي / غير مقبول نهائيًا | amiri_quran.ttf, MainActivity.kt, NOTICE.md؛ تغطية المحارف لا تثبت سلامة تركيب كل علامة على كل جهاز |
 | 047 | Add controlled text-size settings | جزئي / غير مقبول نهائيًا | MainActivity.kt؛ تنفيذ الواجهة موجود؛ فحص الهاتف والتابلت وTalkBack والخط الكبير ليس مثبتًا بعد |
@@ -216,7 +216,7 @@
 | 205 | Publish APK checksum and artifact link | جزئي / غير مقبول نهائيًا | build.gradle.kts, android.yml؛ نسخة تطوير غير نهائية؛ APK لا ينشر في المستودع العام |
 | 206 | Configure Play internal test track | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 207 | Write localized store description | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 208 | Add Arabic and English localization | جزئي / غير مقبول نهائيًا | ShortPractice.kt, ChildProfiles.kt • أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير فقط، يلزم تدقيق شامل |
+| 208 | Add Arabic and English localization | جزئي / غير مقبول نهائيًا | ShortPractice.kt, ChildProfiles.kt • أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير وإعداد الهدف، يلزم تدقيق شامل |
 | 209 | Plan Turkish and Urdu localization | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 210 | Plan French and German localization | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 211 | Plan Persian and Spanish localization | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
