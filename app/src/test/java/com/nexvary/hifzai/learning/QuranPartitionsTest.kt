@@ -10,6 +10,26 @@ class QuranPartitionsTest {
         File("src/main/assets/quran/surah-metadata.txt").readText())
     private val xml get() = File("src/main/assets/quran/metadata-v1.0.xml").readText()
 
+    @Test fun everyGoalUnitCoversItsExactBoundsAcrossAllDurations() {
+        val corpus = corpus()
+        val index = QuranPartitions.parse(xml, corpus)
+        for ((unit, start, count) in listOf(Triple(GoalUnit.VERSE, 1001, 6236),
+            Triple(GoalUnit.PAGE, 1, 604), Triple(GoalUnit.JUZ, 1, 30))) {
+            for (days in listOf(1, 7, 30)) {
+                val schedule = StudySchedule.create(corpus, index, unit, start, count, 100, days)
+                val portions = (1..days).map { schedule.portion(corpus, it) }
+                assertEquals(corpus.verses, portions.flatten())
+                assertTrue(portions.maxOf { it.size } - portions.minOf { it.size } <= 1)
+            }
+        }
+        val last = StudySchedule.create(corpus, index, GoalUnit.VERSE, 114006, 1, 100, 7)
+        assertEquals(114006, last.portion(corpus, 1).single().id)
+        assertTrue(last.portion(corpus, 2).isEmpty())
+        for ((unit, end) in listOf(GoalUnit.PAGE to 604, GoalUnit.JUZ to 30, GoalUnit.VERSE to 114006)) {
+            assertTrue(runCatching { StudySchedule.create(corpus, index, unit, end, 2, 100, 1) }.isFailure)
+        }
+    }
+
     @Test fun pagesAndAjzaCoverExactlyTheSame6236CanonicalReferences() {
         val corpus = corpus()
         val index = QuranPartitions.parse(xml, corpus)

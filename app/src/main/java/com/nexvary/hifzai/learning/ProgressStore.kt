@@ -10,6 +10,18 @@ import java.time.LocalDate
 class ProgressStore(context: Context) {
     private val prefs = context.getSharedPreferences("hifz_progress_v1", Context.MODE_PRIVATE)
 
+    var schedule: StudySchedule?
+        get() = runCatching {
+            val data = JSONObject(prefs.getString("study_schedule_v1", null) ?: return null)
+            StudySchedule(GoalUnit.valueOf(data.getString("unit")), data.getInt("first"),
+                data.getInt("last"), data.getLong("start"), data.getInt("days"))
+        }.getOrNull()
+        set(value) {
+            val json = value?.let { JSONObject().put("unit", it.unit.name).put("first", it.firstId)
+                .put("last", it.lastId).put("start", it.starts).put("days", it.days).toString() }
+            prefs.edit().putString("study_schedule_v1", json).apply()
+        }
+
     fun card(id: Int): ReviewCard = ReviewCard(
         verseId = id,
         repetitions = intValue("repetitions_" + id, 0),

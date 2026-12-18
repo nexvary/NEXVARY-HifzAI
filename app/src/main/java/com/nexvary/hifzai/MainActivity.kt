@@ -470,6 +470,18 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
         scrollState.scrollTo(0)
     }
 
+    fun startRange(chosen: List<VerifiedVerse>) {
+        val first = chosen.first()
+        rangeStart = first.id
+        rangeEnd = chosen.last().id
+        val active = store.session()
+        if (active?.rangeStart != rangeStart || active.rangeEnd != rangeEnd) {
+            store.saveSession(PracticeSession(first.chapter, first.verse,
+                PracticeKind.READ, 0, false, DifficultyTag.NONE, rangeStart, rangeEnd))
+        }
+        screen = Screen.RANGE_PRACTICE
+    }
+
     fun goBack() {
         screen = when (screen) {
             Screen.CHAPTERS, Screen.SAVED_PLACES -> Screen.MUSHAF
@@ -483,13 +495,15 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
         ShortPractice(corpus, verse) { screen = Screen.SETTINGS }
         return
     }
+    var focusRange by rememberSaveable { mutableStateOf(false) }
+    val focused = screen == Screen.RANGE_PRACTICE && focusRange
     val windowWidthPx = LocalWindowInfo.current.containerSize.width
     val windowWidth = with(LocalDensity.current) { windowWidthPx.toDp() }
     val contentPadding = maxOf(18.dp, (windowWidth - 840.dp) / 2)
     Scaffold(
         containerColor = navy,
         bottomBar = {
-            AdaptiveBottomNavigation(windowWidth, listOf(
+            if (!focused) AdaptiveBottomNavigation(windowWidth, listOf(
                 NavigationDestination("الرئيسية", Icons.Rounded.Home, screen == Screen.HOME) { screen = Screen.HOME },
                 NavigationDestination("الحفظ", Icons.Rounded.AutoStories, screen == Screen.PRACTICE) {
                     followsDailyPlan = false; screen = Screen.PRACTICE
@@ -1043,6 +1057,9 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                 }
                 Screen.TODAY -> {
                     Section("الخطة اليومية", "مراجعات المصحف كله ثم حفظ جديد في السورة المختارة")
+                    partitions.getOrNull()?.let {
+                        ScheduleControls(corpus, it, store, verse, today, ::startRange)
+                    }
                     val plan = dailyPlan
                     Text("المستحقة اليوم: " + dueCount + " • المعروض حسب خطتك: " + plan.dueVerseIds.size, color = green)
                     Text("الوضع: " + learningGoal.mode.arabic + " • الحفظ الجديد: سورة " + corpus.info(planChapter).arabicName + " • الهدف: " + learningGoal.newVerses)
@@ -1120,18 +1137,16 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                 Screen.PARTITIONS -> {
                     val source = partitions.getOrNull()
                     if (source == null) Text("تعذر التحقق من بيانات حدود الأجزاء والصفحات؛ أُوقف عرضها")
-                    else PartitionPickerScreen(corpus, source) { chosen ->
-                        rangeStart = chosen.first().id; rangeEnd = chosen.last().id
-                        store.saveSession(PracticeSession(chosen.first().chapter, chosen.first().verse,
-                            PracticeKind.READ, 0, false, DifficultyTag.NONE, rangeStart, rangeEnd))
-                        screen = Screen.RANGE_PRACTICE
-                    }
+                    else PartitionPickerScreen(corpus, source, ::startRange)
                 }
                 Screen.RANGE_PRACTICE -> {
                     val range = remember(corpus, rangeStart, rangeEnd) {
                         corpus.verses.filter { it.id in rangeStart..rangeEnd }
                     }
-                    RangePracticeScreen(corpus, range, store, record = { item, result, hints, exposed, bridge ->
+                    OutlinedButton(onClick = { focusRange = !focusRange }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (focusRange) "إظهار أدوات الجلسة" else "تدريب بلا مشتتات")
+                    }
+                    RangePracticeScreen(corpus, range, store, focused = focused, record = { item, result, hints, exposed, bridge ->
                         today = LocalDate.now().toEpochDay()
                         val bounded = RecallLadder.boundedGrade(result, hints, exposed)
                         val beforeCard = cards[item.id] ?: ReviewCard(item.id)
