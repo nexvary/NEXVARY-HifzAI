@@ -309,5 +309,18 @@ class ProgressStore(context: Context) {
         }
     }
 
+    fun supportTopics(): Set<SupportTopic> = runCatching {
+        val saved = prefs.getStringSet("support_topics_v1", emptySet()).orEmpty()
+        SupportTopic.entries.filter { it.name in saved }.toSet()
+    }.getOrDefault(emptySet())
+
+    fun setSupportTopic(topic: SupportTopic, pending: Boolean): Boolean {
+        val next = if (pending) supportTopics() + topic else supportTopics() - topic
+        val editor = prefs.edit()
+        if (next.isEmpty()) editor.remove("support_topics_v1")
+        else editor.putStringSet("support_topics_v1", next.map { it.name }.toSet())
+        return editor.commit()
+    }
+
     fun clear() = prefs.edit().clear().commit()
 }

@@ -1213,6 +1213,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                 }
                 Screen.HELP -> {
                     Section("دليل الاستخدام", "ابدأ بجلسة قصيرة ثم راجع بتقييم صادق")
+                    LocalSupport(store)
                     Text("١. افتح المصحف واختر السورة، أو ابحث وانتقل برقم سورة:آية. النص المعروض هو الأصل دون تغيير.")
                     Text("٢. ابدأ الحفظ: قراءة، إخفاء 35%، إخفاء 70%، استرجاع، ربط. الوضع المتقدم يتيح اختيار المرحلة مباشرة.")
                     Text("٣. التلميح وكشف الإجابة يُحتسبان مساعدة؛ تبديل المرحلة لا يمحو المساعدة. النتائج تقييم ذاتي.")
@@ -1341,7 +1342,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                     if (confirmClear) {
-                        Text("تأكيد: سيُحذف التقدم والجلسة وأسئلة المعلّم وملاحظات المحتوى وملفات التدريب القصير ودفتر المعلم المحلي ولا يمكن استعادتها.",
+                        Text("تأكيد: سيُحذف التقدم والجلسة ومتابعة المشكلات وأسئلة المعلّم وملاحظات المحتوى وملفات التدريب القصير ودفتر المعلم المحلي ولا يمكن استعادتها.",
                             color = gold)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             OutlinedButton(onClick = { confirmClear = false }) { Text("إلغاء") }

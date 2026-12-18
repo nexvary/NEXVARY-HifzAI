@@ -64,6 +64,25 @@ class HifzUiSmokeTest {
         }
     }
 
+    @Test fun supportOnlyRetainsChosenTopicsUntilRemoval() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        rule.onNodeWithText("الإعدادات").performClick()
+        click("المساعدة")
+        click("تشخيص مشكلة محليًا")
+        click("إذن الميكروفون")
+        check(store.supportTopics().isEmpty())
+        click("احتفظ بنوع المشكلة")
+        check(store.supportTopics().single().name == "MIC")
+        rule.activityRule.scenario.recreate()
+        rule.awaitHifzReady()
+        click("إذن الميكروفون • مفتوح")
+        rule.onNodeWithText("حللت المشكلة • أزلها").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-support.png")
+        click("English")
+        click("Resolved • Remove topic")
+        check(store.supportTopics().isEmpty())
+    }
+
     @Test fun overdueGoalCanResumeWithoutChangingItsDates() {
         val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
         val goal = com.nexvary.hifzai.learning.StudySchedule(com.nexvary.hifzai.learning.GoalUnit.VERSE,
