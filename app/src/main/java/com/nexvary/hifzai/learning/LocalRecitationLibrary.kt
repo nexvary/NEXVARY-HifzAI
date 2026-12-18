@@ -32,6 +32,7 @@ internal class LocalRecitationLibrary(
                 cached ?: run {
                     if (!store.remove(rights)) throw IOException("Cannot replace invalid cache entry")
                     val installed = store.install(source(rights.recordingId), rights, record.byteLength)
+                    changes.value++
                     try {
                         catalog.bind(rights.recordingId, installed, today)
                     } catch (error: IllegalArgumentException) {
@@ -49,7 +50,32 @@ internal class LocalRecitationLibrary(
         require(catalog.available(record.address, record.rights.reciterId, today).singleOrNull() == record)
         val store = OfflineAudioStore(directory, QUOTA_BYTES)
         val file = store.install(open(), record.rights, record.byteLength)
+        changes.value++
         catalog.bind(id, file, java.time.LocalDate.now().toEpochDay())
+    }
+
+    private val changes = kotlinx.coroutines.flow.MutableStateFlow(0L)
+    val revision: kotlinx.coroutines.flow.StateFlow<Long> get() = changes
+
+    data class Usage(val bytes: Long, val quota: Long, val files: Int)
+    fun usage(): Usage = synchronized(cacheLock) {
+        val files = directory.listFiles().orEmpty().filter { it.isFile && it.name.endsWith(".audio") }
+        Usage(files.sumOf { it.length() }, QUOTA_BYTES, files.size)
+    }
+
+    fun clearFiles(): Boolean = synchronized(cacheLock) {
+        (!directory.exists() || OfflineAudioStore(directory, QUOTA_BYTES).clear()).also { changes.value++ }
+    }
+
+    fun removeRecording(id: String): Boolean = synchronized(cacheLock) {
+        // Permit deletion even after revocation. Only paths derived from our own catalog are used.
+        val record = catalog.recordings.single { it.rights.recordingId == id }
+        OfflineAudioStore(directory, QUOTA_BYTES).remove(record.rights).also { changes.value++ }
+    }
+
+    fun stored(id: String): Boolean = synchronized(cacheLock) {
+        val record = catalog.recordings.single { it.rights.recordingId == id }
+        File(directory, record.rights.sha256 + ".audio").isFile
     }
 
     companion object {

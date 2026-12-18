@@ -13,13 +13,20 @@ import com.nexvary.hifzai.learning.LocalRecitationLibrary
 import kotlinx.coroutines.*
 
 @Composable
-internal fun ReviewedImport(library: LocalRecitationLibrary, record: CatalogRecording) {
+internal fun ReviewedImport(library: LocalRecitationLibrary, record: CatalogRecording, playback: RecitationLibraryViewModel) {
     val resolver = LocalContext.current.applicationContext.contentResolver
     val scope = rememberCoroutineScope()
     val id = record.rights.recordingId
     var pending by rememberSaveable { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var message by remember(id) { mutableStateOf("") }
+    var stored by remember(id) { mutableStateOf(false) }
+    var confirm by remember(id) { mutableStateOf(false) }
+    val refresh by library.revision.collectAsState()
+    val state by playback.state.collectAsState()
+    LaunchedEffect(id, refresh, state.preparing, state.playback?.phase) {
+        stored = withContext(Dispatchers.IO) { library.stored(id) }
+    }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val uri = result.data?.data
         val selected = pending
@@ -41,6 +48,7 @@ internal fun ReviewedImport(library: LocalRecitationLibrary, record: CatalogReco
         }
     }
     OutlinedButton(enabled = !busy && pending == null, onClick = {
+        playback.clear()
         pending = id
         try {
             picker.launch(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
@@ -49,6 +57,25 @@ internal fun ReviewedImport(library: LocalRecitationLibrary, record: CatalogReco
             pending = null
             message = "لا يتوفر منتقي ملفات"
         }
-    }) { Text(if (busy) "جارٍ التحقق من الملف" else "استيراد تسجيل الآية المطابق للسجل") }
+    }) { Text(if (busy) "جارٍ التحقق من الملف" else if (stored) "استبدال التسجيل بملف مطابق" else "استيراد تسجيل الآية المطابق للسجل") }
+    if (stored && !busy) {
+        if (!confirm) OutlinedButton(onClick = { confirm = true }) { Text("حذف نسخة هذه الآية") }
+        else {
+            Text("ستُحذف النسخة المحلية المطابقة للبصمة فقط")
+            OutlinedButton(onClick = {
+                playback.clear()
+                confirm = false
+                busy = true
+                scope.launch {
+                    val removed = withContext(Dispatchers.IO) {
+                        runCatching { library.removeRecording(id) }.getOrDefault(false)
+                    }
+                    message = if (removed) "حُذفت النسخة المحلية" else "تعذر حذف النسخة"
+                    busy = false
+                }
+            }) { Text("تأكيد حذف التسجيل") }
+            OutlinedButton(onClick = { confirm = false }) { Text("تراجع عن الحذف") }
+        }
+    }
     if (message.isNotEmpty()) Text(message)
 }

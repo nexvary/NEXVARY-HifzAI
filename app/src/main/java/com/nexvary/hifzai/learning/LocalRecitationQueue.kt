@@ -42,7 +42,11 @@ class LocalRecitationQueue(context: Context, private val lifecycle: Lifecycle,
         require(lifecycle.currentState != Lifecycle.State.DESTROYED)
         thread.start()
         worker = Handler(thread.looper)
-        player = LicensedRecitationPlayer(context.applicationContext, worker, keepAwake)
+        player = LicensedRecitationPlayer(context.applicationContext, worker, keepAwake) {
+            // Advance on the player's completion event, without waiting for the polling tick.
+            worker.removeCallbacks(tick)
+            worker.post(tick)
+        }
         observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> foreground = true
@@ -112,6 +116,23 @@ class LocalRecitationQueue(context: Context, private val lifecycle: Lifecycle,
             if (request == activeGeneration && isCurrent() && state.phase in setOf(Phase.READY, Phase.PLAYING, Phase.PAUSED)) {
                 wanted = false; worker.removeCallbacks(tick); player.pause(); publish(Phase.PAUSED)
             }
+        }
+    }
+    fun seekTo(positionMs: Long) {
+        requireMainThread()
+        if (disposed) return
+        val request = generation
+        val expected = state.index
+        worker.post {
+            if (!isCurrent() || request != activeGeneration || index != expected ||
+                state.phase !in setOf(Phase.PLAYING, Phase.PAUSED, Phase.READY)) return@post
+            try {
+                val length = player.snapshot().durationMs
+                if (length > 0) {
+                    player.seek(positionMs.coerceIn(0, length.toLong() - 1).toInt())
+                    publish(state.phase)
+                }
+            } catch (_: Exception) { fail() }
         }
     }
     /** Change an already loaded selection without seeking, starting it or discarding pause state. */

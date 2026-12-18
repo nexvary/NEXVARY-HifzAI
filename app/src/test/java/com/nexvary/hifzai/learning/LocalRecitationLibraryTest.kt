@@ -41,6 +41,23 @@ class LocalRecitationLibraryTest {
             .exceptionOrNull() is IllegalArgumentException)
     }
 
+    @Test fun quotaAndRemovalOnlyTouchCacheFiles() {
+        val dir = folder.newFolder()
+        val library = LocalRecitationLibrary(RecitationCatalog.create(listOf(entry()), corpus, setOf("generator")),
+            dir) { bytes.inputStream() }
+        val keep = File(dir, "unrelated").apply { writeText("keep") }
+        library.importReviewed("test") { bytes.inputStream() }
+        assertEquals(3L, library.usage().bytes)
+        assertTrue(library.stored("test"))
+        assertTrue(library.removeRecording("test"))
+        assertFalse(library.stored("test"))
+        assertEquals(0, library.usage().files)
+        library.importReviewed("test") { bytes.inputStream() }
+        assertTrue(library.clearFiles())
+        assertTrue(keep.isFile)
+        assertEquals(0L, library.usage().bytes)
+    }
+
     @Test fun reusesValidBytesAndReplacesACorruptCacheEntry() {
         var reads = 0
         val directory = folder.newFolder()

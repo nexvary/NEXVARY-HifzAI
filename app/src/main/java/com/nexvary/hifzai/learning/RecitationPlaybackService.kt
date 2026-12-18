@@ -74,6 +74,7 @@ class RecitationPlaybackService : Service(), LifecycleOwner {
         }
         fun play() { requireMain(); if (!closed && foregroundStarted) queue.play() }
         fun pause() { requireMain(); if (!closed && foregroundStarted) queue.pause() }
+        fun seekTo(ms: Long) { requireMain(); if (!closed && foregroundStarted) queue.seekTo(ms) }
         fun speed(value: Float) { requireMain(); check(!closed); queue.setPlaybackSpeed(value) }
         fun stop() { requireMain(); stopPlayback() }
         fun snapshot(): LocalRecitationQueue.Snapshot = queue.snapshot()
@@ -95,6 +96,7 @@ class RecitationPlaybackService : Service(), LifecycleOwner {
         })
         session = MediaSession(this, "local-reviewed-recitation")
         session.setCallback(object : MediaSession.Callback() {
+            override fun onSeekTo(pos: Long) { binder.seekTo(pos) }
             override fun onPlay() { binder.play() }
             override fun onPause() { binder.pause() }
             override fun onStop() { stopPlayback() }
@@ -131,7 +133,7 @@ class RecitationPlaybackService : Service(), LifecycleOwner {
         }
         session.setPlaybackState(PlaybackState.Builder()
             .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or
-                PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP)
+                PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_STOP)
             .setState(mediaState, state.playback?.positionMs?.toLong() ?: 0L,
                 if (playing) state.playback?.speed ?: 1f else 0f).build())
         if (lastPublished?.address != state.address || lastPublished?.playback?.durationMs != state.playback?.durationMs) {

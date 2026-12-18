@@ -8,8 +8,9 @@ import android.os.Looper
 
 /** Offline adapter for future approved assets. No external recordings bundled or fetched. */
 class LicensedRecitationPlayer(context: Context,
-    private val rightsHandler: Handler = Handler(Looper.getMainLooper()), keepAwake: Boolean = false) {
-    private val player = LocalAudioPlayer(context, keepAwake)
+    private val rightsHandler: Handler = Handler(Looper.getMainLooper()), keepAwake: Boolean = false,
+    completed: () -> Unit = {}) {
+    private val player = LocalAudioPlayer(context, keepAwake, completed)
     private var currentRights: RecitationRights? = null
     private val expiryCheck = object : Runnable {
         override fun run() {

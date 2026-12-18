@@ -331,6 +331,10 @@ class HifzUiSmokeTest {
         rule.onNodeWithText("الإعدادات").performClick()
         click("دليل القراء")
         screenshot("hifz-reciters.png")
+        click("مساحة التلاوات المحلية")
+        rule.waitUntil(10000) { rule.onAllNodesWithText("عدد الملفات", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("عدد الملفات", substring = true).performScrollTo()
+        screenshot("hifz-audio-storage.png")
     }
 
 }

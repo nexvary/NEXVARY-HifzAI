@@ -128,6 +128,11 @@ class RecitationLibraryUiTest {
         screenshot("library-playback")
         click("إيقاف التلاوة مؤقتًا")
         await(LocalRecitationQueue.Phase.PAUSED)
+        click("تقديم خمس ثوانٍ")
+        rule.waitUntil(8000) { (playback.state.value.playback?.playback?.positionMs ?: 0) >= 4500 }
+        click("رجوع خمس ثوانٍ")
+        rule.waitUntil(8000) { (playback.state.value.playback?.playback?.positionMs ?: 10000) < 4500 }
+        assertEquals(LocalRecitationQueue.Phase.PAUSED, playback.state.value.playback?.phase)
         rule.onNodeWithContentDescription("سرعة التلاوة الحالية").performScrollTo()
             .performSemanticsAction(SemanticsActions.SetProgress) { it(1.5f) }
         rule.waitUntil(8000) { playback.state.value.playback?.playback?.speed == 1.5f }

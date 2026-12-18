@@ -16,7 +16,8 @@ import android.os.PowerManager
 import java.io.File
 
 /** Local files only. Does not record, upload, classify recitation or grant recording rights. */
-class LocalAudioPlayer(context: Context, private val keepAwake: Boolean = false) {
+class LocalAudioPlayer(context: Context, private val keepAwake: Boolean = false,
+    private val completed: () -> Unit = {}) {
     enum class Phase { EMPTY, READY, PLAYING, PAUSED, COMPLETED }
     data class Snapshot(val phase: Phase, val positionMs: Int, val durationMs: Int,
         val speed: Float, val extraRepeats: Int, val completedPlays: Int, val interruptions: Long = 0)
@@ -69,6 +70,7 @@ class LocalAudioPlayer(context: Context, private val keepAwake: Boolean = false)
                     } else {
                         phase = Phase.COMPLETED
                         manager.abandonAudioFocusRequest(focus)
+                        completed()
                     }
                 }
             } }

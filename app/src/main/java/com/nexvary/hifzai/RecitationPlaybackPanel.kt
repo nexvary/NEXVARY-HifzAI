@@ -44,6 +44,13 @@ internal fun RecitationPlaybackPanel(controller: RecitationLibraryViewModel) {
         Text("سرعة التلاوة الحالية ${playbackSpeedLabel(speed)}")
         Slider(value = speed, onValueChange = controller::speed, valueRange = 0.5f..1.5f, steps = 3,
             modifier = Modifier.semantics { contentDescription = "سرعة التلاوة الحالية" })
+        snapshot?.playback?.takeIf { it.durationMs > 0 }?.let { audio ->
+            Text("موضع التشغيل ${audio.positionMs / 1000} من ${audio.durationMs / 1000} ثانية")
+            OutlinedButton(onClick = { controller.seekTo(audio.positionMs - 5000L) },
+                modifier = Modifier.fillMaxWidth()) { Text("رجوع خمس ثوانٍ") }
+            OutlinedButton(onClick = { controller.seekTo(audio.positionMs + 5000L) },
+                modifier = Modifier.fillMaxWidth()) { Text("تقديم خمس ثوانٍ") }
+        }
         val playing = phase == Phase.PLAYING
         OutlinedButton(onClick = { if (playing) controller.pause() else controller.play() },
             modifier = Modifier.fillMaxWidth()) {

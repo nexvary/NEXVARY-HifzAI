@@ -45,6 +45,7 @@ import com.nexvary.hifzai.learning.VerifiedVerse
 internal fun RecitationRangePreview(corpus: QuranCorpus, reciter: ReciterProfile?, current: VerifiedVerse,
     today: Long, library: LocalRecitationLibrary, playback: RecitationLibraryViewModel) {
     Text("نطاق التلاوة", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+    RecordingStorage(library, playback)
     if (reciter == null) {
         Text("اختر قارئًا مفضلًا من القائمة أدناه للتحقق من توفر نطاق له.")
         RecitationPlaybackPanel(playback)
@@ -99,7 +100,7 @@ internal fun RecitationRangePreview(corpus: QuranCorpus, reciter: ReciterProfile
                 Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         } else {
             Text("عدد التسجيلات المأذونة في النطاق: ${records.size}")
-            records.singleOrNull()?.let { ReviewedImport(library, it) }
+            records.singleOrNull()?.let { ReviewedImport(library, it, playback) }
             LazyColumn(Modifier.heightIn(max = 160.dp)) {
                 items(records, key = { it.rights.recordingId }) { record ->
                     Text("${corpus.info(record.address.chapter).arabicName} • الآية ${record.address.ayah}")

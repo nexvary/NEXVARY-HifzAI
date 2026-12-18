@@ -141,6 +141,7 @@ internal class RecitationLibraryViewModel : ViewModel() {
         }, playback = outcome)
     }
 
+    fun seekTo(ms: Long) { binding?.player?.seekTo(ms) }
     fun play() { binding?.player?.play() }
     fun pause() { binding?.player?.pause() }
     fun speed(value: Float) {
