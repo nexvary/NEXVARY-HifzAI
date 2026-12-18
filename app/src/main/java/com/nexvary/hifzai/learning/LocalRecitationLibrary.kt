@@ -82,12 +82,14 @@ internal class LocalRecitationLibrary(
         private const val QUOTA_BYTES = 250_000_000L
         private val cacheLock = Any()
 
-        // Add entries only after review of the recording, its reference and distribution rights.
-        private val bundledRecords = emptyList<CatalogRecording>()
-
         fun bundled(context: Context, corpus: QuranCorpus): LocalRecitationLibrary {
             val app = context.applicationContext
-            return LocalRecitationLibrary(RecitationCatalog.create(bundledRecords, corpus),
+            val catalog = runCatching {
+                app.assets.open("recitation-register.json").bufferedReader().use {
+                    PackagedRegister.read(it.readText(), corpus)
+                }
+            }.getOrElse { RecitationCatalog.create(emptyList(), corpus) }
+            return LocalRecitationLibrary(catalog,
                 File(app.noBackupFilesDir, "reviewed-recitation-cache")) { id ->
                 app.assets.open("recitations/$id.audio")
             }

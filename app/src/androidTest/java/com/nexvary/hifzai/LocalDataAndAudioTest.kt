@@ -368,6 +368,15 @@ class LocalDataAndAudioTest {
         } finally { notebook.clear() }
     }
 
+    @Test fun noUnregisteredPlayableRecordAndNoFallbackToInvalidSchema() {
+        val corpus = QuranCorpus.load(context)
+        val raw = context.assets.open("recitation-register.json").bufferedReader().use { it.readText() }
+        assertTrue(PackagedRegister.read(raw, corpus).recordings.isEmpty())
+        assertTrue(runCatching { PackagedRegister.read("""{"schema":2,"recordings":[]}""", corpus) }.isFailure)
+        assertTrue(runCatching { PackagedRegister.read("""{"schema":1,"recordings":[{}]}""", corpus) }.isFailure)
+        assertTrue(LocalRecitationLibrary.bundled(context, corpus).catalog.recordings.isEmpty())
+    }
+
     @Test fun shortProfilesRequireSupervisionAndDeleteOnlyOneRecord() {
         val profiles = com.nexvary.hifzai.learning.ChildProfiles(context)
         val personal = context.getSharedPreferences("hifz_progress_v1", 0).all

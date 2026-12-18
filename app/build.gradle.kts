@@ -97,4 +97,9 @@ val verifyMushaf = tasks.register<Exec>("verifyMushaf") {
     commandLine("python3", "-m", "unittest", "test_embedded_quran", "test_partition_metadata")
     environment("PYTHONPATH", rootProject.file("tests").absolutePath)
 }
-tasks.named("preBuild") { dependsOn(verifyMushaf) }
+val verifyAudioRegister = tasks.register<Exec>("verifyAudioRegister") {
+    group = "verification"
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "tools/verify_recording_register.py")
+}
+tasks.named("preBuild") { dependsOn(verifyMushaf, verifyAudioRegister) }
