@@ -1,0 +1,6718 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "group": "androidx.activity",
+      "name": "activity-compose",
+      "version": "1.9.3",
+      "purl": "pkg:maven/androidx.activity/activity-compose@1.9.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "activity-compose-1.9.3.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f5098a9e2b173a6c5a48f08251e7e949be12e6ee8b3a587b13b0830f1639297"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.activity:activity-compose:1.9.3/activity-compose-1.9.3.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.activity",
+      "name": "activity-ktx",
+      "version": "1.9.3",
+      "purl": "pkg:maven/androidx.activity/activity-ktx@1.9.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "activity-ktx-1.9.3.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e2da34f68cac557986280198e5c1546b8a245269b050b1cc90b56916dbf69201"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.activity:activity-ktx:1.9.3/activity-ktx-1.9.3.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.activity",
+      "name": "activity",
+      "version": "1.9.3",
+      "purl": "pkg:maven/androidx.activity/activity@1.9.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "activity-1.9.3.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e45d2023dc17d715ffff3dc5792f798642c4ae11c948006b1752ab9edda5707"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.activity:activity:1.9.3/activity-1.9.3.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.annotation",
+      "name": "annotation-experimental",
+      "version": "1.4.1",
+      "purl": "pkg:maven/androidx.annotation/annotation-experimental@1.4.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "annotation-experimental-1.4.1.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6bd4c7c7476f8260cd3bdbb81183583e93fc9f790c27dea7dc314181cbf87aa0"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.annotation:annotation-experimental:1.4.1/annotation-experimental-1.4.1.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.annotation",
+      "name": "annotation-jvm",
+      "version": "1.9.1",
+      "purl": "pkg:maven/androidx.annotation/annotation-jvm@1.9.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "annotation-jvm-1.9.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.annotation:annotation-jvm:1.9.1/annotation-jvm-1.9.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.arch.core",
+      "name": "core-common",
+      "version": "2.2.0",
+      "purl": "pkg:maven/androidx.arch.core/core-common@2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "core-common-2.2.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.arch.core:core-common:2.2.0/core-common-2.2.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.arch.core",
+      "name": "core-runtime",
+      "version": "2.2.0",
+      "purl": "pkg:maven/androidx.arch.core/core-runtime@2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "core-runtime-2.2.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a1be5e0caa2b07623862af6ae21b3ab0718123245184d0e30dea81b53f990a47"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.arch.core:core-runtime:2.2.0/core-runtime-2.2.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.autofill",
+      "name": "autofill",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.autofill/autofill@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "autofill-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9468f56e05006ea151a426c54957cd0799b8b83a579d2846dd22061f33e5ecd"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.autofill:autofill:1.0.0/autofill-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.collection",
+      "name": "collection-jvm",
+      "version": "1.5.0",
+      "purl": "pkg:maven/androidx.collection/collection-jvm@1.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "collection-jvm-1.5.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "70b35924e4babcdffa37d0e575ee039c56a2d97123342624c48b603233704341"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.collection:collection-jvm:1.5.0/collection-jvm-1.5.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.collection",
+      "name": "collection-ktx",
+      "version": "1.5.0",
+      "purl": "pkg:maven/androidx.collection/collection-ktx@1.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "collection-ktx-1.5.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "939b4a8697640e77d83e4e8b4c4a9d18f8130198c5961194af8dd9db9dc7c353"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.collection:collection-ktx:1.5.0/collection-ktx-1.5.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.animation",
+      "name": "animation-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.animation/animation-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "animation.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "543635ec33c67bae335c54228e9573db47912b4a04f559f67b18e532cc39ef33"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.animation:animation-android:1.10.6/animation.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.animation",
+      "name": "animation-core-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.animation/animation-core-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "animation-core.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "72a59e1ed74b4d1693f0311350ea885985d00830fb340e2578c8df01a4e808de"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.animation:animation-core-android:1.10.6/animation-core.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.foundation",
+      "name": "foundation-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.foundation/foundation-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "foundation.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7135bd5f1cd36d2320028a8a5737f930e1df3bdf81d8c1e0babc9b160d826741"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.foundation:foundation-android:1.10.6/foundation.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.foundation",
+      "name": "foundation-layout-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.foundation/foundation-layout-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "foundation-layout.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "872c0a93f962517dcc974a63e05f3f43a696b155e08e94411fe4137511c467fd"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.foundation:foundation-layout-android:1.10.6/foundation-layout.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.material3",
+      "name": "material3-android",
+      "version": "1.4.0",
+      "purl": "pkg:maven/androidx.compose.material3/material3-android@1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "material3.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a37e8b36df3822fe1e6059f0f9fafda8800388860477624ac1b9422c418a36e"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.material3:material3-android:1.4.0/material3.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.material",
+      "name": "material-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.material/material-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "material.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2b7911ed559f77ea2f1e98249aa2d3bad5a8f712924278c80725eefa9646f9c5"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.material:material-android:1.10.6/material.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.material",
+      "name": "material-icons-core-android",
+      "version": "1.7.8",
+      "purl": "pkg:maven/androidx.compose.material/material-icons-core-android@1.7.8",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "material-icons-core-release.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "332c06b25e662cc417fb087e76b8faa5cb249f4992ffa3360084a3d4ab882284"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.material:material-icons-core-android:1.7.8/material-icons-core-release.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.material",
+      "name": "material-icons-extended-android",
+      "version": "1.7.8",
+      "purl": "pkg:maven/androidx.compose.material/material-icons-extended-android@1.7.8",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "material-icons-extended-release.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "64e86269f1106848981dd76f0046f81b46f3bd92efb22645de8fd044c0402b61"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.material:material-icons-extended-android:1.7.8/material-icons-extended-release.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.material",
+      "name": "material-ripple-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.material/material-ripple-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "material-ripple.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2e73e024d84a428c4db483c77cdda42e48577719ab8ba930730f37894523c82"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.material:material-ripple-android:1.10.6/material-ripple.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.runtime",
+      "name": "runtime-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.runtime/runtime-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "runtime.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3313cd94834e8088d5301f1dfd6ccb000174498d3c867434fb25e4425b37c04"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.runtime:runtime-android:1.10.6/runtime.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.runtime",
+      "name": "runtime-annotation-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.runtime/runtime-annotation-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "runtime-annotation.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41a0758b5cb7d9418aa87d8ce60b0cf0e59689938fa4efd0a4ae0a919ec3392c"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.runtime:runtime-annotation-android:1.10.6/runtime-annotation.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.runtime",
+      "name": "runtime-retain-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.runtime/runtime-retain-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "runtime-retain.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "80048c6d2eacfa6b5745eee68cc3c8001aeb783a78bb56e8cbe77e297f3427f3"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.runtime:runtime-retain-android:1.10.6/runtime-retain.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.runtime",
+      "name": "runtime-saveable-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.runtime/runtime-saveable-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "runtime-saveable.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b848c4a8c6cedaf031003030e0eafd9d079b375e087b052affb73ef72d566502"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.runtime:runtime-saveable-android:1.10.6/runtime-saveable.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85c9c973c9f720340e138d376f6e8c0a27e54d023b9fbaaf281ed407c56d98b7"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-android:1.10.6/ui.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-geometry-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-geometry-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-geometry.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ac56aa1659ffd92e5a2b2214d0c39a8c1261f0196c19cb9d7fb4695849af73fe"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-geometry-android:1.10.6/ui-geometry.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-graphics-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-graphics-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-graphics.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "926bb0e8b5aacb51deba00c874ec285644b616a96cdb0c7e53f29aed257f5a2b"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-graphics-android:1.10.6/ui-graphics.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-test-manifest",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-test-manifest@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-test-manifest-1.10.6.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69251085ca9853c8acca064cb02f629badaf513faa67e6f958e4b528f03daee8"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-test-manifest:1.10.6/ui-test-manifest-1.10.6.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-text-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-text-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-text.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b66e9680d080e8afd46e876ca3cf73db48e773965e7d6406bfc521832a06dec9"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-text-android:1.10.6/ui-text.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-tooling-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-tooling-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-tooling.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2208ef1a4c1af3fdbfb8ee851298b3fbc7da7d851970a1f581e6cf620d4d621"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-tooling-android:1.10.6/ui-tooling.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-tooling-data-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-tooling-data-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-tooling-data.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f3d495c66d3a95b182ea98a3075c1f9fe50e1028b577b0afc2d9858f85a59753"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-tooling-data-android:1.10.6/ui-tooling-data.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-tooling-preview-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-tooling-preview-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-tooling-preview.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "009d5d06dd18c713b5937a50291b648d6f027fcfb52abaac22661643a5204793"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-tooling-preview-android:1.10.6/ui-tooling-preview.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-unit-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-unit-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-unit.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5639769ead88bff570bee0f02d88f3889d0e0b0f5c049c0fa4da569ce6f2b5f4"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-unit-android:1.10.6/ui-unit.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.compose.ui",
+      "name": "ui-util-android",
+      "version": "1.10.6",
+      "purl": "pkg:maven/androidx.compose.ui/ui-util-android@1.10.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ui-util.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30b6d04f212edf39ef4fa7b8e27e42f53133d2bbad7f05eae6f97b32773f25f3"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.compose.ui:ui-util-android:1.10.6/ui-util.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.concurrent",
+      "name": "concurrent-futures",
+      "version": "1.1.0",
+      "purl": "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "concurrent-futures-1.1.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.concurrent:concurrent-futures:1.1.0/concurrent-futures-1.1.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.core",
+      "name": "core-ktx",
+      "version": "1.16.0",
+      "purl": "pkg:maven/androidx.core/core-ktx@1.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "core-ktx-1.16.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1766dbd82f64a12dcd359ecb6f15f3cf35db4d66d22961a7c51b2ffc6468314c"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.core:core-ktx:1.16.0/core-ktx-1.16.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.core",
+      "name": "core-viewtree",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.core/core-viewtree@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "core-viewtree-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dc1b678d58ebcf2bfa1587be68ff826694ce3d221251b9ef30d4d4b36297e6de"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.core:core-viewtree:1.0.0/core-viewtree-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.core",
+      "name": "core",
+      "version": "1.16.0",
+      "purl": "pkg:maven/androidx.core/core@1.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "core-1.16.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6bf03d39dbe3744acce227d3b697374c3625aae1025fbec8ad9fd7bd58bce431"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.core:core:1.16.0/core-1.16.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.customview",
+      "name": "customview-poolingcontainer",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.customview/customview-poolingcontainer@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "customview-poolingcontainer-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3584102fc49bf399c56e3b7be4bfe12000c46112320cd8cf85cc0a8f93f3e752"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.customview:customview-poolingcontainer:1.0.0/customview-poolingcontainer-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.documentfile",
+      "name": "documentfile",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.documentfile/documentfile@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "documentfile-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "865a061ef2fad16522f8433536b8d47208c46ff7c7745197dfa1eeb481869487"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.documentfile:documentfile:1.0.0/documentfile-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.dynamicanimation",
+      "name": "dynamicanimation",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.dynamicanimation/dynamicanimation@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "dynamicanimation-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce005162c229bf308d2d5b12fb6cad0874069cbbeaccee63a8193bd08d40de04"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.dynamicanimation:dynamicanimation:1.0.0/dynamicanimation-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.emoji2",
+      "name": "emoji2",
+      "version": "1.4.0",
+      "purl": "pkg:maven/androidx.emoji2/emoji2@1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "emoji2-1.4.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "433febd3434a45667176c76a64f3f205ca6335a6b544c5b5d57f25a38a375242"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.emoji2:emoji2:1.4.0/emoji2-1.4.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.graphics",
+      "name": "graphics-path",
+      "version": "1.0.1",
+      "purl": "pkg:maven/androidx.graphics/graphics-path@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "graphics-path-1.0.1.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ca4032b6d79b351f0b59ad4b580eddbb9423e1652f7c958830687f1eee2ec03"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.graphics:graphics-path:1.0.1/graphics-path-1.0.1.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.interpolator",
+      "name": "interpolator",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.interpolator/interpolator@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "interpolator-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33193135a64fe21fa2c35eec6688f1a76e512606c0fc83dc1b689e37add7732a"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.interpolator:interpolator:1.0.0/interpolator-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.legacy",
+      "name": "legacy-support-core-utils",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "legacy-support-core-utils-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7edcf01d5b52b3034073027bc4775b78a4764bb6202bb91d61c829add8dd1c7"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.legacy:legacy-support-core-utils:1.0.0/legacy-support-core-utils-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-common-java8",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-common-java8@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-common-java8-2.9.4.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "497dd84de9f2fd46324f25f9a3af032d3a23d087e87af515c4b19435f6d6a651"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-common-java8:2.9.4/lifecycle-common-java8-2.9.4.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-common-jvm",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-common-jvm@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-common-jvm-2.9.4.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "37d89b2101f074ac6c260917dabb185607645ee200aa3018c7c5bde70edcf184"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-common-jvm:2.9.4/lifecycle-common-jvm-2.9.4.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-livedata-core-ktx",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core-ktx@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-livedata-core-ktx-2.9.4.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f55b7a8d433e9b8163154ccaa42fa2be55c70cd1ede5eeea521a4b4b884dd4fe"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.4/lifecycle-livedata-core-ktx-2.9.4.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-livedata-core",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-livedata-core-2.9.4.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ea866f0c379d1f92837994010ab5ac0a5d5499dbab521efc71b3bc2b497d6ba4"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-livedata-core:2.9.4/lifecycle-livedata-core-2.9.4.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-livedata",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-livedata-2.9.4.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f240c2c94a96d4a5eae5d379c2a8589d426a33b989d83ae9f0e01f69502c0181"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-livedata:2.9.4/lifecycle-livedata-2.9.4.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-process",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-process@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-process-2.9.4.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4784b8d083c211e076d9115bfa1737f7e0f62b553e801cf50caa4400e34a95d6"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-process:2.9.4/lifecycle-process-2.9.4.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-runtime-android",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-android@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-runtime-release.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "86f16a1330eb23600ba90d0334b3e1db38d3a30c8b1efcd92ca21aa85afa8173"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-runtime-android:2.9.4/lifecycle-runtime-release.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-runtime-compose-android",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-compose-android@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-runtime-compose-release.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b6803f906a89fd85c77df343dd4aeeb349125ca79e12d55d68d4cf42f42231f6"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4/lifecycle-runtime-compose-release.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-runtime-ktx-android",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx-android@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-runtime-ktx.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "970199c9ed1ac13d620aa8de7f8abbc28ce80653c3ce328d0ac2f15272b56e1b"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.4/lifecycle-runtime-ktx.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-viewmodel-android",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-android@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-viewmodel-release.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b236b2e504db5ca5d09334fef05aa8cdc31ee35a433c3aa4d0420efa9613332"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-viewmodel-android:2.9.4/lifecycle-viewmodel-release.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-viewmodel-ktx",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-viewmodel-ktx-2.9.4.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7d58bb86bb8e2ccc607d1f8570e714810f7cfb3feba37d375ff1646383435a1"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4/lifecycle-viewmodel-ktx-2.9.4.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-viewmodel-savedstate-android",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate-android@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-viewmodel-savedstate-release.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "079441c43fa3ff8ea7a02df3b12eec483c3e57583f832cfaff663750527c1421"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.4/lifecycle-viewmodel-savedstate-release.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.lifecycle",
+      "name": "lifecycle-viewmodel",
+      "version": "2.9.4",
+      "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.9.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lifecycle-viewmodel-2.9.4.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cab404b05d5faed209104a2aef14c0cbb316ab9fabe4a8f037b043e5d2f43435"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.lifecycle:lifecycle-viewmodel:2.9.4/lifecycle-viewmodel-2.9.4.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.loader",
+      "name": "loader",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.loader/loader@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "loader-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "11f735cb3b55c458d470bed9e25254375b518b4b1bad6926783a7026db0f5025"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.loader:loader:1.0.0/loader-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.localbroadcastmanager",
+      "name": "localbroadcastmanager",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "localbroadcastmanager-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e71c328ceef5c4a7d76f2d86df1b65d65fe2acf868b1a4efd84a3f34336186d8"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.localbroadcastmanager:localbroadcastmanager:1.0.0/localbroadcastmanager-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.print",
+      "name": "print",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.print/print@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "print-1.0.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d5c7f3135a1bba661fc373fd72e11eb0a4adbb3396787826dd8e4190d5d9edd"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.print:print:1.0.0/print-1.0.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.profileinstaller",
+      "name": "profileinstaller",
+      "version": "1.4.0",
+      "purl": "pkg:maven/androidx.profileinstaller/profileinstaller@1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "profileinstaller-1.4.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d502141fcce902430f62b674c32aecd0f75262e7ee2cd15c74adb617cd13130a"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.profileinstaller:profileinstaller:1.4.0/profileinstaller-1.4.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.savedstate",
+      "name": "savedstate-android",
+      "version": "1.3.2",
+      "purl": "pkg:maven/androidx.savedstate/savedstate-android@1.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "savedstate-release.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e26f137705596d09d3f4f52559a29026d9a1a6688be7f1a948316a4f1e39b20"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.savedstate:savedstate-android:1.3.2/savedstate-release.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.savedstate",
+      "name": "savedstate-compose-android",
+      "version": "1.3.2",
+      "purl": "pkg:maven/androidx.savedstate/savedstate-compose-android@1.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "savedstate-compose.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "93426691f25441cc3179494b25f401a8a468aabbee4c40b90c0327413fd65523"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.savedstate:savedstate-compose-android:1.3.2/savedstate-compose.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.savedstate",
+      "name": "savedstate-ktx",
+      "version": "1.3.2",
+      "purl": "pkg:maven/androidx.savedstate/savedstate-ktx@1.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "savedstate-ktx-1.3.2.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1c300732ece8e9d0001fb19cc693b0f77f19e77cdf90ca5c4cd56d5e6951d02b"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.savedstate:savedstate-ktx:1.3.2/savedstate-ktx-1.3.2.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.startup",
+      "name": "startup-runtime",
+      "version": "1.1.1",
+      "purl": "pkg:maven/androidx.startup/startup-runtime@1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "startup-runtime-1.1.1.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0a6329a371262fe4c450372b70fdaf33b769ef6917094723787cfce896b1dd3"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.startup:startup-runtime:1.1.1/startup-runtime-1.1.1.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.tracing",
+      "name": "tracing",
+      "version": "1.2.0",
+      "purl": "pkg:maven/androidx.tracing/tracing@1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "tracing-1.2.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6faa90390d1fdbf0adb9a99bf99de67b94c6c6f35aea9510593a9d17973736a2"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.tracing:tracing:1.2.0/tracing-1.2.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.transition",
+      "name": "transition",
+      "version": "1.6.0",
+      "purl": "pkg:maven/androidx.transition/transition@1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "transition-1.6.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "248c45e1254d31181d2047b0b01394f09a2e539a5d9e89b773d53c62c96860f6"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.transition:transition:1.6.0/transition-1.6.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.versionedparcelable",
+      "name": "versionedparcelable",
+      "version": "1.1.1",
+      "purl": "pkg:maven/androidx.versionedparcelable/versionedparcelable@1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "versionedparcelable-1.1.1.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57e8d93260d18d5b9007c9eed3c64ad159de90c8609ebfc74a347cbd514535a4"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.versionedparcelable:versionedparcelable:1.1.1/versionedparcelable-1.1.1.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.window",
+      "name": "window-core-android",
+      "version": "1.5.0",
+      "purl": "pkg:maven/androidx.window/window-core-android@1.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "window-core.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0d50db0756194a6d49a66ad8dafd17b24b4c5fbd8379375056e2eb9bdfeaf22"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.window:window-core-android:1.5.0/window-core.aar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.window",
+      "name": "window",
+      "version": "1.5.0",
+      "purl": "pkg:maven/androidx.window/window@1.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "window-1.5.0.aar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5de2d48aa578402f46deb5294a955cee62f0c7d8c1840ef626fc7afb8abe22f9"
+        }
+      ],
+      "bom-ref": "debug-runtime/androidx.window:window:1.5.0/window-1.5.0.aar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "listenablefuture",
+      "version": "1.0",
+      "purl": "pkg:maven/com.google.guava/listenablefuture@1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "listenablefuture-1.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e4ad7607e5c0477c6f890ef26a49cb8d1bb4dffb650bab4502afee64644e3069"
+        }
+      ],
+      "bom-ref": "debug-runtime/com.google.guava:listenablefuture:1.0/listenablefuture-1.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-stdlib",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-stdlib-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6558a3d233da56a20934b32159f9db5f86ed5816ef098f78a2c223dc6abb79dd"
+        }
+      ],
+      "bom-ref": "debug-runtime/org.jetbrains.kotlin:kotlin-stdlib:2.2.21/kotlin-stdlib-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlinx",
+      "name": "kotlinx-coroutines-android",
+      "version": "1.9.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlinx-coroutines-android-1.9.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd783acd2f9738845d58380f46f45b5cde95d0cb03027d56725338b26bfc4d72"
+        }
+      ],
+      "bom-ref": "debug-runtime/org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0/kotlinx-coroutines-android-1.9.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlinx",
+      "name": "kotlinx-coroutines-core-jvm",
+      "version": "1.9.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlinx-coroutines-core-jvm-1.9.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a"
+        }
+      ],
+      "bom-ref": "debug-runtime/org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0/kotlinx-coroutines-core-jvm-1.9.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlinx",
+      "name": "kotlinx-serialization-core-jvm",
+      "version": "1.7.3",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core-jvm@1.7.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlinx-serialization-core-jvm-1.7.3.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0adde45864144475385cf4aa7e0b7feb27f61fcf9472665ed98cc971b06b1eb"
+        }
+      ],
+      "bom-ref": "debug-runtime/org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains",
+      "name": "annotations",
+      "version": "23.0.0",
+      "purl": "pkg:maven/org.jetbrains/annotations@23.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "annotations-23.0.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+        }
+      ],
+      "bom-ref": "debug-runtime/org.jetbrains:annotations:23.0.0/annotations-23.0.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jspecify",
+      "name": "jspecify",
+      "version": "1.0.0",
+      "purl": "pkg:maven/org.jspecify/jspecify@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "debug-runtime"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jspecify-1.0.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+        }
+      ],
+      "bom-ref": "debug-runtime/org.jspecify:jspecify:1.0.0/jspecify-1.0.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.databinding",
+      "name": "databinding-common",
+      "version": "8.10.1",
+      "purl": "pkg:maven/androidx.databinding/databinding-common@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "databinding-common-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "66cab82639dac0f6c2433464c093b074d608c4bb887ec38a9b8bc4ac98126732"
+        }
+      ],
+      "bom-ref": "build-classpath/androidx.databinding:databinding-common:8.10.1/databinding-common-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "androidx.databinding",
+      "name": "databinding-compiler-common",
+      "version": "8.10.1",
+      "purl": "pkg:maven/androidx.databinding/databinding-compiler-common@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "databinding-compiler-common-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b567ded2b488b6f98423fd74cdd676b6a30aa0e35118629f59f0ac0043d30d2"
+        }
+      ],
+      "bom-ref": "build-classpath/androidx.databinding:databinding-compiler-common:8.10.1/databinding-compiler-common-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.databinding",
+      "name": "baseLibrary",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.databinding/baseLibrary@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "baseLibrary-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "794113709dab21b06c262b3795e73cb708fbacae61715f34361e1af6237a1870"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.databinding:baseLibrary:8.10.1/baseLibrary-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.analytics-library",
+      "name": "crash",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.analytics-library/crash@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "crash-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cca97ac29a1329bd310a3e832b6e57f46227e501aa529c00a63df217c5d7df41"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.analytics-library:crash:31.10.1/crash-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.analytics-library",
+      "name": "protos",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.analytics-library/protos@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "protos-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ed1e3035425bc879b22375677906b987b1c632f40f2a83eaae84effd656cb3e"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.analytics-library:protos:31.10.1/protos-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.analytics-library",
+      "name": "shared",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.analytics-library/shared@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "shared-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38d3fda1ac4cb0f8974a4868da1361a03cfab930e52e5729d99bade40382459c"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.analytics-library:shared:31.10.1/shared-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.analytics-library",
+      "name": "tracker",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.analytics-library/tracker@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "tracker-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0fc55e4d215f4b021d881172acef82464061d962dfebb113a0540dc7045928e5"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.analytics-library:tracker:31.10.1/tracker-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build.jetifier",
+      "name": "jetifier-core",
+      "version": "1.0.0-beta10",
+      "purl": "pkg:maven/com.android.tools.build.jetifier/jetifier-core@1.0.0-beta10",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jetifier-core-1.0.0-beta10.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26abb4a13927d9062169c504c9e94fe80e9ae3a4f7b5ab8875ab007536a91f5e"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10/jetifier-core-1.0.0-beta10.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build.jetifier",
+      "name": "jetifier-processor",
+      "version": "1.0.0-beta10",
+      "purl": "pkg:maven/com.android.tools.build.jetifier/jetifier-processor@1.0.0-beta10",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jetifier-processor-1.0.0-beta10.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c5067a7b928237a1271a5e9cb5710e9f80b4973293945bc51e3a4c864ea4bfed"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10/jetifier-processor-1.0.0-beta10.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "aapt2-proto",
+      "version": "8.10.1-12782657",
+      "purl": "pkg:maven/com.android.tools.build/aapt2-proto@8.10.1-12782657",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "aapt2-proto-8.10.1-12782657.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "542852b381e0b6f7886e2de0baa3680ec60c6209c34e1cb90645a689b6122dd4"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:aapt2-proto:8.10.1-12782657/aapt2-proto-8.10.1-12782657.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "aaptcompiler",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/aaptcompiler@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "aaptcompiler-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d620e2f2c5432a290c2389f8ab3c3f846519a5c1cb37dd90ea21c3096adae75"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:aaptcompiler:8.10.1/aaptcompiler-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "apksig",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/apksig@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "apksig-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c070ed1394629d74641aa0906f60b2ffa1ee77e6366a1f93437f59717b1aeb89"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:apksig:8.10.1/apksig-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "apkzlib",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/apkzlib@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "apkzlib-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29091c9457252f997ddfeafb33dd65a373ad45840128f945832d8eafd9118561"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:apkzlib:8.10.1/apkzlib-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "builder-model",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/builder-model@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "builder-model-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2076975e6ef3c326438470f00ac63b93a6862d1b602c4eda114a0b834adf77fc"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:builder-model:8.10.1/builder-model-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "builder-test-api",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/builder-test-api@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "builder-test-api-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78c14054016afd5df7fd597734319cef58fd23974ad14a44ec7bf97a4b2358b2"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:builder-test-api:8.10.1/builder-test-api-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "builder",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/builder@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "builder-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b15ca05ef1d85fb2d69a7dae912ab93548b1cb6d7d1f190626a235694fa77bb4"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:builder:8.10.1/builder-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "bundletool",
+      "version": "1.18.0",
+      "purl": "pkg:maven/com.android.tools.build/bundletool@1.18.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "bundletool-1.18.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b07f346383bac7d5ddbba2794ddc770565a83ae691d80332264d42dd9bfb4507"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:bundletool:1.18.0/bundletool-1.18.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "gradle-api",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/gradle-api@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "gradle-api-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0fa8ee4ec69b7277f69e9261a271d9b63ed13924ae3c85b86058e83feb77f160"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:gradle-api:8.10.1/gradle-api-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "gradle-settings-api",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/gradle-settings-api@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "gradle-settings-api-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "324226a42e6802566a3a00d02353a06cf77b1d34d55f90532fa664db95be7af7"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:gradle-settings-api:8.10.1/gradle-settings-api-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "gradle",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android.tools.build/gradle@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "gradle-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0fe22ce029c548335a75913f7ad517c827c567b8abb84047102034255ae1173"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:gradle:8.10.1/gradle-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "manifest-merger",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.build/manifest-merger@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "manifest-merger-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e10ecb16187c2e8a4a65b1211b9ef2adee0b54efcf361687235eb2e860201f07"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:manifest-merger:31.10.1/manifest-merger-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.build",
+      "name": "transform-api",
+      "version": "2.0.0-deprecated-use-gradle-api",
+      "purl": "pkg:maven/com.android.tools.build/transform-api@2.0.0-deprecated-use-gradle-api",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "transform-api-2.0.0-deprecated-use-gradle-api.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4de4a3d05e1c534c2db9e4588bf34082bb2bd232d8abb9727c430290ce225740"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.build:transform-api:2.0.0-deprecated-use-gradle-api/transform-api-2.0.0-deprecated-use-gradle-api.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.ddms",
+      "name": "ddmlib",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.ddms/ddmlib@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "ddmlib-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "387ce86bcc1292f661d7eff1c2d661a00615c58515ded87c679cb8b78b2e7331"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.ddms:ddmlib:31.10.1/ddmlib-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.layoutlib",
+      "name": "layoutlib-api",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.layoutlib/layoutlib-api@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "layoutlib-api-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b3c87ef6d48cde7188207df085cf7448561f575b788cb4a7addb94d255101a6"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.layoutlib:layoutlib-api:31.10.1/layoutlib-api-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.lint",
+      "name": "lint-model",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.lint/lint-model@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lint-model-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "13303db0817e155a9e51f27ab4c805a0ca96f11acf86093df42b0880847cd313"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.lint:lint-model:31.10.1/lint-model-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.lint",
+      "name": "lint-typedef-remover",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.lint/lint-typedef-remover@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "lint-typedef-remover-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a3ba3babfd79e6fc67bcef647fb4ecfeaf59b481b108f7c2eba4d1c5c6dea8e"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.lint:lint-typedef-remover:31.10.1/lint-typedef-remover-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-device-provider-ddmlib-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-device-provider-ddmlib-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-device-provider-ddmlib-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "047aecdd66e106137f77a52c442f1b83db7d6e8496899800251f206c7f39de65"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-device-provider-ddmlib-proto:31.10.1/android-device-provider-ddmlib-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-device-provider-gradle-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-device-provider-gradle-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-device-provider-gradle-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "65a8291604bfde1f6f75ca8532a381439ec81fd958f32782ab0047fb61d9a7a1"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-device-provider-gradle-proto:31.10.1/android-device-provider-gradle-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-device-provider-profile-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-device-provider-profile-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-device-provider-profile-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e7b098f6e3ecae31b6f7909c343b4ec09aa18d8a89f41bf92077ba4b056f453"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-device-provider-profile-proto:31.10.1/android-device-provider-profile-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-test-plugin-host-additional-test-output-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-test-plugin-host-additional-test-output-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-test-plugin-host-additional-test-output-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6ba7e6ac2208d74c1bb5f1d1464abafc6a45d8710b20455a2dc02adf8726bc83"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-test-plugin-host-additional-test-output-proto:31.10.1/android-test-plugin-host-additional-test-output-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-test-plugin-host-apk-installer-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-test-plugin-host-apk-installer-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-test-plugin-host-apk-installer-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "45705d61b21006e8533e6cf8ab7958a7de6decace68ed6c09db8ade1216d859c"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-test-plugin-host-apk-installer-proto:31.10.1/android-test-plugin-host-apk-installer-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-test-plugin-host-coverage-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-test-plugin-host-coverage-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-test-plugin-host-coverage-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fa86719a3dc5de465f7e0c023184414c27f8fd53a34fd557289c0bf6df340244"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-test-plugin-host-coverage-proto:31.10.1/android-test-plugin-host-coverage-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-test-plugin-host-emulator-control-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-test-plugin-host-emulator-control-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-test-plugin-host-emulator-control-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a4f34aae0f9ffa026dbf7151436dd7ae53becb72622b40f2c479cac8943d9319"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-test-plugin-host-emulator-control-proto:31.10.1/android-test-plugin-host-emulator-control-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-test-plugin-host-logcat-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-test-plugin-host-logcat-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-test-plugin-host-logcat-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1f6ebbacdad559b6efe4eaa29561552b33156395f069cd9703fda09c462dea6"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-test-plugin-host-logcat-proto:31.10.1/android-test-plugin-host-logcat-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools.utp",
+      "name": "android-test-plugin-result-listener-gradle-proto",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools.utp/android-test-plugin-result-listener-gradle-proto@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "android-test-plugin-result-listener-gradle-proto-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d429b9312dffa0503381d1ee1b18a999bd901e7456612b2fb48c6a5d5a2caf88"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools.utp:android-test-plugin-result-listener-gradle-proto:31.10.1/android-test-plugin-result-listener-gradle-proto-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools",
+      "name": "annotations",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools/annotations@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "annotations-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b25995fa7b220d35fbb8e325df071f8291691bfbaff9734c98e38f45ec2a73ee"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools:annotations:31.10.1/annotations-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools",
+      "name": "common",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools/common@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "common-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32fc109f0fdd6069f6e3e386188a6077422e7433369bc30ed51953881d9f8eb1"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools:common:31.10.1/common-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools",
+      "name": "dvlib",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools/dvlib@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "dvlib-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3cf3fdc947788dee8d5baa76cb72a66571174bc4741edf0e3bab97a7ca90e1b"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools:dvlib:31.10.1/dvlib-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools",
+      "name": "repository",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools/repository@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "repository-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb9bcb7159b395d7ba9428206d0f914e670a2aa464f7c5227f5698441155d446"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools:repository:31.10.1/repository-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools",
+      "name": "sdk-common",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools/sdk-common@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "sdk-common-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c8408df75e04498a878f349ea8660ed84d1a4c15e971a021d73810d921279c11"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools:sdk-common:31.10.1/sdk-common-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android.tools",
+      "name": "sdklib",
+      "version": "31.10.1",
+      "purl": "pkg:maven/com.android.tools/sdklib@31.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "sdklib-31.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af153d7550264b9f79ef4a02b0f8917ed4d5a276644ce8de39d7ecf66794de24"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android.tools:sdklib:31.10.1/sdklib-31.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android",
+      "name": "signflinger",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android/signflinger@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "signflinger-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1dca2c683634ee1a294298f9c7179578af6a86e080bdc40f961915bc5c8142f"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android:signflinger:8.10.1/signflinger-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.android",
+      "name": "zipflinger",
+      "version": "8.10.1",
+      "purl": "pkg:maven/com.android/zipflinger@8.10.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "zipflinger-8.10.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba1f32aa255abe4dab66571dd9195305d3027f261f9f4f465898b30cdffd09b3"
+        }
+      ],
+      "bom-ref": "build-classpath/com.android:zipflinger:8.10.1/zipflinger-8.10.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.android",
+      "name": "annotations",
+      "version": "4.1.1.4",
+      "purl": "pkg:maven/com.google.android/annotations@4.1.1.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "annotations-4.1.1.4.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba734e1e84c09d615af6a09d33034b4f0442f8772dec120efb376d86a565ae15"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.android:annotations:4.1.1.4/annotations-4.1.1.4.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.api.grpc",
+      "name": "proto-google-common-protos",
+      "version": "2.48.0",
+      "purl": "pkg:maven/com.google.api.grpc/proto-google-common-protos@2.48.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "proto-google-common-protos-2.48.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "43ec7807459aaa4012e838a1be4ef2d590cf233305da60af5b54f08ec8cf2302"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.api.grpc:proto-google-common-protos:2.48.0/proto-google-common-protos-2.48.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.auto.value",
+      "name": "auto-value-annotations",
+      "version": "1.6.2",
+      "purl": "pkg:maven/com.google.auto.value/auto-value-annotations@1.6.2",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "auto-value-annotations-1.6.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b48b04ddba40e8ac33bf036f06fc43995fc5084bd94bdaace807ce27d3bea3fb"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.auto.value:auto-value-annotations:1.6.2/auto-value-annotations-1.6.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.code.findbugs",
+      "name": "jsr305",
+      "version": "3.0.2",
+      "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jsr305-3.0.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.code.findbugs:jsr305:3.0.2/jsr305-3.0.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.code.gson",
+      "name": "gson",
+      "version": "2.11.0",
+      "purl": "pkg:maven/com.google.code.gson/gson@2.11.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "gson-2.11.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.code.gson:gson:2.11.0/gson-2.11.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.crypto.tink",
+      "name": "tink",
+      "version": "1.7.0",
+      "purl": "pkg:maven/com.google.crypto.tink/tink@1.7.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "tink-1.7.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "88970a456a08ba4c66b01b23e5846ca1095cc14e54cb48363e5d2e15a1307308"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.crypto.tink:tink:1.7.0/tink-1.7.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.dagger",
+      "name": "dagger",
+      "version": "2.28.3",
+      "purl": "pkg:maven/com.google.dagger/dagger@2.28.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "dagger-2.28.3.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f1dd23f8ae34a8e91366723991ead0d6499d1a3e9163ce550c200b02d76a872b"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.dagger:dagger:2.28.3/dagger-2.28.3.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.errorprone",
+      "name": "error_prone_annotations",
+      "version": "2.30.0",
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.30.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "error_prone_annotations-2.30.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "144f3aefbd6e27daec55d3753b2c6b13c1afdaf0cf04816cdb564588ed92f1bd"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.errorprone:error_prone_annotations:2.30.0/error_prone_annotations-2.30.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.flatbuffers",
+      "name": "flatbuffers-java",
+      "version": "1.12.0",
+      "purl": "pkg:maven/com.google.flatbuffers/flatbuffers-java@1.12.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License V2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "flatbuffers-java-1.12.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3f8c088b4dd04a9858721f2e162508c94db0dd86f961e306ee63ef2eda871bf7"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.flatbuffers:flatbuffers-java:1.12.0/flatbuffers-java-1.12.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "failureaccess",
+      "version": "1.0.2",
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.2",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "failureaccess-1.0.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.guava:failureaccess:1.0.2/failureaccess-1.0.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "33.3.1-jre",
+      "purl": "pkg:maven/com.google.guava/guava@33.3.1-jre",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "guava-33.3.1-jre.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4bf0e2c5af8e4525c96e8fde17a4f7307f97f8478f11c4c8e35a0e3298ae4e90"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.guava:guava:33.3.1-jre/guava-33.3.1-jre.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "listenablefuture",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.j2objc",
+      "name": "j2objc-annotations",
+      "version": "3.0.0",
+      "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "j2objc-annotations-3.0.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "88241573467ddca44ffd4d74aa04c2bbfd11bf7c17e0c342c94c9de7a70a7c64"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.j2objc:j2objc-annotations:3.0.0/j2objc-annotations-3.0.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.jimfs",
+      "name": "jimfs",
+      "version": "1.1",
+      "purl": "pkg:maven/com.google.jimfs/jimfs@1.1",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jimfs-1.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c4828e28d7c0a930af9387510b3bada7daa5c04d7c25a75c7b8b081f1c257ddd"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.jimfs:jimfs:1.1/jimfs-1.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.protobuf",
+      "name": "protobuf-java-util",
+      "version": "3.25.5",
+      "purl": "pkg:maven/com.google.protobuf/protobuf-java-util@3.25.5",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "protobuf-java-util-3.25.5.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dacc58b2c3d2fa8d4bddc1acb881e78d6cf7c137dd78bc1d67f6aca732436a8d"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.protobuf:protobuf-java-util:3.25.5/protobuf-java-util-3.25.5.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.protobuf",
+      "name": "protobuf-java",
+      "version": "3.25.5",
+      "purl": "pkg:maven/com.google.protobuf/protobuf-java@3.25.5",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "protobuf-java-3.25.5.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8540247fad9e06baefa8fb45eb313802d019f485f14300e0f9d6b556ed88e753"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.protobuf:protobuf-java:3.25.5/protobuf-java-3.25.5.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.google.testing.platform",
+      "name": "core-proto",
+      "version": "0.0.9-alpha03",
+      "purl": "pkg:maven/com.google.testing.platform/core-proto@0.0.9-alpha03",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "core-proto-0.0.9-alpha03.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d001eb0ccbbfc8cb9eaa193a358e63712974639775647be949ab232c2b29b407"
+        }
+      ],
+      "bom-ref": "build-classpath/com.google.testing.platform:core-proto:0.0.9-alpha03/core-proto-0.0.9-alpha03.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.googlecode.juniversalchardet",
+      "name": "juniversalchardet",
+      "version": "1.0.3",
+      "purl": "pkg:maven/com.googlecode.juniversalchardet/juniversalchardet@1.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Mozilla Public License 1.1 (MPL 1.1)"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "juniversalchardet-1.0.3.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "757bfe906193b8b651e79dc26cd67d6b55d0770a2cdfb0381591504f779d4a76"
+        }
+      ],
+      "bom-ref": "build-classpath/com.googlecode.juniversalchardet:juniversalchardet:1.0.3/juniversalchardet-1.0.3.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.squareup",
+      "name": "javapoet",
+      "version": "1.10.0",
+      "purl": "pkg:maven/com.squareup/javapoet@1.10.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "javapoet-1.10.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "20ef4b82e43ff7c652281a21313cf3b941092467add3fa73509c26f6969efdab"
+        }
+      ],
+      "bom-ref": "build-classpath/com.squareup:javapoet:1.10.0/javapoet-1.10.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.squareup",
+      "name": "javawriter",
+      "version": "2.5.0",
+      "purl": "pkg:maven/com.squareup/javawriter@2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "javawriter-2.5.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fcfb09fb0ea0aa97d3cfe7ea792398081348e468f126b3603cb3803f240197f0"
+        }
+      ],
+      "bom-ref": "build-classpath/com.squareup:javawriter:2.5.0/javawriter-2.5.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.sun.activation",
+      "name": "javax.activation",
+      "version": "1.2.0",
+      "purl": "pkg:maven/com.sun.activation/javax.activation@1.2.0",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "javax.activation-1.2.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "993302b16cd7056f21e779cc577d175a810bb4900ef73cd8fbf2b50f928ba9ce"
+        }
+      ],
+      "bom-ref": "build-classpath/com.sun.activation:javax.activation:1.2.0/javax.activation-1.2.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.sun.istack",
+      "name": "istack-commons-runtime",
+      "version": "3.0.8",
+      "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@3.0.8",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "istack-commons-runtime-3.0.8.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4ffabb06be454a05e4398e20c77fa2b6308d4b88dfbef7ca30a76b5b7d5505ef"
+        }
+      ],
+      "bom-ref": "build-classpath/com.sun.istack:istack-commons-runtime:3.0.8/istack-commons-runtime-3.0.8.jar"
+    },
+    {
+      "type": "library",
+      "group": "com.sun.xml.fastinfoset",
+      "name": "FastInfoset",
+      "version": "1.2.16",
+      "purl": "pkg:maven/com.sun.xml.fastinfoset/FastInfoset@1.2.16",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "FastInfoset-1.2.16.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "056f3a1e144409f21ed16afc26805f58e9a21f3fce1543c42d400719d250c511"
+        }
+      ],
+      "bom-ref": "build-classpath/com.sun.xml.fastinfoset:FastInfoset:1.2.16/FastInfoset-1.2.16.jar"
+    },
+    {
+      "type": "library",
+      "group": "commons-codec",
+      "name": "commons-codec",
+      "version": "1.11",
+      "purl": "pkg:maven/commons-codec/commons-codec@1.11",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "commons-codec-1.11.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e599d5318e97aa48f42136a2927e6dfa4e8881dff0e6c8e3109ddbbff51d7b7d"
+        }
+      ],
+      "bom-ref": "build-classpath/commons-codec:commons-codec:1.11/commons-codec-1.11.jar"
+    },
+    {
+      "type": "library",
+      "group": "commons-io",
+      "name": "commons-io",
+      "version": "2.16.1",
+      "purl": "pkg:maven/commons-io/commons-io@2.16.1",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "commons-io-2.16.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f"
+        }
+      ],
+      "bom-ref": "build-classpath/commons-io:commons-io:2.16.1/commons-io-2.16.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "commons-logging",
+      "name": "commons-logging",
+      "version": "1.2",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.2",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "commons-logging-1.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636"
+        }
+      ],
+      "bom-ref": "build-classpath/commons-logging:commons-logging:1.2/commons-logging-1.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-api",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-api@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-api-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8d3d6dcc71f3ab613d668842282b488bdd93d3e99a0ef5dca7eee6fa734c283"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-api:1.69.1/grpc-api-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-context",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-context@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-context-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "45ef95b8c158a8b5bdd3acb67b9e682ef25414bb148f488ec847438ab64715d4"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-context:1.69.1/grpc-context-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-core",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-core@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-core-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51352cadaecbf9a4a4aa42d93f6f1fc728f1fd01b051680383ed09e5631ffbd0"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-core:1.69.1/grpc-core-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-inprocess",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-inprocess@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-inprocess-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7c6ac0e3abf4b8d582610d632d79417bc3da81254e1a4bcf7f01e8db7bd55ef"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-inprocess:1.69.1/grpc-inprocess-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-netty",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-netty@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-netty-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "52a86ed66f78933e83d1a3fb7162ad1667489564c4556366b7a3579c7024a447"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-netty:1.69.1/grpc-netty-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-protobuf-lite",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-protobuf-lite@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-protobuf-lite-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c29f90fadf3c7620f9359a243c067dd85b73bd765b28f3d95df910ac2d331555"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-protobuf-lite:1.69.1/grpc-protobuf-lite-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-protobuf",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-protobuf@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-protobuf-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4c52ef948fb8987a3baa7d46ba362b7bf307dd3c51f29241cd5c598398a010df"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-protobuf:1.69.1/grpc-protobuf-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-stub",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-stub@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-stub-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e39c63273d53052ebe9f638d8ae98176735ec567328d9a17092cddb6f239b8c2"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-stub:1.69.1/grpc-stub-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.grpc",
+      "name": "grpc-util",
+      "version": "1.69.1",
+      "purl": "pkg:maven/io.grpc/grpc-util@1.69.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "grpc-util-1.69.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd597bd675eaa042f3e3578648d9050c813c4595c5de6869ef9ddbb449006031"
+        }
+      ],
+      "bom-ref": "build-classpath/io.grpc:grpc-util:1.69.1/grpc-util-1.69.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-buffer",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-buffer@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-buffer-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "46d74e79125aacc055c31f18152fdc5d4a569aa8d60091203d0baa833973ac3c"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-buffer:4.1.110.Final/netty-buffer-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-codec-http2",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-codec-http2-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b546c75445a487bb7bcd5a94779caecce33582cf7be31b8b39fc0e65b1ee26fc"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-codec-http2:4.1.110.Final/netty-codec-http2-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-codec-http",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-codec-http-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dc0d6af5054630a70ff0ef354f20aa7a6e46738c9fc5636ed3d4fe77e38bd48d"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-codec-http:4.1.110.Final/netty-codec-http-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-codec-socks",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-codec-socks@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-codec-socks-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "976052a3c9bb280bc6d99f3a29e6404677cf958c3de05b205093d38c006b880c"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-codec-socks:4.1.110.Final/netty-codec-socks-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-codec",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-codec@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-codec-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9eccce9a8d827bb8ce84f9c3183fec58bd1c96a51010cf711297746034af3701"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-codec:4.1.110.Final/netty-codec-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-common",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-common@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-common-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9851ec66548b9e0d41164ce98943cdd4bbe305f68ddbd24eae52e4501a0d7b1a"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-common:4.1.110.Final/netty-common-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-handler-proxy",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-handler-proxy@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-handler-proxy-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad54ab4fe9c47ef3e723d71251126db53e8db543871adb9eafc94446539eff52"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-handler-proxy:4.1.110.Final/netty-handler-proxy-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-handler",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-handler-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d5a08d7de364912e4285968de4d4cce3f01da4bb048d5c6937e5f2af1f8e148a"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-handler:4.1.110.Final/netty-handler-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-resolver",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-resolver@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-resolver-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a2e9b4ae7caa92fc5bd747e11d1dec20d81b18fc00959554302244ac5c56ce70"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-resolver:4.1.110.Final/netty-resolver-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-transport-native-unix-common",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-transport-native-unix-common@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-transport-native-unix-common-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51717bb7471141950390c6713a449fdb1054d07e60737ee7dda7083796cdee48"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-transport-native-unix-common:4.1.110.Final/netty-transport-native-unix-common-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.netty",
+      "name": "netty-transport",
+      "version": "4.1.110.Final",
+      "purl": "pkg:maven/io.netty/netty-transport@4.1.110.Final",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "netty-transport-4.1.110.Final.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a42dd68390ca14b4ff2d40628a096c76485b4adb7c19602d5289321a0669e704"
+        }
+      ],
+      "bom-ref": "build-classpath/io.netty:netty-transport:4.1.110.Final/netty-transport-4.1.110.Final.jar"
+    },
+    {
+      "type": "library",
+      "group": "io.perfmark",
+      "name": "perfmark-api",
+      "version": "0.27.0",
+      "purl": "pkg:maven/io.perfmark/perfmark-api@0.27.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "perfmark-api-0.27.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c7b478503ec524e55df19b424d46d27c8a68aeb801664fadd4f069b71f52d0f6"
+        }
+      ],
+      "bom-ref": "build-classpath/io.perfmark:perfmark-api:0.27.0/perfmark-api-0.27.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "jakarta.activation",
+      "name": "jakarta.activation-api",
+      "version": "1.2.1",
+      "purl": "pkg:maven/jakarta.activation/jakarta.activation-api@1.2.1",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jakarta.activation-api-1.2.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b0a0f52fa8b05c5431921a063ed866efaa41dadf2e3a7ee3e1961f2b0d9645b"
+        }
+      ],
+      "bom-ref": "build-classpath/jakarta.activation:jakarta.activation-api:1.2.1/jakarta.activation-api-1.2.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "jakarta.xml.bind",
+      "name": "jakarta.xml.bind-api",
+      "version": "2.3.2",
+      "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@2.3.2",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jakarta.xml.bind-api-2.3.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69156304079bdeed9fc0ae3b39389f19b3cc4ba4443bc80508995394ead742ea"
+        }
+      ],
+      "bom-ref": "build-classpath/jakarta.xml.bind:jakarta.xml.bind-api:2.3.2/jakarta.xml.bind-api-2.3.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "javax.annotation",
+      "name": "javax.annotation-api",
+      "version": "1.3.2",
+      "purl": "pkg:maven/javax.annotation/javax.annotation-api@1.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "CDDL + GPLv2 with classpath exception"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "javax.annotation-api-1.3.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e04ba5195bcd555dc95650f7cc614d151e4bcd52d29a10b8aa2197f3ab89ab9b"
+        }
+      ],
+      "bom-ref": "build-classpath/javax.annotation:javax.annotation-api:1.3.2/javax.annotation-api-1.3.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "javax.inject",
+      "name": "javax.inject",
+      "version": "1",
+      "purl": "pkg:maven/javax.inject/javax.inject@1",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "javax.inject-1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+        }
+      ],
+      "bom-ref": "build-classpath/javax.inject:javax.inject:1/javax.inject-1.jar"
+    },
+    {
+      "type": "library",
+      "group": "net.java.dev.jna",
+      "name": "jna-platform",
+      "version": "5.6.0",
+      "purl": "pkg:maven/net.java.dev.jna/jna-platform@5.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL, version 2.1"
+          }
+        },
+        {
+          "license": {
+            "name": "Apache License v2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jna-platform-5.6.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ecea8bf2b1b39963939d18b70464eef60c508fed8820f9dcaba0c35518eabf7"
+        }
+      ],
+      "bom-ref": "build-classpath/net.java.dev.jna:jna-platform:5.6.0/jna-platform-5.6.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "net.java.dev.jna",
+      "name": "jna",
+      "version": "5.6.0",
+      "purl": "pkg:maven/net.java.dev.jna/jna@5.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL, version 2.1"
+          }
+        },
+        {
+          "license": {
+            "name": "Apache License v2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jna-5.6.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5557e235a8aa2f9766d5dc609d67948f2a8832c2d796cea9ef1d6cbe0b3b7eaf"
+        }
+      ],
+      "bom-ref": "build-classpath/net.java.dev.jna:jna:5.6.0/jna-5.6.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "net.sf.jopt-simple",
+      "name": "jopt-simple",
+      "version": "4.9",
+      "purl": "pkg:maven/net.sf.jopt-simple/jopt-simple@4.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "The MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jopt-simple-4.9.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26c5856e954b5f864db76f13b86919b59c6eecf9fd930b96baa8884626baf2f5"
+        }
+      ],
+      "bom-ref": "build-classpath/net.sf.jopt-simple:jopt-simple:4.9/jopt-simple-4.9.jar"
+    },
+    {
+      "type": "library",
+      "group": "net.sf.kxml",
+      "name": "kxml2",
+      "version": "2.3.0",
+      "purl": "pkg:maven/net.sf.kxml/kxml2@2.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD style"
+          }
+        },
+        {
+          "license": {
+            "name": "Public Domain"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kxml2-2.3.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f264dd9f79a1fde10ce5ecc53221eff24be4c9331c830b7d52f2f08a7b633de2"
+        }
+      ],
+      "bom-ref": "build-classpath/net.sf.kxml:kxml2:2.3.0/kxml2-2.3.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.apache.commons",
+      "name": "commons-compress",
+      "version": "1.21",
+      "purl": "pkg:maven/org.apache.commons/commons-compress@1.21",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "commons-compress-1.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6aecfd5459728a595601cfa07258d131972ffc39b492eb48bdd596577a2f244a"
+        }
+      ],
+      "bom-ref": "build-classpath/org.apache.commons:commons-compress:1.21/commons-compress-1.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents",
+      "name": "httpclient",
+      "version": "4.5.14",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.14",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "httpclient-4.5.14.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6"
+        }
+      ],
+      "bom-ref": "build-classpath/org.apache.httpcomponents:httpclient:4.5.14/httpclient-4.5.14.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents",
+      "name": "httpcore",
+      "version": "4.4.16",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.16",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "httpcore-4.4.16.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f"
+        }
+      ],
+      "bom-ref": "build-classpath/org.apache.httpcomponents:httpcore:4.4.16/httpcore-4.4.16.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.apache.httpcomponents",
+      "name": "httpmime",
+      "version": "4.5.6",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpmime@4.5.6",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "httpmime-4.5.6.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b2b1102c18d3c7e05a77214b9b7501a6f6056174ae5604e0e256776eda7553e"
+        }
+      ],
+      "bom-ref": "build-classpath/org.apache.httpcomponents:httpmime:4.5.6/httpmime-4.5.6.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.bitbucket.b_c",
+      "name": "jose4j",
+      "version": "0.9.5",
+      "purl": "pkg:maven/org.bitbucket.b_c/jose4j@0.9.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jose4j-0.9.5.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "808fb3166f3e67dad9811c331029ab1681242fd52b735bc3f33f281167fcc72e"
+        }
+      ],
+      "bom-ref": "build-classpath/org.bitbucket.b_c:jose4j:0.9.5/jose4j-0.9.5.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.bouncycastle",
+      "name": "bcpkix-jdk18on",
+      "version": "1.79",
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.79",
+      "licenses": [
+        {
+          "license": {
+            "name": "Bouncy Castle Licence"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "bcpkix-jdk18on-1.79.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3639a24ddf9ba4b7eba0659b44770e91eba816421888e571f285aadefe532cd6"
+        }
+      ],
+      "bom-ref": "build-classpath/org.bouncycastle:bcpkix-jdk18on:1.79/bcpkix-jdk18on-1.79.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.bouncycastle",
+      "name": "bcprov-jdk18on",
+      "version": "1.79",
+      "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.79",
+      "licenses": [
+        {
+          "license": {
+            "name": "Bouncy Castle Licence"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "bcprov-jdk18on-1.79.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0d81ecc3124536b539bce9aa3fe9621b7f84c9cee371b635a5b31c78b79ab1da"
+        }
+      ],
+      "bom-ref": "build-classpath/org.bouncycastle:bcprov-jdk18on:1.79/bcprov-jdk18on-1.79.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.bouncycastle",
+      "name": "bcutil-jdk18on",
+      "version": "1.79",
+      "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.79",
+      "licenses": [
+        {
+          "license": {
+            "name": "Bouncy Castle Licence"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "bcutil-jdk18on-1.79.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c70b88ada58938cbc2f005d40329054078bcfa1149e6ffc03e9242eb6ab21836"
+        }
+      ],
+      "bom-ref": "build-classpath/org.bouncycastle:bcutil-jdk18on:1.79/bcutil-jdk18on-1.79.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.checkerframework",
+      "name": "checker-qual",
+      "version": "3.43.0",
+      "purl": "pkg:maven/org.checkerframework/checker-qual@3.43.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The MIT License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "checker-qual-3.43.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3fbc2e98f05854c3df16df9abaa955b91b15b3ecac33623208ed6424640ef0f6"
+        }
+      ],
+      "bom-ref": "build-classpath/org.checkerframework:checker-qual:3.43.0/checker-qual-3.43.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.codehaus.mojo",
+      "name": "animal-sniffer-annotations",
+      "version": "1.24",
+      "purl": "pkg:maven/org.codehaus.mojo/animal-sniffer-annotations@1.24",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "animal-sniffer-annotations-1.24.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c720e6e5bcbe6b2f48ded75a47bccdb763eede79d14330102e0d352e3d89ed92"
+        }
+      ],
+      "bom-ref": "build-classpath/org.codehaus.mojo:animal-sniffer-annotations:1.24/animal-sniffer-annotations-1.24.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.glassfish.jaxb",
+      "name": "jaxb-runtime",
+      "version": "2.3.2",
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@2.3.2",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jaxb-runtime-2.3.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e6e0a1e89fb6ff786279e6a0082d5cef52dc2ebe67053d041800737652b4fd1b"
+        }
+      ],
+      "bom-ref": "build-classpath/org.glassfish.jaxb:jaxb-runtime:2.3.2/jaxb-runtime-2.3.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.glassfish.jaxb",
+      "name": "txw2",
+      "version": "2.3.2",
+      "purl": "pkg:maven/org.glassfish.jaxb/txw2@2.3.2",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "txw2-2.3.2.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a6a9f483388d461b81aa9a28c685b8b74c0597993bf1884b04eddbca95f48fe"
+        }
+      ],
+      "bom-ref": "build-classpath/org.glassfish.jaxb:txw2:2.3.2/txw2-2.3.2.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jdom",
+      "name": "jdom2",
+      "version": "2.0.6",
+      "purl": "pkg:maven/org.jdom/jdom2@2.0.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "Similar to Apache License but with the acknowledgment clause removed"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "jdom2-2.0.6.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1345f11ba606d15603d6740551a8c21947c0215640770ec67271fe78bea97cf5"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jdom:jdom2:2.0.6/jdom2-2.0.6.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "abi-tools-api",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/abi-tools-api@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "abi-tools-api-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "239901f317c189b4b4cc8bc5e966943dc19e39259539e668baa5d7ef18eb916a"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:abi-tools-api:2.2.21/abi-tools-api-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "compose-compiler-gradle-plugin",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/compose-compiler-gradle-plugin@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "compose-compiler-gradle-plugin-2.2.21-gradle811.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dc6478dc179f8596c1faec059b1f06fea785f3c05241663690a6f7a160618c2"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.21/compose-compiler-gradle-plugin-2.2.21-gradle811.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "fus-statistics-gradle-plugin",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/fus-statistics-gradle-plugin@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "fus-statistics-gradle-plugin-2.2.21-gradle811.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "27dcf4aeaa5bbb64d861bd29ed60d482f0ffd96244c81e2426b9dac5e7fdc63f"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.2.21/fus-statistics-gradle-plugin-2.2.21-gradle811.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-statistics",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-statistics@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-build-statistics-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8dfdfb2b8f67fcdcc4cee3ef90a25af467ca295853b0ea019d0010acebd6f18a"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-build-statistics:2.2.21/kotlin-build-statistics-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-build-tools-api",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-build-tools-api@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-build-tools-api-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "31645ca52239b221ebd060a00fff8d8516ffdc88bbd9f4e4cd7ddb41a7068c70"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-build-tools-api:2.2.21/kotlin-build-tools-api-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-compiler-runner",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-compiler-runner@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-compiler-runner-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3a422e06bcd35a32a798d191ef6ebb35ea6b39c3553e941d39c01e631fc5c77"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-compiler-runner:2.2.21/kotlin-compiler-runner-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-daemon-client",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-daemon-client@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-daemon-client-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3ce2ca3c5d7bc7c87c4149ac2c593d21a791d6776229ae123db645a3017de814"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-daemon-client:2.2.21/kotlin-daemon-client-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-gradle-plugin-annotations",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin-annotations@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-gradle-plugin-annotations-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3594c40c7005d044952f80f704172bb6fd1844241025194fb16bee6d45da2e5b"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.2.21/kotlin-gradle-plugin-annotations-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-gradle-plugin-api",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin-api@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-gradle-plugin-api-2.2.21-gradle811.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7bfd07f5f1e0a44af612eb48474df6328ee0f6f3a6a73642ce473f30645e1a5"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.2.21/kotlin-gradle-plugin-api-2.2.21-gradle811.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-gradle-plugin-api",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin-api@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-gradle-plugin-api-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7bfd07f5f1e0a44af612eb48474df6328ee0f6f3a6a73642ce473f30645e1a5"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.2.21/kotlin-gradle-plugin-api-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-gradle-plugin-idea-proto",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin-idea-proto@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-gradle-plugin-idea-proto-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4b4be774efb9585af0fda180d33903d8272e497df7b81bb091fa9339ecda45bd"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.2.21/kotlin-gradle-plugin-idea-proto-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-gradle-plugin-idea",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin-idea@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-gradle-plugin-idea-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec969c5f0b099f823846232238f9bd64f3d3741e62ea9050ad2e432fad79d0a0"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.2.21/kotlin-gradle-plugin-idea-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-gradle-plugin-model",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin-model@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-gradle-plugin-model-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "908e6e5c890bb49dbc9266dccf28bdb0c258c48647039aed702fe9d586640186"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-gradle-plugin-model:2.2.21/kotlin-gradle-plugin-model-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-gradle-plugin",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-gradle-plugin-2.2.21-gradle811.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb97e37755815a8b9ee95491a36b7b6104cef7a8d641e35173cbc83d7a9a85af"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21/kotlin-gradle-plugin-2.2.21-gradle811.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-klib-commonizer-api",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-klib-commonizer-api@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-klib-commonizer-api-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58bc451ce62ed6befd077ac107ea5f133443e74dd78cf3a4a48f868e61837e8b"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.2.21/kotlin-klib-commonizer-api-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-native-utils",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-native-utils@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-native-utils-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e74b14406dae0a02388187c62c1731183ba7d0d8e60675682de511a90afa6c56"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-native-utils:2.2.21/kotlin-native-utils-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-reflect",
+      "version": "2.0.20",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-reflect@2.0.20",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-reflect-2.0.20.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18f451e6b4b7bd1d1f9d60849c3cbf160e115302f97a2008c190d505c439c670"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-reflect:2.0.20/kotlin-reflect-2.0.20.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-stdlib-jdk7",
+      "version": "2.1.0",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk7@2.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-stdlib-jdk7-2.1.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fdea6c4203724f42e8e64bef2f0bf79129ccd1df1edf1ccffdc22de7df498c76"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.0/kotlin-stdlib-jdk7-2.1.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-stdlib-jdk8",
+      "version": "2.1.0",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@2.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-stdlib-jdk8-2.1.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "238d3c7e492f119b50da1c22546dd762462e55f22409611f5e53dd77625cd544"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.0/kotlin-stdlib-jdk8-2.1.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-stdlib",
+      "version": "2.0.20",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.0.20",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-stdlib-2.0.20.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb169596659a518357c4b2c16f43dc75ab1c4980565ed4b4a317a050e5e39006"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-stdlib:2.0.20/kotlin-stdlib-2.0.20.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-tooling-core",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-tooling-core@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-tooling-core-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "74014ec4f3ef78ce7da7e3e6964f2c526a3121d5c58fef8ca2979e5f344582f4"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-tooling-core:2.2.21/kotlin-tooling-core-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-util-io",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-util-io@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-util-io-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "266aa4026a106f59fcefc3f151768870af91cef15e4011fac0aa1f1f567d49f4"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-util-io:2.2.21/kotlin-util-io-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-util-klib-metadata",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-util-klib-metadata@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-util-klib-metadata-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "022b95a3dfed949d7c2e47820bcd9836ee057b721513f773361e4333f6c76f8c"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-util-klib-metadata:2.2.21/kotlin-util-klib-metadata-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-util-klib",
+      "version": "2.2.21",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-util-klib@2.2.21",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlin-util-klib-2.2.21.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "55400a917e6b984a6197eae78b5b52edbdf2cd6e0a7c3843f7954481bafb243f"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlin:kotlin-util-klib:2.2.21/kotlin-util-klib-2.2.21.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains.kotlinx",
+      "name": "kotlinx-coroutines-core-jvm",
+      "version": "1.8.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "kotlinx-coroutines-core-jvm-1.8.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jetbrains",
+      "name": "annotations",
+      "version": "13.0",
+      "purl": "pkg:maven/org.jetbrains/annotations@13.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "annotations-13.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jetbrains:annotations:13.0/annotations-13.0.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.jvnet.staxex",
+      "name": "stax-ex",
+      "version": "1.8.1",
+      "purl": "pkg:maven/org.jvnet.staxex/stax-ex@1.8.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Eclipse Distribution License - v 1.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "stax-ex-1.8.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "20522549056e9e50aa35ef0b445a2e47a53d06be0b0a9467d704e2483ffb049a"
+        }
+      ],
+      "bom-ref": "build-classpath/org.jvnet.staxex:stax-ex:1.8.1/stax-ex-1.8.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm-analysis",
+      "version": "9.7.1",
+      "purl": "pkg:maven/org.ow2.asm/asm-analysis@9.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "asm-analysis-9.7.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85b29371884ba31bb76edf22323c2c24e172c3267a67152eba3d1ccc2e041ef2"
+        }
+      ],
+      "bom-ref": "build-classpath/org.ow2.asm:asm-analysis:9.7.1/asm-analysis-9.7.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.7.1",
+      "purl": "pkg:maven/org.ow2.asm/asm-commons@9.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "asm-commons-9.7.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a579b54d292ad9be171d4313fd4739c635592c2b5ac3a459bbd1049cddec6a0"
+        }
+      ],
+      "bom-ref": "build-classpath/org.ow2.asm:asm-commons:9.7.1/asm-commons-9.7.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.7.1",
+      "purl": "pkg:maven/org.ow2.asm/asm-tree@9.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "asm-tree-9.7.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9929881f59eb6b840e86d54570c77b59ce721d104e6dfd7a40978991c2d3b41f"
+        }
+      ],
+      "bom-ref": "build-classpath/org.ow2.asm:asm-tree:9.7.1/asm-tree-9.7.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm-util",
+      "version": "9.7.1",
+      "purl": "pkg:maven/org.ow2.asm/asm-util@9.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "asm-util-9.7.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f885be71b5c90556f5f1ad1c4f9276b29b96057c497d46666fe4ddbec3cb43c6"
+        }
+      ],
+      "bom-ref": "build-classpath/org.ow2.asm:asm-util:9.7.1/asm-util-9.7.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.7.1",
+      "purl": "pkg:maven/org.ow2.asm/asm@9.7.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "asm-9.7.1.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cadd43ac5eb6d09de05faecca38b917a040bb9139c7edeb4cc81c740b713281"
+        }
+      ],
+      "bom-ref": "build-classpath/org.ow2.asm:asm:9.7.1/asm-9.7.1.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.slf4j",
+      "name": "slf4j-api",
+      "version": "1.7.30",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@1.7.30",
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "slf4j-api-1.7.30.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57"
+        }
+      ],
+      "bom-ref": "build-classpath/org.slf4j:slf4j-api:1.7.30/slf4j-api-1.7.30.jar"
+    },
+    {
+      "type": "library",
+      "group": "org.tensorflow",
+      "name": "tensorflow-lite-metadata",
+      "version": "0.2.0",
+      "purl": "pkg:maven/org.tensorflow/tensorflow-lite-metadata@0.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "The Apache Software License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hifz:scope",
+          "value": "build-classpath"
+        },
+        {
+          "name": "hifz:file",
+          "value": "tensorflow-lite-metadata-0.2.0.jar"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e9f18b8a41f017e9033cb0ed85c8a2ba2307292cdfe25eae365923e7a31d2a70"
+        }
+      ],
+      "bom-ref": "build-classpath/org.tensorflow:tensorflow-lite-metadata:0.2.0/tensorflow-lite-metadata-0.2.0.jar"
+    },
+    {
+      "type": "application",
+      "name": "Gradle",
+      "version": "8.11.1"
+    },
+    {
+      "type": "application",
+      "name": "Amazon Corretto",
+      "version": "17.0.21.1.2"
+    },
+    {
+      "type": "application",
+      "name": "Android NDK",
+      "version": "28.2.13676358"
+    },
+    {
+      "type": "application",
+      "name": "Android SDK Platform",
+      "version": "36"
+    },
+    {
+      "type": "application",
+      "name": "Android Build Tools",
+      "version": "35.0.0"
+    },
+    {
+      "type": "application",
+      "name": "CMake",
+      "version": "3.22.1"
+    },
+    {
+      "type": "library",
+      "name": "whisper.cpp including ggml",
+      "version": "d1be6fde11ac6e0407606b4e42fe72d34add8037",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "645445da884df6dbd52b30f82d7be7c01d1767c938714e477e786b88d529e9f4"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "ggml-tiny.bin",
+      "version": "5359861c739e955e79d9a303bcbc70fb988958b1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21"
+        }
+      ]
+    }
+  ]
+}
