@@ -25,7 +25,6 @@ trap failure_diagnostics EXIT
 if [ "${GITHUB_ACTIONS:-}" = true ]; then
   adb shell svc power stayon true
   adb shell settings put system screen_off_timeout 3600000
-  adb shell input keyevent KEYCODE_WAKEUP
 fi
 # Run instrumentation explicitly so AGP cannot uninstall the app before PNG extraction.
 # Maven Central occasionally returns 429 on first-run cache misses; retry up to 3
