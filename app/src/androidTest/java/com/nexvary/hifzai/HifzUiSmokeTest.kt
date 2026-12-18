@@ -60,6 +60,18 @@ class HifzUiSmokeTest {
         }
     }
 
+    @Test fun browsePastFortyAndReturnToFirstSearchPage() {
+        rule.onNodeWithText("المصحف").performClick()
+        click("البحث في القرآن والانتقال المباشر")
+        rule.onNodeWithText("ابحث بكلمتين أو جزء من آية").performTextInput("من")
+        repeat(5) { click("نتائج تالية") }
+        rule.onNodeWithText("• صفحة 6 من ", substring = true).performScrollTo().assertIsDisplayed()
+        rule.onAllNodesWithText("عرض الآية في المصحف").assertCountEquals(8)
+        screenshot("hifz-matches.png")
+        repeat(5) { click("نتائج سابقة") }
+        rule.onNodeWithText("• صفحة 1 من ", substring = true).assertExists()
+    }
+
     @Test fun manualQuestionRequiresChoiceAndStaysSeparateFromAssessment() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val store = ProgressStore(context)
@@ -270,6 +282,16 @@ class HifzUiSmokeTest {
         rule.onNodeWithText("النصيحة التالية").assertDoesNotExist()
         click("افتح حصة الهدف")
         rule.onNodeWithText("جلسة حفظ النطاق").assertExists()
+        repeat(3) { click("تابع سُلّم حفظ النطاق") }
+        click("تلميح للنطاق")
+        rule.activityRule.scenario.recreate()
+        rule.awaitHifzReady()
+        click("سهل")
+        rule.onNodeWithText("انتهت جلسة النطاق", substring = true).assertExists()
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        val observation = store.history(1001).single()
+        check(observation.hints == 1 && observation.grade == com.nexvary.hifzai.learning.RecallGrade.HARD)
+        check(store.session() == null)
         rule.onNodeWithText("الإعدادات").performClick()
         click("إعادة عرض خطوات البداية")
         rule.onNodeWithText("النصيحة التالية").assertExists()

@@ -61,6 +61,10 @@ class AppearanceUiTest {
             node.performClick()
             rule.waitForIdle()
             node.assertIsSelected()
+            val title = mutableListOf<TextLayoutResult>()
+            rule.onNodeWithText("حِفْظ | NEXVARY").performSemanticsAction(
+                SemanticsActions.GetTextLayoutResult) { it(title) }
+            assertTrue("Clipped title at $label", title.isNotEmpty() && title.none { it.hasVisualOverflow })
             if (label == "المصحف" && context.resources.configuration.fontScale >= 1.95f) {
                 // The dedicated large-font pass starts on an empty, disposable emulator.
                 val corpus = QuranCorpus.load(context)

@@ -76,7 +76,6 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import com.nexvary.hifzai.learning.AppAppearance
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.material3.LocalTextStyle
@@ -563,8 +562,8 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("حِفْظ | NEXVARY", color = gold, fontSize = 20.sp,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    lineHeight = 29.sp,
+                    fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).semantics { heading() })
                 if (screen != Screen.HOME) OutlinedButton(onClick = ::goBack) { Text("رجوع") }
             }
             if (screen == Screen.HOME) Text("مصحف تدريبي يتكيّف مع طريقة استرجاعك", color = muted, fontSize = 14.sp)
@@ -798,20 +797,16 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             maxLines = 7
                         )
                         Text("موضع التعثر (تقييم ذاتي وليس تصحيحًا آليًا)", color = muted, fontSize = 13.sp)
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            DifficultyButton("لا يوجد", difficulty == DifficultyTag.NONE, Modifier.weight(1f)) { difficulty = DifficultyTag.NONE }
-                            DifficultyButton("كلمات", difficulty == DifficultyTag.WORDS, Modifier.weight(1f)) { difficulty = DifficultyTag.WORDS }
-                            DifficultyButton("انتقال", difficulty == DifficultyTag.TRANSITION, Modifier.weight(1f)) { difficulty = DifficultyTag.TRANSITION }
-                            DifficultyButton("متشابهات", difficulty == DifficultyTag.SIMILAR_VERSE, Modifier.weight(1f)) { difficulty = DifficultyTag.SIMILAR_VERSE }
-                        }
-                        Text("قيّم استرجاعك بعد التسميع من الذاكرة",
-                            color = gold, fontSize = 17.sp)
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                            ScoreButton("نسيت", Modifier.weight(1f)) { grade(RecallGrade.AGAIN) }
-                            ScoreButton("صعب", Modifier.weight(1f)) { grade(RecallGrade.HARD) }
-                            ScoreButton("جيد", Modifier.weight(1f)) { grade(RecallGrade.GOOD) }
-                            ScoreButton("سهل", Modifier.weight(1f)) { grade(RecallGrade.EASY) }
-                        }
+                        val compact = windowWidth.value / LocalDensity.current.fontScale < 350f
+                        PracticeChoices(DifficultyTag.entries.map { it to when (it) {
+                            DifficultyTag.NONE -> "لا يوجد"
+                            DifficultyTag.WORDS -> "كلمات"
+                            DifficultyTag.TRANSITION -> "انتقال"
+                            DifficultyTag.SIMILAR_VERSE -> "متشابهات"
+                        } }, compact, difficulty) { difficulty = it }
+                        Text("قيّم استرجاعك بعد التسميع من الذاكرة", color = gold, fontSize = 17.sp)
+                        PracticeChoices(listOf(RecallGrade.AGAIN to "نسيت", RecallGrade.HARD to "صعب",
+                            RecallGrade.GOOD to "جيد", RecallGrade.EASY to "سهل"), compact) { grade(it) }
                     } else {
                         PrimaryButton(
                             "المرحلة التالية في سُلّم الاسترجاع", Modifier.fillMaxWidth()
@@ -1123,9 +1118,22 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it.take(100) },
                         label = { Text("ابحث بكلمتين أو جزء من آية") }, modifier = Modifier.fillMaxWidth())
-                    val found = remember(searchQuery, corpus) { corpus.searchIndex.search(searchQuery) }
+                    val found = remember(searchQuery, corpus) { corpus.searchIndex.allMatches(searchQuery) }
+                    var page by rememberSaveable(searchQuery) { mutableIntStateOf(0) }
+                    val lastPage = found.lastIndex.coerceAtLeast(0) / 8
+                    val currentPage = page.coerceIn(0, lastPage)
+                    if (found.isNotEmpty()) {
+                        Text("النتائج ${found.size} • صفحة ${currentPage + 1} من ${lastPage + 1}",
+                            Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                        if (lastPage > 0) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            OutlinedButton(onClick = { page = currentPage - 1 }, enabled = currentPage > 0,
+                                modifier = Modifier.weight(1f)) { Text("نتائج سابقة") }
+                            OutlinedButton(onClick = { page = currentPage + 1 }, enabled = currentPage < lastPage,
+                                modifier = Modifier.weight(1f)) { Text("نتائج تالية") }
+                        }
+                    }
                     if (searchQuery.length >= 2 && found.isEmpty()) Text("لا توجد نتائج مطابقة في فهرس البحث", color = muted)
-                    found.forEach { result ->
+                    found.asSequence().drop(currentPage * 8).take(8).forEach { result ->
                         Card(colors = CardDefaults.cardColors(containerColor = panel)) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(corpus.info(result.chapter).arabicName + " • " + result.verse, color = gold)
@@ -1134,7 +1142,6 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             }
                         }
                     }
-                    if (found.size == 40) Text("أول ٤٠ نتيجة؛ أضف كلمات لتضييق البحث", color = muted)
                 }
                 Screen.TODAY -> {
                     Section("الخطة اليومية", "مراجعات المصحف كله ثم حفظ جديد في السورة المختارة")
@@ -1416,11 +1423,11 @@ private fun StageButton(title: String, selected: Boolean, modifier: Modifier, ac
     val padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 2.dp, vertical = 3.dp)
     if (selected) {
         Button(onClick = action, modifier = modifier, contentPadding = padding) {
-            Text(title, fontSize = 12.sp, maxLines = 1)
+            Text(title, fontSize = 12.sp, textAlign = TextAlign.Center)
         }
     } else {
         OutlinedButton(onClick = action, modifier = modifier, contentPadding = padding) {
-            Text(title, fontSize = 12.sp, maxLines = 1)
+            Text(title, fontSize = 12.sp, textAlign = TextAlign.Center)
         }
     }
 }
@@ -1431,10 +1438,20 @@ private fun ScoreButton(title: String, modifier: Modifier, action: () -> Unit) {
         onClick = action, modifier = modifier,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 2.dp),
         colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = MaterialTheme.colorScheme.onPrimary)
-    ) { Text(title, fontSize = 12.sp, maxLines = 1) }
+    ) { Text(title, fontSize = 12.sp, textAlign = TextAlign.Center) }
 }
 
 @Composable
-private fun DifficultyButton(title: String, selected: Boolean, modifier: Modifier, action: () -> Unit) {
-    StageButton(title, selected, modifier, action)
+private fun <T : Any> PracticeChoices(choices: List<Pair<T, String>>, compact: Boolean,
+    active: T? = null, choose: (T) -> Unit) {
+    choices.chunked(if (compact) 2 else 4).forEach { group ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            group.forEach { (value, label) ->
+                if (active == null) ScoreButton(label, Modifier.weight(1f)) { choose(value) }
+                else StageButton(label, value == active, Modifier.weight(1f).semantics {
+                    selected = value == active
+                }) { choose(value) }
+            }
+        }
+    }
 }

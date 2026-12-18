@@ -6,10 +6,16 @@ class QuranSearchIndex(verses: List<VerifiedVerse>, textForIndex: (VerifiedVerse
 
     fun search(query: String, limit: Int = 40): List<VerifiedVerse> {
         require(limit in 1..200)
+        return matches(query).take(limit).toList()
+    }
+
+    fun allMatches(query: String): List<VerifiedVerse> = matches(query).toList()
+
+    private fun matches(query: String): Sequence<VerifiedVerse> {
         val normalized = normalize(query).trim()
-        if (normalized.length < 2) return emptyList()
+        if (normalized.length < 2) return emptySequence()
         return entries.asSequence().filter { (_, text) -> text.contains(normalized) }
-            .take(limit).map { it.first }.toList()
+            .map { it.first }
     }
 
     companion object {

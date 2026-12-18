@@ -8,6 +8,14 @@ class ReferencePolicyTest {
     private val corpus by lazy { QuranCorpus.parse(File("src/main/assets/quran/uthmani-v1.1.txt").readText(),
         File("src/main/assets/quran/surah-metadata.txt").readText()) }
 
+    @Test fun allMatchesKeepCanonicalOrderAndBoundedSearchStillStops() {
+        val all = corpus.searchIndex.allMatches("من")
+        assertTrue(all.size > 48)
+        assertEquals(all.take(40), corpus.searchIndex.search("من"))
+        assertEquals(corpus.verses.filter { QuranSearchIndex.normalize(corpus.ayahText(it)).contains("من") }, all)
+        assertTrue(corpus.searchIndex.allMatches("  ").isEmpty())
+    }
+
     @Test fun remindersRejectUnknownOrExtraData() {
         for (topic in QuestionTopic.entries) for (done in listOf(false, true)) {
             val item = TeacherQuestion(1001, topic, done)
