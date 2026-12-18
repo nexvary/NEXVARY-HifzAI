@@ -64,6 +64,18 @@ class HifzUiSmokeTest {
         }
     }
 
+    @Test fun readerReferencesOpenVerifiedPageAndKeepUnavailableNotesClosed() {
+        rule.onNodeWithText("المصحف").performClick()
+        click("مرجع الآية 1 وموضعها")
+        rule.onNodeWithText("تدريب الجزء 1 من بدايته").assertExists()
+        rule.onNodeWithText("لا يتوفر تفسير", substring = true).performScrollTo().assertIsDisplayed()
+        screenshot("hifz-reference.png")
+        click("تدريب الصفحة 1 من بدايته")
+        rule.onNodeWithText("جلسة حفظ النطاق").assertExists()
+        val session = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext).session()
+        check(session?.rangeStart == 1001 && session.rangeEnd == 1007)
+    }
+
     @Test fun supportOnlyRetainsChosenTopicsUntilRemoval() {
         val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
         rule.onNodeWithText("الإعدادات").performClick()

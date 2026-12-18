@@ -869,6 +869,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             Column(Modifier.fillMaxWidth().padding(17.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 CanonicalQuranText(corpus, item, quranFontSize, showAyahNumber = true)
+                                VerseReferencePanel(corpus, item, partitions.getOrNull(), today, ::startRange)
                                 OutlinedButton(onClick = {
                                     store.bookmark(item.chapter, item.verse)
                                     message = "حُفظ موضع القراءة • " + item.verse
