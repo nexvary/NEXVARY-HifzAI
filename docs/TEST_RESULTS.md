@@ -201,3 +201,7 @@ API 26 صغير عند الخط 1.5×. تعذر أيضًا العثور على �
 على Google APIs. يظل سجل الفشل الأصلي محفوظًا، ولا يعطّل إعداد حوارات
 عدم الاستجابة. يتطلب التغيير إعادة المصفوفة كاملة.
 [الجولة المحجوبة](https://github.com/nexvary/NEXVARY-HifzAI/actions/runs/42337933593).
+
+## 0.6.0-dev
+
+[Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.

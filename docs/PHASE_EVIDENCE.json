@@ -419,12 +419,22 @@
     {
       "phase": "027",
       "required_function": "Add optional first-word hints",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/HifzEngine.kt",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt",
+        "app/src/main/java/com/nexvary/hifzai/RangePracticeScreen.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/HifzEngine.kt": "df771c476bc64d32171542ecfa5bb5c5a54dda54",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "df771c476bc64d32171542ecfa5bb5c5a54dda54",
+        "app/src/main/java/com/nexvary/hifzai/RangePracticeScreen.kt": "df771c476bc64d32171542ecfa5bb5c5a54dda54"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/ReviewRotationTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "تلميح طرفي منفصل عن الأصل، يحتاج مراجعة عرض وتعليم"
     },
     {
       "phase": "028",
@@ -470,16 +480,19 @@
       "required_function": "Add reverse transition prompts",
       "status": "partial_unaccepted",
       "implementation": [
-        "app/src/main/java/com/nexvary/hifzai/learning/AdaptivePractice.kt"
+        "app/src/main/java/com/nexvary/hifzai/learning/AdaptivePractice.kt",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt"
       ],
       "implementation_commits": {
-        "app/src/main/java/com/nexvary/hifzai/learning/AdaptivePractice.kt": "c8773f0"
+        "app/src/main/java/com/nexvary/hifzai/learning/AdaptivePractice.kt": "c8773f08dde95e23c0723b2b47a597da534575ec",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "df771c476bc64d32171542ecfa5bb5c5a54dda54"
       },
       "tests_or_checks": [
-        "app/src/test/java/com/nexvary/hifzai/learning/AdaptivePracticeTest.kt: headOfNextReturnsFirstWordsOfNextVerse, headOfNextNullWhenNotConsecutive, headOfNextNullAtEndOfList, headOfNextWordCountRespected"
+        "app/src/test/java/com/nexvary/hifzai/learning/AdaptivePracticeTest.kt: headOfNextReturnsFirstWordsOfNextVerse, headOfNextNullWhenNotConsecutive, headOfNextNullAtEndOfList, headOfNextWordCountRespected",
+        "app/src/androidTest/java/com/nexvary/hifzai/HifzUiSmokeTest.kt"
       ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "BridgeTrainer.headOfNext() تُعيد أول N كلمات من الآية التالية في نفس السورة. الوحدات مكتملة؛ لا يوجد دليل بصري على واجهة المستخدم حتى الآن."
+      "problems": "ربط عكسي داخل السورة فقط، بانتظار دليل الجهاز"
     },
     {
       "phase": "031",
@@ -1077,12 +1090,25 @@
     {
       "phase": "065",
       "required_function": "Link each recording to chapter and ayah",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationLibrary.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationCatalog.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/OfflineAudioStore.kt",
+        "app/src/main/java/com/nexvary/hifzai/ReviewedImport.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationLibrary.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1",
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationCatalog.kt": "ee4bc99cd942dd1c2fcefa0a8000e4ace1a535fb",
+        "app/src/main/java/com/nexvary/hifzai/learning/OfflineAudioStore.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1",
+        "app/src/main/java/com/nexvary/hifzai/ReviewedImport.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LocalRecitationLibraryTest.kt",
+        "app/src/test/java/com/nexvary/hifzai/learning/OfflineAudioStoreTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "RecitationCatalog.kt; RecitationCatalogTest.kt; LocalAudioPlaybackTest.kt; LOCAL_AUDIO_CATALOG.md",
@@ -1296,12 +1322,25 @@
     {
       "phase": "075",
       "required_function": "Manage offline audio storage quotas",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationLibrary.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationCatalog.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/OfflineAudioStore.kt",
+        "app/src/main/java/com/nexvary/hifzai/ReviewedImport.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationLibrary.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1",
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationCatalog.kt": "ee4bc99cd942dd1c2fcefa0a8000e4ace1a535fb",
+        "app/src/main/java/com/nexvary/hifzai/learning/OfflineAudioStore.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1",
+        "app/src/main/java/com/nexvary/hifzai/ReviewedImport.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LocalRecitationLibraryTest.kt",
+        "app/src/test/java/com/nexvary/hifzai/learning/OfflineAudioStoreTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "OfflineAudioStore.kt; OfflineAudioStoreTest.kt",
@@ -1313,12 +1352,25 @@
     {
       "phase": "076",
       "required_function": "Apply recording expiration conditions",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationLibrary.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationCatalog.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/OfflineAudioStore.kt",
+        "app/src/main/java/com/nexvary/hifzai/ReviewedImport.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationLibrary.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1",
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationCatalog.kt": "ee4bc99cd942dd1c2fcefa0a8000e4ace1a535fb",
+        "app/src/main/java/com/nexvary/hifzai/learning/OfflineAudioStore.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1",
+        "app/src/main/java/com/nexvary/hifzai/ReviewedImport.kt": "52aa88a9d030b573fe7193a50f213fa5b64940c1"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LocalRecitationLibraryTest.kt",
+        "app/src/test/java/com/nexvary/hifzai/learning/OfflineAudioStoreTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "RecitationRights.kt; LicensedRecitationPlayer.kt",
@@ -1552,12 +1604,20 @@
     {
       "phase": "089",
       "required_function": "Separate omitted-word vs substitution signals",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LexicalAlignment.kt",
+        "app/src/main/java/com/nexvary/hifzai/LocalTranscriptionScreen.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LexicalAlignment.kt": "bfd9c43cfe4e7ce42dc7f3a05f68a78fbeb31251",
+        "app/src/main/java/com/nexvary/hifzai/LocalTranscriptionScreen.kt": "3eab36dda5fd22bb4e33843c1e990b18168a66ce"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LexicalAlignmentTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "مواضع احتمالية، دقة العينات البشرية مجهولة",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "LexicalAlignment.kt; LexicalAlignmentTest.kt",
@@ -1956,21 +2016,24 @@
         "app/src/main/java/com/nexvary/hifzai/learning/AdaptivePractice.kt",
         "app/src/main/java/com/nexvary/hifzai/learning/RecallLadder.kt",
         "app/src/main/java/com/nexvary/hifzai/learning/ProgressStore.kt",
-        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt"
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt"
       ],
       "implementation_commits": {
         "app/src/main/java/com/nexvary/hifzai/learning/AdaptivePractice.kt": "240501881fe4aac9b266b5c52ac51ccd22f347ea",
-        "app/src/main/java/com/nexvary/hifzai/learning/RecallLadder.kt": "c4e656a8c50759f97a77c858475a65a1c607c35a",
+        "app/src/main/java/com/nexvary/hifzai/learning/RecallLadder.kt": "3e914e47cc151027fd7168f3e3a07dc0da15430e",
         "app/src/main/java/com/nexvary/hifzai/learning/ProgressStore.kt": "6f09368565bc80fa53d348fc17caafb5955b7aa6",
-        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "3492ee58aa7a4c44afcc930dc32874a620353994"
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "3492ee58aa7a4c44afcc930dc32874a620353994",
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt": "3e914e47cc151027fd7168f3e3a07dc0da15430e"
       },
       "tests_or_checks": [
         "app/src/test/java/com/nexvary/hifzai/learning/AdaptivePracticeTest.kt",
         "app/src/test/java/com/nexvary/hifzai/learning/RecallLadderTest.kt",
-        "app/src/test/java/com/nexvary/hifzai/learning/SafetyRegressionTest.kt"
+        "app/src/test/java/com/nexvary/hifzai/learning/SafetyRegressionTest.kt",
+        "app/src/test/java/com/nexvary/hifzai/learning/ReviewRotationTest.kt"
       ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة",
+      "problems": "تدوير أدوار المراجعة، دون معايرة تعليمية",
       "continuation_tracking": {
         "classification": "partial_existing",
         "implementation_references": "AdaptivePractice.kt; ProgressStore.kt; RecallLadder.kt",
@@ -2044,12 +2107,18 @@
     {
       "phase": "109",
       "required_function": "Add differentiated recency scores",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt": "3e914e47cc151027fd7168f3e3a07dc0da15430e"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LearningPlanTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "ترجيح الحداثة لاقتراح التمرين فقط",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "LearningPlan.kt; LearningPlanTest.kt",
@@ -2205,12 +2274,23 @@
     {
       "phase": "116",
       "required_function": "Add weekly learning trends",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/PracticeCalendar.kt",
+        "app/src/main/java/com/nexvary/hifzai/PracticeInsights.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/PracticeCalendar.kt": "3c116ec3cafdf170945d7183ab94f77af23db76e",
+        "app/src/main/java/com/nexvary/hifzai/PracticeInsights.kt": "3c116ec3cafdf170945d7183ab94f77af23db76e",
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt": "3e914e47cc151027fd7168f3e3a07dc0da15430e"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LearningPlanTest.kt",
+        "app/src/test/java/com/nexvary/hifzai/learning/PracticeCalendarTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "سجل محدود بثلاثين محاولة لكل آية، لا يثبت الإتقان",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "LearningPlan.kt; LearningGoalControls.kt; LearningPlanTest.kt",
@@ -4133,5 +4213,6 @@
     "final_acceptances": 0,
     "note": "Separate implementation classification from historical acceptance status. No requirement is promoted to final_complete."
   },
-  "latest_continuation_source_revision": "6829762760de2c87304ef66e2c3df1f53661dfab"
+  "latest_continuation_source_revision": "6829762760de2c87304ef66e2c3df1f53661dfab",
+  "local_060_implementation_revision": "bfd9c43cfe4e7ce42dc7f3a05f68a78fbeb31251"
 }

@@ -27,3 +27,7 @@
 إضافة لاحقة: MULTIPLE_BOOKMARKS.md توثق قائمة العلامات وشاشة صفحاتها؛ تنفيذها اجتاز تحقق Android للكود a925198، دون قبول نهائي.
 
 دفعة 3 نوفمبر: تحديث استقرار Compose موثق في COMPOSE_LIFECYCLE_2026-11-03.md؛ المظهر الفاتح/الداكن/حسب النظام، الرأس الأصغر ودلالات الوصول موثقة في APPEARANCE_2026-11-03.md. التنفيذ الجديد بانتظار نتائج CI؛ لا يُستبدل تعليق القبول النهائي بنجاح وحدات التباين.
+
+## 0.6.0-dev
+
+[Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.

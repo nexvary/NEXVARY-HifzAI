@@ -23,3 +23,7 @@ READINESS.json هو السجل الرسمي: جميع بواباته الـ14 pe
 
 
 التحقق التقني للمصدر1f97d35 اكتمل: الملفات الأربعة للأجهزة نجحت عند الخطين، مع حفظ الفشل التاريخي. نُزلت224PNG وتحققت بصماتها؛ فحصت عينة بصريًا. ما زال ملفREADINESS.json بكل بواباته معلقًا؛ لم تتغير سياسة المراجعة أو إصدارAPK العام. تحسين الشريط السفلي في الشاشة الصغيرة وTalkBack والأجهزة الفعلية والتراخيص/بيانات التقييم تبقى أعمال قبول.
+
+## 0.6.0-dev
+
+[Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.

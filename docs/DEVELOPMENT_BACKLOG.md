@@ -63,3 +63,7 @@ save control and is announced to accessibility services. Emulator coverage opens
 the Android document picker and dismisses it with Back before checking the local
 settings screen and progress counters. Successful writes to a chosen provider
 still need device-level verification.
+
+## 0.6.0-dev
+
+[Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.

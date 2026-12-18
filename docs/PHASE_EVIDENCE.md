@@ -35,10 +35,10 @@
 | 024 | Add read-first practice stage | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
 | 025 | Implement progressive word concealment | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
 | 026 | Add full-verse active recall | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
-| 027 | Add optional first-word hints | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 027 | Add optional first-word hints | جزئي / غير مقبول نهائيًا | HifzEngine.kt, MainActivity.kt, RangePracticeScreen.kt • تلميح طرفي منفصل عن الأصل، يحتاج مراجعة عرض وتعليم |
 | 028 | Track hint usage in review events | جزئي / غير مقبول نهائيًا | ProgressCsv.kt وMainActivity.kt؛ تصدير عدادات الآيات بترتيب المصحف عبر منتقي Android، مع الملخص النصي؛ تحقق المحاكي لهذا التغيير والأجهزة الفعلية مطلوب |
 | 029 | Implement verse transition practice | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
-| 030 | Add reverse transition prompts | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 030 | Add reverse transition prompts | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, MainActivity.kt • ربط عكسي داخل السورة فقط، بانتظار دليل الجهاز |
 | 031 | Add end-of-page continuation practice | جزئي / غير مقبول نهائيًا | QuranPartitions.kt, PartitionPickerScreen.kt, RangePracticeScreen.kt؛ نطاق أجزاء وصفحات مثبت؛ تدريب إكمال نهاية الصفحة إلى التالية وأهداف مقاطع مخصصة غير مكتملين |
 | 032 | Allow learner-supplied segment goals | جزئي / غير مقبول نهائيًا | QuranPartitions.kt, PartitionPickerScreen.kt, RangePracticeScreen.kt؛ نطاق أجزاء وصفحات مثبت؛ تدريب إكمال نهاية الصفحة إلى التالية وأهداف مقاطع مخصصة غير مكتملين |
 | 033 | Provide repetition without losing place | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
@@ -73,7 +73,7 @@
 | 062 | Design reciter profile schema | جزئي / غير مقبول نهائيًا | ReciterCatalog.kt, RecitationRights.kt؛ دليل أسماء وحقول حقوق فقط؛ لا مصادر تسجيلات معتمدة أو معلمين موثقين |
 | 063 | Record Egyptian reciters metadata | جزئي / غير مقبول نهائيًا | ReciterCatalog.kt, RecitationRights.kt؛ دليل أسماء وحقول حقوق فقط؛ لا مصادر تسجيلات معتمدة أو معلمين موثقين |
 | 064 | Record Saudi reciters metadata | جزئي / غير مقبول نهائيًا | ReciterCatalog.kt, RecitationRights.kt؛ دليل أسماء وحقول حقوق فقط؛ لا مصادر تسجيلات معتمدة أو معلمين موثقين |
-| 065 | Link each recording to chapter and ayah | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 065 | Link each recording to chapter and ayah | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt • اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة |
 | 066 | Verify recording provenance and rights | جزئي / غير مقبول نهائيًا | THIRD_PARTY_CONTENT_REGISTER.md, RecitationRights.kt؛ حقول المنع موجودة؛ لا وثائق أذون تسجيلات فعلية |
 | 067 | Build streaming audio adapter | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 068 | Add background audio service | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
@@ -83,8 +83,8 @@
 | 072 | Add pause and resume state | جزئي / غير مقبول نهائيًا | LicensedRecitationPlayer.kt, LocalAudioPlayer.kt, PrivateAudioControls.kt؛ مشغل محلي فعلي: استئناف وتكرار وسرعة وانتقال وفقدان تركيز الصوت؛ اختبارات بنغمات وميكروفون، لا تلاوات خارجية مرخصة ولا تشغيل خلفية أو مزامنة آيات |
 | 073 | Support headset media controls | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 074 | Enable approved offline downloads | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 075 | Manage offline audio storage quotas | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 076 | Apply recording expiration conditions | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 075 | Manage offline audio storage quotas | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt • اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة |
+| 076 | Apply recording expiration conditions | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt • اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة |
 | 077 | Design favorite reciter setting | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 078 | Support multiple authorized narrations | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 079 | Provide playable sample validation | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
@@ -97,7 +97,7 @@
 | 086 | Build offline-capable ASR prototype | جزئي / غير مقبول نهائيًا | LocalTranscription.kt, NativeWhisper.kt, LocalWhisperModel.kt, hifz_whisper.cpp, CMakeLists.txt, LOCAL_ASR_MODEL.md؛ تفريغ Whisper Tiny فعلي محلي تجريبي، مثبت المصدر والبصمة والترخيص؛ دقة الكلام والتلاوة غير مقيسة، صفر عينات كلام في اختبار النغمة، لا تصحيح أو تجويد أو اعتماد |
 | 087 | Measure false positives by verse | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 088 | Measure false negatives by verse | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 089 | Separate omitted-word vs substitution signals | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 089 | Separate omitted-word vs substitution signals | جزئي / غير مقبول نهائيًا | LexicalAlignment.kt, LocalTranscriptionScreen.kt • مواضع احتمالية، دقة العينات البشرية مجهولة |
 | 090 | Provide uncertainty thresholds | جزئي / غير مقبول نهائيًا | RecitationAssessment.kt؛ واجهة قارئ صوت ومقارنة محدودة مع حالة عدم اليقين؛ لا نموذج تعرف صوتي مستقل التقييم |
 | 091 | Suppress low-confidence automated judgments | جزئي / غير مقبول نهائيًا | RecitationAssessment.kt؛ واجهة قارئ صوت ومقارنة محدودة مع حالة عدم اليقين؛ لا نموذج تعرف صوتي مستقل التقييم |
 | 092 | Do not grade makharij by text match alone | جزئي / غير مقبول نهائيًا | RecitationAssessment.kt؛ واجهة قارئ صوت ومقارنة محدودة مع حالة عدم اليقين؛ لا نموذج تعرف صوتي مستقل التقييم |
@@ -114,17 +114,17 @@
 | 103 | Track hint-dependent recall events | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
 | 104 | Track transition misses | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
 | 105 | Track repetitions and lapses | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
-| 106 | Implement due-review priority | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
+| 106 | Implement due-review priority | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt, LearningPlan.kt • تدوير أدوار المراجعة، دون معايرة تعليمية |
 | 107 | Add adaptive masking difficulty | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
 | 108 | Model similarity confusion indicators | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
-| 109 | Add differentiated recency scores | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 109 | Add differentiated recency scores | جزئي / غير مقبول نهائيًا | LearningPlan.kt • ترجيح الحداثة لاقتراح التمرين فقط |
 | 110 | Create daily workload budget | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
 | 111 | Tune review intervals empirically | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 112 | Allow learner to override training plan | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
 | 113 | Explain recommended drills transparently | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, RecallLadder.kt, ProgressStore.kt, MainActivity.kt؛ بصمة محلية وتوصيات وميزانية؛ فعالية التكيف والمراجعة تحتاج تجربة مستقلة |
 | 114 | Add confidence estimate to model choices | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 115 | Track long-term retention cohorts | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 116 | Add weekly learning trends | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 116 | Add weekly learning trends | جزئي / غير مقبول نهائيًا | PracticeCalendar.kt, PracticeInsights.kt, LearningPlan.kt • سجل محدود بثلاثين محاولة لكل آية، لا يثبت الإتقان |
 | 117 | Measure improvement by practice mode | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 118 | Detect disengagement with consent | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 119 | Avoid addictive or misleading streaks | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
