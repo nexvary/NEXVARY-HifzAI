@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.nexvary.hifzai.learning.*
 import java.time.LocalDate
@@ -13,6 +14,13 @@ import java.time.LocalDate
 @Composable
 internal fun ScheduleControls(corpus: QuranCorpus, partitions: QuranPartitions, store: ProgressStore,
     current: VerifiedVerse, today: Long, begin: (List<VerifiedVerse>) -> Unit) {
+    var english by rememberSaveable { mutableStateOf(false) }
+    fun label(ar: String, en: String) = if (english) en else ar
+    fun title(choice: GoalUnit) = if (english) when (choice) {
+        GoalUnit.VERSE -> "Verses"
+        GoalUnit.PAGE -> "Pages"
+        GoalUnit.JUZ -> "Juz"
+    } else choice.label
     var plan by remember(store) { mutableStateOf(store.schedule) }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var unit by rememberSaveable { mutableStateOf(GoalUnit.VERSE) }
@@ -22,26 +30,29 @@ internal fun ScheduleControls(corpus: QuranCorpus, partitions: QuranPartitions, 
     var invalid by rememberSaveable { mutableStateOf(false) }
     fun address(id: Int) = corpus.info(id / 1000).arabicName + " • " + (id % 1000)
     OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
-        Text(if (expanded) "إغلاق إعداد الهدف" else "هدف حفظ بالآيات أو الصفحات أو الأجزاء")
+        Text(if (expanded) label("إغلاق إعداد الهدف", "Close goal editor") else label("هدف حفظ بالآيات أو الصفحات أو الأجزاء", "Set a goal by verses, pages or juz"))
+    }
+    if (expanded || plan != null) TextButton(onClick = { english = !english }) {
+        Text(if (english) "العربية" else "English")
     }
     if (expanded) {
-        Text("اختَر وحدة الهدف", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        Text(label("اختَر وحدة الهدف", "Choose a unit"), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         GoalUnit.entries.forEach { choice ->
-            OutlinedButton(onClick = { unit = choice; invalid = false }, modifier = Modifier.fillMaxWidth()) {
-                Text(choice.label + if (choice == unit) " • محدد" else "")
+            OutlinedButton(onClick = { unit = choice; invalid = false }, modifier = Modifier.fillMaxWidth().semantics { selected = choice == unit }) {
+                Text(title(choice) + if (choice == unit) label(" • محدد", " • Selected") else "")
             }
         }
-        if (unit == GoalUnit.VERSE) Text("البداية من الآية الحالية • " + address(current.id))
+        if (unit == GoalUnit.VERSE) Text(label("البداية من الآية الحالية • ", "Start at the current verse • ") + address(current.id))
         else OutlinedTextField(start, { start = it.take(3); invalid = false },
-            label = { Text(if (unit == GoalUnit.PAGE) "صفحة البداية" else "جزء البداية") }, singleLine = true)
+            label = { Text(if (unit == GoalUnit.PAGE) label("صفحة البداية", "First page") else label("جزء البداية", "First juz")) }, singleLine = true)
         OutlinedTextField(count, { count = it.take(4); invalid = false },
-            label = { Text("العدد الإجمالي • ${unit.label}") }, singleLine = true)
-        listOf(1 to "يوم", 7 to "أسبوع", 30 to "٣٠ يومًا").forEach { (length, label) ->
-            OutlinedButton(onClick = { days = length }, modifier = Modifier.fillMaxWidth()) {
-                Text(label + if (days == length) " • المدة المحددة" else "")
+            label = { Text(label("العدد الإجمالي • ${unit.label}", "Total • ${title(unit)}")) }, singleLine = true)
+        listOf(1 to label("يوم", "One day"), 7 to label("أسبوع", "One week"), 30 to label("٣٠ يومًا", "30 days")).forEach { (length, duration) ->
+            OutlinedButton(onClick = { days = length }, modifier = Modifier.fillMaxWidth().semantics { selected = days == length }) {
+                Text(duration + if (days == length) label(" • المدة المحددة", " • Selected duration") else "")
             }
         }
-        Text("يوزّع الهدف على الأيام بحسب عدد الآيات. يبقى جدول المراجعة مستقلًا.")
+        Text(label("يوزّع الهدف على الأيام بحسب عدد الآيات. يبقى جدول المراجعة مستقلًا.", "Verses are split across days. Reviews keep their own schedule."))
         Button(onClick = {
             val candidate = runCatching {
                 StudySchedule.create(corpus, partitions, unit,
@@ -53,25 +64,25 @@ internal fun ScheduleControls(corpus: QuranCorpus, partitions: QuranPartitions, 
                 store.schedule = candidate
                 expanded = false
             }
-        }) { Text(if (plan == null) "حفظ الهدف" else "استبدال الهدف الحالي") }
-        if (invalid) Text("تحقق من البداية والعدد وحدود المصحف")
+        }) { Text(if (plan == null) label("حفظ الهدف", "Save goal") else label("استبدال الهدف الحالي", "Replace current goal")) }
+        if (invalid) Text(label("تحقق من البداية والعدد وحدود المصحف", "Check your start, total and Quran boundaries"))
     }
     plan?.let { saved ->
         var day by rememberSaveable(saved.starts, saved.firstId, saved.lastId, saved.days, today) {
             mutableIntStateOf((today - saved.starts + 1).coerceIn(1, saved.days.toLong()).toInt())
         }
         val portion = remember(saved, day, corpus) { runCatching { saved.portion(corpus, day) }.getOrNull() }
-        Text("هدف ${saved.unit.label} • اليوم $day من ${saved.days} • ${LocalDate.ofEpochDay(saved.starts + day - 1)}")
-        if (day > 1) OutlinedButton(onClick = { day-- }) { Text("حصة سابقة") }
-        if (day < saved.days) OutlinedButton(onClick = { day++ }) { Text("حصة تالية") }
+        Text(label("هدف ${saved.unit.label} • اليوم $day من ${saved.days} • ${LocalDate.ofEpochDay(saved.starts + day - 1)}", "${title(saved.unit)} • Day $day of ${saved.days} • ${LocalDate.ofEpochDay(saved.starts + day - 1)}"))
+        if (day > 1) OutlinedButton(onClick = { day-- }) { Text(label("حصة سابقة", "Previous portion")) }
+        if (day < saved.days) OutlinedButton(onClick = { day++ }) { Text(label("حصة تالية", "Next portion")) }
         when {
-            portion == null -> Text("تعذرت قراءة الهدف المحفوظ")
-            portion.isEmpty() -> Text("يوم مفتوح للمراجعة")
+            portion == null -> Text(label("تعذرت قراءة الهدف المحفوظ", "Unable to read the saved goal"))
+            portion.isEmpty() -> Text(label("يوم مفتوح للمراجعة", "Free day for review"))
             else -> {
-                Text("من ${address(portion.first().id)} إلى ${address(portion.last().id)}")
-                Button(onClick = { begin(portion) }, modifier = Modifier.fillMaxWidth()) { Text("تدريب حصة هذا اليوم") }
+                Text(label("من ${address(portion.first().id)} إلى ${address(portion.last().id)}", "From ${address(portion.first().id)} to ${address(portion.last().id)}"))
+                Button(onClick = { begin(portion) }, modifier = Modifier.fillMaxWidth()) { Text(label("تدريب حصة هذا اليوم", "Practice this portion")) }
             }
         }
-        TextButton(onClick = { store.schedule = null; plan = null }) { Text("إزالة الهدف دون حذف التقدم") }
+        TextButton(onClick = { store.schedule = null; plan = null }) { Text(label("إزالة الهدف دون حذف التقدم", "Remove goal and keep progress")) }
     }
 }

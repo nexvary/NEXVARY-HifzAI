@@ -95,7 +95,7 @@ internal fun ShortPractice(corpus: QuranCorpus, start: VerifiedVerse, exit: () -
     val scroll = rememberScrollState()
     LaunchedEffect(index, hidden, slot, supervisor) { scroll.scrollTo(0) }
     Surface(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(22.dp),
+        Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(scroll).padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(label("تدريب قصير بإشراف محلي", "Short supervised practice"), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
             Text(label("نسخة تجريبية • لا تسجيل ولا مشاركة", "Preview • No recording or sharing"))

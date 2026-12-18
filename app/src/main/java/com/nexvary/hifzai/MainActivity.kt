@@ -307,6 +307,21 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
         }
     }
     var confirmClear by remember { mutableStateOf(false) }
+    fun clearConfirmedData() {
+        voicePractice.erase()
+        typedRecall = ""
+        if (!resetRuntime()) message = "تعذر بدء حذف البيانات؛ حاول مرة أخرى"
+        confirmClear = false
+    }
+    // Never carry deletion authority across recreation or an unrelated screen.
+    var awaitingResetCredential by remember { mutableStateOf(false) }
+    val resetCredential = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val lock = context.getSystemService(android.app.KeyguardManager::class.java)
+        val authorized = awaitingResetCredential && screen == Screen.SETTINGS && confirmClear &&
+            result.resultCode == android.app.Activity.RESULT_OK && lock.isDeviceSecure
+        awaitingResetCredential = false
+        if (authorized) clearConfirmedData() else confirmClear = false
+    }
     var today by remember { mutableLongStateOf(LocalDate.now().toEpochDay()) }
     val verse = verses[index]
     val currentCard = cards[verse.id] ?: ReviewCard(verse.id)
@@ -1280,10 +1295,19 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             OutlinedButton(onClick = { confirmClear = false }) { Text("إلغاء") }
                             Button(onClick = {
-                                voicePractice.erase()
-                                typedRecall = ""
-                                if (!resetRuntime()) message = "تعذر بدء حذف البيانات؛ حاول مرة أخرى"
-                                confirmClear = false
+                                val lock = context.getSystemService(android.app.KeyguardManager::class.java)
+                                val protected = com.nexvary.hifzai.learning.ChildProfiles(context).all().isNotEmpty()
+                                if (!protected) clearConfirmedData()
+                                else {
+                                    @Suppress("DEPRECATION")
+                                    val intent = lock.createConfirmDeviceCredentialIntent("تأكيد الحذف", "يشمل الحذف ملفات التدريب القصير")
+                                    awaitingResetCredential = true
+                                    runCatching { resetCredential.launch(checkNotNull(intent)) }.onFailure {
+                                        awaitingResetCredential = false
+                                        confirmClear = false
+                                        message = "يتطلب حذف الملفات قفل شاشة آمنًا على هذا الجهاز"
+                                    }
+                                }
                             }) { Text("حذف البيانات") }
                         }
                     } else {

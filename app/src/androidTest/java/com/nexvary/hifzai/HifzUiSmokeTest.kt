@@ -218,6 +218,28 @@ class HifzUiSmokeTest {
         rule.onNodeWithText("انتقل إلى الفاتحة • الآية 1").assertExists()
     }
 
+    @Test fun englishControlsKeepStudyGoalAndGuestPracticeSeparate() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        click("تفاصيل الخطة اليومية والمراجعات")
+        click("هدف حفظ بالآيات أو الصفحات أو الأجزاء")
+        click("English")
+        click("30 days")
+        click("Save goal")
+        val saved = checkNotNull(store.schedule)
+        check(saved.days == 30)
+        rule.activityRule.scenario.recreate()
+        rule.awaitHifzReady()
+        rule.onNodeWithText("Practice this portion").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("الإعدادات").performClick()
+        click("تدريب الأطفال بإشراف محلي")
+        click("English")
+        click("Practice as a guest")
+        click("I read it • Hide the verse")
+        click("I remembered it")
+        click("End practice")
+        check(ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext).schedule == saved)
+    }
+
     @Test
     fun navigateEveryPageAndCaptureRealScreens() {
         rule.waitForIdle()

@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 #include "whisper.h"
+#include "draft_gate.h"
 
 struct Session {
     std::atomic<bool> cancelled{false};
@@ -88,6 +89,16 @@ Java_com_nexvary_hifzai_learning_NativeWhisper_transcribe(JNIEnv * env, jclass,
         s->status.store(6);
         std::string draft;
         for (int i=0; i<whisper_full_n_segments(ctx.get()); i++) {
+            DraftGate gate;
+            for (int j = 0; j < whisper_full_n_tokens(ctx.get(), i); ++j) {
+                const auto token = whisper_full_get_token_id(ctx.get(), i, j);
+                if (token >= 0 && token < whisper_token_eot(ctx.get()))
+                    gate.token(whisper_full_get_token_p(ctx.get(), i, j));
+            }
+            // Empty bytes distinguish completed abstention from a failed inference.
+            // Never return a partial prefix if any segment fails.
+            if (!gate.accepts(whisper_full_get_segment_no_speech_prob(ctx.get(), i)))
+                return env->NewByteArray(0);
             draft += whisper_full_get_segment_text(ctx.get(), i);
             if (draft.size()>8192) return nullptr;
         }

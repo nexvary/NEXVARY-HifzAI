@@ -67,6 +67,7 @@ for page in home reader today exercises chapters search practice recall similar 
   adb exec-out run-as com.nexvary.hifzai cat "files/hifz-$page.png" > "ui-proof/hifz-$page.png"
 done
 adb exec-out run-as com.nexvary.hifzai cat files/hifz-native-asr.json > ui-proof/native-asr-technical.json
+cat ui-proof/native-asr-technical.json; echo
 adb exec-out run-as com.nexvary.hifzai cat files/hifz-asr-microphone.json > ui-proof/asr-microphone-privacy.json
 python3 tools/verify_screenshot_proof.py ui-proof
 
