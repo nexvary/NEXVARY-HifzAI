@@ -99,6 +99,7 @@ internal fun RecitationRangePreview(corpus: QuranCorpus, reciter: ReciterProfile
                 Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         } else {
             Text("عدد التسجيلات المأذونة في النطاق: ${records.size}")
+            records.singleOrNull()?.let { ReviewedImport(library, it) }
             LazyColumn(Modifier.heightIn(max = 160.dp)) {
                 items(records, key = { it.rights.recordingId }) { record ->
                     Text("${corpus.info(record.address.chapter).arabicName} • الآية ${record.address.ayah}")

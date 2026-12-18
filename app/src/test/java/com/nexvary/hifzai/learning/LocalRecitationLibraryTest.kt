@@ -27,6 +27,20 @@ class LocalRecitationLibraryTest {
             address, bytes.size.toLong(), "synthetic-reference")
     }
 
+    @Test fun importChecksActualBytesEvenWhenCachedAndPreservesValidCopy() {
+        val directory = folder.newFolder()
+        val library = LocalRecitationLibrary(RecitationCatalog.create(listOf(entry()), corpus, setOf("generator")),
+            directory) { error("No bundled recording") }
+        val saved = library.importReviewed("test") { bytes.inputStream() }
+        for (bad in listOf(bytes.copyOf(2), bytes.copyOf(4), byteArrayOf(3, 2, 1))) {
+            assertTrue(runCatching { library.importReviewed("test") { bad.inputStream() } }.isFailure)
+            assertArrayEquals(bytes, saved.file.readBytes())
+            assertEquals(1, directory.list()!!.size)
+        }
+        assertTrue(runCatching { library.importReviewed("unknown") { error("must not open") } }
+            .exceptionOrNull() is IllegalArgumentException)
+    }
+
     @Test fun reusesValidBytesAndReplacesACorruptCacheEntry() {
         var reads = 0
         val directory = folder.newFolder()

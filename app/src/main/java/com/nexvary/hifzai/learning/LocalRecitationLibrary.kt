@@ -31,7 +31,7 @@ internal class LocalRecitationLibrary(
                 }
                 cached ?: run {
                     if (!store.remove(rights)) throw IOException("Cannot replace invalid cache entry")
-                    val installed = store.install(source(rights.recordingId), rights)
+                    val installed = store.install(source(rights.recordingId), rights, record.byteLength)
                     try {
                         catalog.bind(rights.recordingId, installed, today)
                     } catch (error: IllegalArgumentException) {
@@ -41,6 +41,16 @@ internal class LocalRecitationLibrary(
                 }
             }
         }
+
+    /** The picker supplies only bytes. Identity, address and rights come from the local register. */
+    fun importReviewed(id: String, open: () -> InputStream): BoundRecitation = synchronized(cacheLock) {
+        val today = java.time.LocalDate.now().toEpochDay()
+        val record = catalog.sequence(listOf(id), today).single()
+        require(catalog.available(record.address, record.rights.reciterId, today).singleOrNull() == record)
+        val store = OfflineAudioStore(directory, QUOTA_BYTES)
+        val file = store.install(open(), record.rights, record.byteLength)
+        catalog.bind(id, file, java.time.LocalDate.now().toEpochDay())
+    }
 
     companion object {
         private const val QUOTA_BYTES = 250_000_000L

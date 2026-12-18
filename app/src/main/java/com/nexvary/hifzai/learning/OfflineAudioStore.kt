@@ -17,29 +17,35 @@ class OfflineAudioStore(private val directory: File, private val quotaBytes: Lon
         return md.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
     }
     /** Owns and closes input, including on rejection. Call on an IO worker. */
-    @Synchronized fun install(input: InputStream, rights: RecitationRights): File = input.use { source ->
+    @Synchronized fun install(input: InputStream, rights: RecitationRights, expectedBytes: Long? = null): File = input.use { source ->
         require(rights.permitsUse(offline = true)) { "حقوق الحفظ المحلي غير موثقة أو منتهية" }
+        require(expectedBytes == null || expectedBytes in 1..100_000_000L)
         val output = file(rights)
-        if (output.isFile && output.length() in 1..100_000_000L && digest(output) == rights.sha256) return@use output
+        if (expectedBytes == null && output.isFile && output.length() in 1..100_000_000L && digest(output) == rights.sha256) return@use output
         val used = directory.listFiles().orEmpty().filter { it.isFile }.sumOf { it.length() }
-        val budget = minOf(100_000_000L, quotaBytes - used)
+        val budget = minOf(expectedBytes ?: 100_000_000L, quotaBytes - used)
         require(budget > 0) { "امتلأت مساحة الصوت المحلية المحددة" }
         val temporary = File.createTempFile("import-", ".part", directory)
         try {
             var size = 0L
+            val hash = MessageDigest.getInstance("SHA-256")
             temporary.outputStream().use { target ->
                 val buffer = ByteArray(65536)
                 while (true) {
                     val count = source.read(buffer); if (count < 0) break
+                    require(count > 0)
                     size += count
                     require(size <= budget) { "تجاوز الملف حد التخزين المحلي" }
+                    hash.update(buffer, 0, count)
                     target.write(buffer, 0, count)
                 }
             }
-            require(size > 0 && digest(temporary) == rights.sha256) { "بصمة الصوت لا تطابق سجل الحقوق" }
+            require(expectedBytes == null || size == expectedBytes)
+            val actual = hash.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
+            require(size > 0 && actual == rights.sha256) { "بصمة الصوت لا تطابق سجل الحقوق" }
             require(rights.permitsUse(offline = true)) { "انتهت صلاحية الاستخدام أثناء الاستيراد" }
-            check(!output.exists() || output.delete())
-            check(temporary.renameTo(output))
+            java.nio.file.Files.move(temporary.toPath(), output.toPath(),
+                java.nio.file.StandardCopyOption.ATOMIC_MOVE, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
             output
         } finally { temporary.delete() }
     }
