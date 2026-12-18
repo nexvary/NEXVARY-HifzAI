@@ -57,7 +57,8 @@ grep -Eq '^OK \([1-9][0-9]* tests?\)' ui-proof/instrumentation-navigation-2x.txt
 adb exec-out run-as com.nexvary.hifzai cat files/hifz-navigation.png > ui-proof/hifz-navigation-2x.png
 mkdir -p ui-proof/navigation-2x
 cp ui-proof/hifz-navigation-2x.png ui-proof/navigation-2x/hifz-navigation.png
-python3 tools/verify_screenshot_proof.py ui-proof/navigation-2x --pages navigation
+adb exec-out run-as com.nexvary.hifzai cat files/hifz-reader-2x.png > ui-proof/navigation-2x/hifz-reader.png
+python3 tools/verify_screenshot_proof.py ui-proof/navigation-2x --pages navigation reader
 adb shell settings put system font_scale 1.0
 adb shell am instrument -w com.nexvary.hifzai.test/androidx.test.runner.AndroidJUnitRunner | tee ui-proof/instrumentation.txt
 grep -Eq '^OK \([1-9][0-9]* tests?\)' ui-proof/instrumentation.txt

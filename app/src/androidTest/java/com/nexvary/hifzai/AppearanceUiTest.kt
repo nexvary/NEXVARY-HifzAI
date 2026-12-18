@@ -61,6 +61,16 @@ class AppearanceUiTest {
             node.performClick()
             rule.waitForIdle()
             node.assertIsSelected()
+            if (label == "المصحف" && context.resources.configuration.fontScale >= 1.95f) {
+                // The dedicated large-font pass starts on an empty, disposable emulator.
+                val corpus = QuranCorpus.load(context)
+                val first = rule.onNodeWithText(corpus.ayahText(corpus.find(1, 1)!!), useUnmergedTree = true)
+                first.performScrollTo().assertIsDisplayed()
+                val ayahLayouts = mutableListOf<TextLayoutResult>()
+                first.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(ayahLayouts) }
+                assertTrue(ayahLayouts.isNotEmpty() && ayahLayouts.none { it.hasVisualOverflow })
+                screenshot("reader-2x")
+            }
         }
         screenshot("navigation")
     }
