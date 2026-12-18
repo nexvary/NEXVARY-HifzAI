@@ -1275,7 +1275,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                     if (confirmClear) {
-                        Text("تأكيد: سيُحذف التقدم والجلسة ودفتر المعلم المحلي ولا يمكن استعادتها.",
+                        Text("تأكيد: سيُحذف التقدم والجلسة وملفات التدريب القصير ودفتر المعلم المحلي ولا يمكن استعادتها.",
                             color = gold)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             OutlinedButton(onClick = { confirmClear = false }) { Text("إلغاء") }
