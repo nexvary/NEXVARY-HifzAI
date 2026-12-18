@@ -829,6 +829,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             enabled = index < verses.lastIndex
                         ) { Text("الآية التالية") }
                     }
+                    AskTeacher(store, corpus, verse)
                     Text("هذه درجات تقدير ذاتي وليست حكمًا على صحة التلاوة. كشف الإجابة يُحتسب كمساعدة.",
                         color = muted, fontSize = 12.sp)
                 }
@@ -1255,6 +1256,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     Section("الإعدادات", "خصص تجربتك واختر الصفحات التالية")
                     AppearanceControls(appearance, changeAppearance)
+                    TeacherQuestions(store, corpus, ::jumpTo)
                     ReviewFlags(store, corpus, ::jumpTo)
                     OutlinedButton(onClick = { store.introduced = false; screen = Screen.HOME },
                         modifier = Modifier.fillMaxWidth()) { Text("إعادة عرض خطوات البداية") }
@@ -1333,7 +1335,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                     if (confirmClear) {
-                        Text("تأكيد: سيُحذف التقدم والجلسة وملاحظات المحتوى وملفات التدريب القصير ودفتر المعلم المحلي ولا يمكن استعادتها.",
+                        Text("تأكيد: سيُحذف التقدم والجلسة وأسئلة المعلّم وملاحظات المحتوى وملفات التدريب القصير ودفتر المعلم المحلي ولا يمكن استعادتها.",
                             color = gold)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             OutlinedButton(onClick = { confirmClear = false }) { Text("إلغاء") }

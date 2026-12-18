@@ -27,6 +27,21 @@ class ProgressStore(context: Context) {
         return prefs.edit().putStringSet("review_flags_v1", entries.map { it.encoded() }.toSet()).commit()
     }
 
+    fun questions(corpus: QuranCorpus) = runCatching {
+        prefs.getStringSet("teacher_questions_v1", emptySet()).orEmpty()
+            .mapNotNull { TeacherQuestion.decode(it, corpus) }
+            .sortedWith(compareBy({ it.discussed }, { it.id }, { it.topic.name }))
+            .distinctBy { it.id to it.topic }.take(30)
+    }.getOrDefault(emptyList())
+
+    fun saveQuestion(corpus: QuranCorpus, question: TeacherQuestion, remove: Boolean = false): Boolean {
+        require(TeacherQuestion.decode(question.encoded(), corpus) == question)
+        val entries = questions(corpus).filterNot { it.id == question.id && it.topic == question.topic }.toMutableList()
+        if (!remove) entries += question
+        if (entries.size > 30) return false
+        return prefs.edit().putStringSet("teacher_questions_v1", entries.map { it.encoded() }.toSet()).commit()
+    }
+
     var schedule: StudySchedule?
         get() = runCatching {
             val data = JSONObject(prefs.getString("study_schedule_v1", null) ?: return null)

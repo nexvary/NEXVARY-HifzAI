@@ -8,6 +8,15 @@ class ReferencePolicyTest {
     private val corpus by lazy { QuranCorpus.parse(File("src/main/assets/quran/uthmani-v1.1.txt").readText(),
         File("src/main/assets/quran/surah-metadata.txt").readText()) }
 
+    @Test fun remindersRejectUnknownOrExtraData() {
+        for (topic in QuestionTopic.entries) for (done in listOf(false, true)) {
+            val item = TeacherQuestion(1001, topic, done)
+            assertEquals(item, TeacherQuestion.decode(item.encoded(), corpus))
+        }
+        for (bad in listOf("1008/SOUND/0", "1001/SOUND/2", "001001/SOUND/0", "1001/SOUND/0/x", "1001/x/0"))
+            assertNull(TeacherQuestion.decode(bad, corpus))
+    }
+
     @Test fun onlyPinnedSourceDestinationsCanLeaveReader() {
         assertTrue(ReferencePolicy.permits(QuranCorpus.SOURCE_LINK))
         assertTrue(ReferencePolicy.permits("https://tanzil.net/docs/Quran_Metadata"))

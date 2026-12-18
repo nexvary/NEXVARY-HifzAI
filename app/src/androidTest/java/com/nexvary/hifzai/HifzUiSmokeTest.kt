@@ -60,6 +60,32 @@ class HifzUiSmokeTest {
         }
     }
 
+    @Test fun manualQuestionRequiresChoiceAndStaysSeparateFromAssessment() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val store = ProgressStore(context)
+        val corpus = com.nexvary.hifzai.learning.QuranCorpus.load(context)
+        rule.onNodeWithText("الحفظ").performClick()
+        click("حضّر سؤالًا لمعلّمك")
+        click("إلغاء السؤال")
+        check(store.questions(corpus).isEmpty())
+        repeat(2) {
+            click("حضّر سؤالًا لمعلّمك")
+            click("احفظ سؤالًا عن النطق")
+        }
+        rule.activityRule.scenario.recreate()
+        rule.awaitHifzReady()
+        rule.onNodeWithText("الإعدادات").performClick()
+        click("أسئلتي للمعلّم • بانتظار المناقشة 1")
+        rule.onNodeWithText("حذف السؤال").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-questions.png")
+        click("ناقشت السؤال مع معلّمي")
+        check(store.questions(corpus).single().discussed)
+        click("إعادة فتح السؤال")
+        check(!store.questions(corpus).single().discussed)
+        click("حذف السؤال")
+        check(store.questions(corpus).isEmpty() && store.history(1001).isEmpty())
+    }
+
     @Test fun liveSystemFontChangeRecreatesWithoutLosingTheCurrentAttempt() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext

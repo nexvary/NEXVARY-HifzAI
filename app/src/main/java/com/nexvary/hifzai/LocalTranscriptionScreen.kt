@@ -57,7 +57,10 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
             Text("مسودة آلية قد تخطئ أو تضيف كلامًا لم يُنطق • ليست نصًا قرآنيًا معتمدًا")
             Text(value.text, fontFamily=FontFamily.SansSerif)
             Text("زمن تجهيز النموذج والتفريغ على هذا الجهاز: ${value.processingMillis} مللي ثانية")
-            if (reference != null) key(value) { DraftWordReview(corpus.ayahText(reference), value.text) }
+            if (reference != null) key(value) {
+                DraftWordReview(corpus.ayahText(reference), value.text)
+                AskTeacher(remember(context) { com.nexvary.hifzai.learning.ProgressStore(context) }, corpus, reference)
+            }
         }
         is LocalTranscription.State.Unable -> Text(value.reason)
         else -> Text("لا تسجيل ولا تفريغ محفوظ في هذه الصفحة.")
@@ -78,7 +81,10 @@ internal fun DraftWordReview(reference: String, draft: String) {
     OutlinedButton(onClick = { show = !show }, modifier = Modifier.fillMaxWidth()) {
         Text(if (show) "إخفاء مواضع المراجعة" else "عرض مواضع المراجعة المحتملة")
     }
-    if (!show) return
+    if (!show) {
+        Text("العرض اختياري لهذه المسودة وحدها. يمكنك إخفاؤه أو محو المسودة، ولا تُحفظ المقارنة.")
+        return
+    }
 
     val comparison = remember(reference, draft) { LexicalAligner.inspectDraft(reference, draft) }
     Text("مواضع غير مؤكدة: قد تعكس أخطاء التفريغ. الأرقام تبدأ من أول كلمة في الآية أو المسودة.")
