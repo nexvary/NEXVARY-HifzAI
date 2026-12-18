@@ -50,7 +50,9 @@ internal class WhisperWorkerService : Service() {
                     val pcm = checkNotNull(samples)
                     try {
                         require(offset == pcm.size && AudioInputGate.usable(pcm))
+                        val before = SystemClock.elapsedRealtime()
                         val model = LocalWhisperModel.verifiedFile(applicationContext)
+                        val verified = SystemClock.elapsedRealtime()
                         val session = NativeWhisper.createSession()
                         check(session != 0L)
                         try {
@@ -58,6 +60,17 @@ internal class WhisperWorkerService : Service() {
                             try {
                                 out.writeNoException()
                                 out.writeByteArray(bytes)
+                                out.writeLong(verified - before)
+                                out.writeLong(SystemClock.elapsedRealtime() - verified)
+                                // Process high-water mark, including model loading and JVM.
+                                // Missing procfs counters must never invalidate a transcription.
+                                val peak = runCatching {
+                                    java.io.File("/proc/self/status").useLines { lines ->
+                                        lines.firstOrNull { it.startsWith("VmHWM:") }
+                                            ?.substringAfter(':')?.trim()?.substringBefore(' ')?.toLongOrNull()
+                                    }
+                                }.getOrNull()
+                                out.writeLong(peak ?: -1L)
                             } finally { bytes?.fill(0) }
                         } finally { NativeWhisper.release(session) }
                     } finally {
@@ -94,6 +107,9 @@ internal class WhisperWorkerService : Service() {
 
 /** Single use. Called by a serial background worker. Binding and cancellation are bounded. */
 internal class WhisperRequest(private val app: Context) : ServiceConnection {
+    data class Timing(val verificationMs: Long, val inferenceMs: Long, val processPeakKiB: Long)
+    var timing: Timing? = null
+        private set
     private val connected = CountDownLatch(1)
     @Volatile private var endpoint: IBinder? = null
     @Volatile private var cancelled = false
@@ -122,7 +138,10 @@ internal class WhisperRequest(private val app: Context) : ServiceConnection {
             write(request)
             check(checkNotNull(endpoint).transact(code, request, reply, 0))
             reply.readException()
-            return if (code == WhisperWorkerService.RUN) reply.createByteArray() else null
+            if (code != WhisperWorkerService.RUN) return null
+            val bytes = reply.createByteArray()
+            timing = Timing(reply.readLong(), reply.readLong(), reply.readLong())
+            return bytes
         } finally {
             request.recycle()
             reply.recycle()
