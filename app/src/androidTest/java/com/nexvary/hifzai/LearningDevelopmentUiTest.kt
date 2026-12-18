@@ -125,9 +125,11 @@ class LearningDevelopmentUiTest {
         automation.serviceInfo = info
         try {
             click("الإعدادات")
+            rule.waitUntil(10000) { automation.appHasFocus() && rule.activity.hasWindowFocus() }
             rule.onNodeWithText("حفظ التقدم في ملف CSV").performScrollTo().performClick()
             rule.waitUntil(15000) {
-                automation.pickerRoot()?.findNode { it.viewIdResourceName == "android:id/title" } != null
+                automation.windows.any { it.isFocused && it.root?.packageName?.toString()?.endsWith(".documentsui") == true } &&
+                    automation.pickerRoot()?.findNode { it.isEditable && it.viewIdResourceName == "android:id/title" } != null
             }
             block(automation)
         } catch (failure: Throwable) {
@@ -155,6 +157,9 @@ class LearningDevelopmentUiTest {
                 if (!automation.appHasFocus() && automation.pickerRoot() != null) {
                     automation.performGlobalAction(GLOBAL_ACTION_BACK)
                 }
+            }
+            if (!automation.appHasFocus()) {
+                runCatching { rule.waitUntil(5000) { automation.appHasFocus() } }
             }
             info.flags = originalFlags
             automation.serviceInfo = info

@@ -1223,9 +1223,14 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     Text("ملف CSV يحتوي على أرقام الآيات وعدادات التقدم. اختر مكان حفظ تثق به.")
                     OutlinedButton(onClick = {
-                        if (export.beginPicking()) {
+                        val owner = context as? ComponentActivity
+                        if (owner?.hasWindowFocus() == true &&
+                            owner.lifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED &&
+                            export.beginPicking()) {
                             try {
                                 createProgressFile.launch("hifz-progress.csv")
+                            } catch (_: SecurityException) {
+                                export.pickerUnavailable()
                             } catch (_: android.content.ActivityNotFoundException) {
                                 export.pickerUnavailable()
                             }

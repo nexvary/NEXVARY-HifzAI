@@ -4,12 +4,14 @@ mkdir -p ui-proof
 failure_diagnostics() {
   local result=$?
   if [ "$result" -ne 0 ]; then
+    adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mTopFocusedDisplayId' || true
     adb logcat -d -v threadtime > ui-proof/logcat-failure.txt || true
     tail -n 180 ui-proof/logcat-failure.txt || true
     for suffix in txt png; do
       target="ui-proof/hifz-export-picker-failure.$suffix"
       if adb exec-out run-as com.nexvary.hifzai cat "files/hifz-export-picker-failure.$suffix" > "$target.tmp"; then
         mv "$target.tmp" "$target"
+        if [ "$suffix" = txt ]; then cat "$target"; fi
       else
         rm -f "$target.tmp"
       fi
@@ -19,6 +21,12 @@ failure_diagnostics() {
   exit "$result"
 }
 trap failure_diagnostics EXIT
+# CI owns a disposable emulator. Keep system pickers interactive throughout the suite.
+if [ "${GITHUB_ACTIONS:-}" = true ]; then
+  adb shell svc power stayon true
+  adb shell settings put system screen_off_timeout 3600000
+  adb shell input keyevent KEYCODE_WAKEUP
+fi
 # Run instrumentation explicitly so AGP cannot uninstall the app before PNG extraction.
 # Maven Central occasionally returns 429 on first-run cache misses; retry up to 3
 # times so subsequent attempts only re-download failed artifacts from local cache.

@@ -20,7 +20,37 @@ import com.nexvary.hifzai.learning.NotebookLesson
 import com.nexvary.hifzai.learning.NotebookAssignment
 import java.time.LocalDate
 
-private enum class NotebookPicker { NEW_LESSON, EDIT_LESSON, ASSIGNMENT }
+internal enum class NotebookPicker { NEW_LESSON, EDIT_LESSON, ASSIGNMENT }
+
+// Private draft survives rotation in RAM only. Never persist names or notes in a Bundle.
+internal class NotebookDraftHolder : androidx.lifecycle.ViewModel() {
+    var current = NotebookDraft()
+}
+internal class NotebookDraft {
+    val alias = mutableStateOf("")
+    val consent = mutableStateOf(false)
+    val studentId = mutableStateOf<String?>(null)
+    val teacher = mutableStateOf("")
+    val time = mutableStateOf("")
+    val note = mutableStateOf("")
+    val complaint = mutableStateOf("")
+    val complaintLesson = mutableStateOf<String?>(null)
+    val message = mutableStateOf("")
+    val renameId = mutableStateOf<String?>(null)
+    val newAlias = mutableStateOf("")
+    val editing = mutableStateOf<NotebookLesson?>(null)
+    val editedTime = mutableStateOf("")
+    val editedNote = mutableStateOf("")
+    val assignmentStudent = mutableStateOf<String?>(null)
+    val editingAssignment = mutableStateOf<String?>(null)
+    val assignmentStart = mutableStateOf("")
+    val assignmentEnd = mutableStateOf("")
+    val assignmentDue = mutableStateOf(LocalDate.now().toString())
+    val picker = mutableStateOf<NotebookPicker?>(null)
+    val deleteStudent = mutableStateOf<String?>(null)
+    val deleteAssignment = mutableStateOf<NotebookAssignment?>(null)
+    val deleteLesson = mutableStateOf<NotebookLesson?>(null)
+}
 
 @Composable
 internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
@@ -31,29 +61,38 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
     val lessons = remember(revision) { notebook.lessons() }
     val assignments = remember(revision) { notebook.assignments() }
     var page by rememberSaveable { mutableIntStateOf(0) }
-    var alias by remember { mutableStateOf("") }
-    var consent by remember { mutableStateOf(false) }
-    var studentId by remember { mutableStateOf<String?>(null) }
-    var teacher by remember { mutableStateOf("") }
-    var time by remember { mutableStateOf("") }
-    var note by remember { mutableStateOf("") }
-    var complaint by remember { mutableStateOf("") }
-    var complaintLesson by remember { mutableStateOf<String?>(null) }
-    var message by remember { mutableStateOf("") }
-    var renameId by remember { mutableStateOf<String?>(null) }
-    var newAlias by remember { mutableStateOf("") }
-    var deleteStudent by remember { mutableStateOf<String?>(null) }
-    var editing by remember { mutableStateOf<NotebookLesson?>(null) }
-    var editedTime by remember { mutableStateOf("") }
-    var editedNote by remember { mutableStateOf("") }
-    var assignmentStudent by remember { mutableStateOf<String?>(null) }
-    var editingAssignment by remember { mutableStateOf<String?>(null) }
-    var deleteAssignment by remember { mutableStateOf<NotebookAssignment?>(null) }
-    var deleteLesson by remember { mutableStateOf<NotebookLesson?>(null) }
-    var assignmentStart by remember { mutableStateOf("") }
-    var assignmentEnd by remember { mutableStateOf("") }
-    var assignmentDue by remember { mutableStateOf(LocalDate.now().toString()) }
-    var picker by remember { mutableStateOf<NotebookPicker?>(null) }
+    val owner = context as androidx.activity.ComponentActivity
+    val holder = androidx.lifecycle.ViewModelProvider(owner)[NotebookDraftHolder::class.java]
+    val draft = remember(holder) { holder.current }
+    DisposableEffect(holder, context) {
+        onDispose {
+            if ((context as? android.app.Activity)?.isChangingConfigurations != true)
+                holder.current = NotebookDraft()
+        }
+    }
+    var alias by draft.alias
+    var consent by draft.consent
+    var studentId by draft.studentId
+    var teacher by draft.teacher
+    var time by draft.time
+    var note by draft.note
+    var complaint by draft.complaint
+    var complaintLesson by draft.complaintLesson
+    var message by draft.message
+    var renameId by draft.renameId
+    var newAlias by draft.newAlias
+    var deleteStudent by draft.deleteStudent
+    var editing by draft.editing
+    var editedTime by draft.editedTime
+    var editedNote by draft.editedNote
+    var assignmentStudent by draft.assignmentStudent
+    var editingAssignment by draft.editingAssignment
+    var deleteAssignment by draft.deleteAssignment
+    var deleteLesson by draft.deleteLesson
+    var assignmentStart by draft.assignmentStart
+    var assignmentEnd by draft.assignmentEnd
+    var assignmentDue by draft.assignmentDue
+    var picker by draft.picker
     fun act(operation: () -> Unit) {
         message = try { operation(); revision++; "تم حفظ التغيير محليًا" }
         catch (e: Exception) { e.message?.take(160) ?: "تعذر حفظ البيانات" }

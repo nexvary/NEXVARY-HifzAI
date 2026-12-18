@@ -1,5 +1,8 @@
 package com.nexvary.hifzai
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.activity.ComponentActivity
 import android.app.Activity
 import android.app.Dialog
 import android.content.Context
@@ -77,7 +80,7 @@ private fun NotebookTimePicker(initial: LocalTime, selected: (LocalTime) -> Unit
 private fun presentAfterOwnerFocus(context: Context, dialog: Dialog): () -> Unit {
     var current = context
     while (current is ContextWrapper && current !is Activity) current = current.baseContext
-    val activity = requireNotNull(current as? Activity) { "Notebook pickers need an Activity owner" }
+    val activity = requireNotNull(current as? ComponentActivity) { "Notebook pickers need an Activity owner" }
     val decor = activity.window.decorView
     val observer = decor.viewTreeObserver
     var active = true
@@ -85,7 +88,8 @@ private fun presentAfterOwnerFocus(context: Context, dialog: Dialog): () -> Unit
     fun present(focused: Boolean) {
         val keyboardVisible = Build.VERSION.SDK_INT >= 30 &&
             decor.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == true
-        if (active && focused && !keyboardVisible && !presented && !activity.isFinishing && !activity.isDestroyed) {
+        if (active && decor.isAttachedToWindow && activity.lifecycle.currentState == Lifecycle.State.RESUMED &&
+            focused && !keyboardVisible && !presented && !activity.isFinishing && !activity.isDestroyed) {
             presented = true
             dialog.show()
         }
@@ -101,6 +105,10 @@ private fun presentAfterOwnerFocus(context: Context, dialog: Dialog): () -> Unit
     // On API30+ an IME hide can finish after focus is already true. Read the
     // applied insets at draw time instead of racing its asynchronous teardown.
     val beforeDraw = ViewTreeObserver.OnPreDrawListener { present(decor.hasWindowFocus()); true }
+    val resume = LifecycleEventObserver { _, event ->
+        if (event == Lifecycle.Event.ON_RESUME) decor.postInvalidateOnAnimation()
+    }
+    activity.lifecycle.addObserver(resume)
     observer.addOnWindowFocusChangeListener(listener)
     observer.addOnPreDrawListener(beforeDraw)
     // A date/time picker replaces text input. Do not leave an IME window
@@ -110,6 +118,7 @@ private fun presentAfterOwnerFocus(context: Context, dialog: Dialog): () -> Unit
     present(decor.hasWindowFocus())
     return {
         active = false
+        activity.lifecycle.removeObserver(resume)
         if (observer.isAlive) {
             observer.removeOnWindowFocusChangeListener(listener)
             observer.removeOnPreDrawListener(beforeDraw)
