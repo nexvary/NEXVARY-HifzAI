@@ -4,6 +4,11 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class LexicalAlignmentTest {
+    @Test fun isolatedMatchesAbstainAndMaximumDistanceDoesNotOverflow() {
+        assertNull(LexicalAligner.inspectDraft("a b c d", "x b y z"))
+        assertNull(LexicalAligner.inspectDraft("a", "x a y z"))
+        assertEquals(512, LexicalAligner.align("x ".repeat(512), "y ".repeat(512)).distance)
+    }
     @Test fun distinguishesOmissionInsertionAndSubstitution() {
         assertEquals(1, LexicalAligner.align("ألف باء جيم", "ألف جيم").omissions)
         assertEquals(1, LexicalAligner.align("ألف باء", "ألف جديد باء").insertions)

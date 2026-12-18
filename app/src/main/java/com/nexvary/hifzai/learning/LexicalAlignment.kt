@@ -19,23 +19,24 @@ object LexicalAligner {
         require(reference.length <= 20_000 && heard.length <= 20_000)
         val a = words(reference); val b = words(heard)
         require(a.size <= 512 && b.size <= 512)
-        val distance = Array(a.size + 1) { IntArray(b.size + 1) }
-        for (i in 0..a.size) distance[i][0] = i
-        for (j in 0..b.size) distance[0][j] = j
+        // Unit edit costs and the 512-token bound keep every cell in 0..512.
+        val distance = Array(a.size + 1) { ShortArray(b.size + 1) }
+        for (i in 0..a.size) distance[i][0] = i.toShort()
+        for (j in 0..b.size) distance[0][j] = j.toShort()
         for (i in 1..a.size) for (j in 1..b.size) distance[i][j] = minOf(
             distance[i-1][j] + 1, distance[i][j-1] + 1,
-            distance[i-1][j-1] + if (a[i-1] == b[j-1]) 0 else 1)
+            distance[i-1][j-1] + if (a[i-1] == b[j-1]) 0 else 1).toShort()
         val result = mutableListOf<WordEdit>()
         var i = a.size; var j = b.size
         while (i > 0 || j > 0) {
             when {
-                i > 0 && j > 0 && a[i-1] == b[j-1] && distance[i][j] == distance[i-1][j-1] -> {
+                i > 0 && j > 0 && a[i-1] == b[j-1] && distance[i][j].toInt() == distance[i-1][j-1].toInt() -> {
                     result += WordEdit(WordEditKind.MATCH, --i, --j)
                 }
-                i > 0 && j > 0 && distance[i][j] == distance[i-1][j-1] + 1 -> {
+                i > 0 && j > 0 && distance[i][j].toInt() == distance[i-1][j-1] + 1 -> {
                     result += WordEdit(WordEditKind.SUBSTITUTED, --i, --j)
                 }
-                i > 0 && distance[i][j] == distance[i-1][j] + 1 -> {
+                i > 0 && distance[i][j].toInt() == distance[i-1][j] + 1 -> {
                     result += WordEdit(WordEditKind.OMITTED, --i, null)
                 }
                 else -> result.add(WordEdit(WordEditKind.INSERTED, null, --j))
@@ -56,8 +57,10 @@ object LexicalAligner {
         } catch (_: IllegalArgumentException) {
             return null
         }
-        // Complete disagreement provides no anchor for useful review positions.
-        return result.takeIf { it.edits.any { edit -> edit.kind == WordEditKind.MATCH } }
+        // Conservative display heuristic only, never a calibrated confidence score.
+        val matches = result.edits.count { it.kind == WordEditKind.MATCH }
+        val longer = maxOf(result.referenceWords, result.referenceWords + result.insertions - result.omissions)
+        return result.takeIf { matches > 0 && matches * 2 >= longer }
     }
 
     private fun words(text: String) = QuranSearchIndex.normalize(text).trim()

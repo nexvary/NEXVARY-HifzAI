@@ -81,31 +81,28 @@ internal class LocalTranscription(context: Context, private val changed: (State)
                     emit(id, State.Unable("انقطع تسجيل الميكروفون. أعد المحاولة."))
                     return@execute
                 }
-                val pcm = if (count == buffer.size) buffer else buffer.copyOf(count).also { buffer.fill(0f) }
+                if (!AudioInputGate.usable(buffer, count)) { emit(id,State.Unable("غير قادر على التأكد: التسجيل قصير أو منخفض الصوت")); return@execute }
+                val processingStarted = SystemClock.elapsedRealtime()
+                emit(id,State.Processing)
+                val model = LocalWhisperModel.verifiedFile(app)
+                val handle = synchronized(this) {
+                    if (generation.get()!=id || closed) 0L else NativeWhisper.createSession().also { nativeSession = it }
+                }
+                if (handle == 0L) return@execute
                 try {
-                    if (!AudioInputGate.usable(pcm)) { emit(id,State.Unable("غير قادر على التأكد: التسجيل قصير أو منخفض الصوت")); return@execute }
-                    val processingStarted = SystemClock.elapsedRealtime()
-                    emit(id,State.Processing)
-                    val model = LocalWhisperModel.verifiedFile(app)
-                    val handle = synchronized(this) {
-                        if (generation.get()!=id || closed) 0L else NativeWhisper.createSession().also { nativeSession = it }
+                    val bytes = NativeWhisper.transcribe(handle,model.absolutePath, buffer, count)
+                    val draft = bytes?.toString(Charsets.UTF_8)?.trim()?.take(2000)
+                    val result = if (draft.isNullOrBlank()) {
+                        State.Unable("غير قادر على التأكد من التفريغ")
+                    } else {
+                        State.Draft(draft, SystemClock.elapsedRealtime() - processingStarted)
                     }
-                    if (handle == 0L) return@execute
-                    try {
-                        val bytes = NativeWhisper.transcribe(handle,model.absolutePath,pcm)
-                        val draft = bytes?.toString(Charsets.UTF_8)?.trim()?.take(2000)
-                        val result = if (draft.isNullOrBlank()) {
-                            State.Unable("غير قادر على التأكد من التفريغ")
-                        } else {
-                            State.Draft(draft, SystemClock.elapsedRealtime() - processingStarted)
-                        }
-                        emit(id, result)
-                        bytes?.fill(0)
-                    } finally { synchronized(this) {
-                        if (nativeSession==handle) nativeSession = 0
-                        NativeWhisper.release(handle)
-                    } }
-                } finally { pcm.fill(0f) }
+                    emit(id, result)
+                    bytes?.fill(0)
+                } finally { synchronized(this) {
+                    if (nativeSession==handle) nativeSession = 0
+                    NativeWhisper.release(handle)
+                } }
             } catch (_: Throwable) {
                 // Native loading/resource failures are not a successful assessment.
                 emit(id,State.Unable("غير قادر على التأكد؛ تعذر تشغيل التفريغ المحلي على هذا الجهاز"))
