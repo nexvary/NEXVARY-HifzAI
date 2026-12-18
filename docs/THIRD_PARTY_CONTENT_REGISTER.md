@@ -39,3 +39,6 @@ Zero authorized recordings. The executable register uses CatalogRecording and Re
 
 | Recording ID | Reciter ID | Surah and ayah | Riwayah | HTTPS source | Bytes and SHA-256 | License document | Playback and offline scope | Expiry and revocation | Reviewer approval | Reference review | Timing verified | Distribution document |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## 0.8 recording register
+The single packaged source is app/src/main/assets/recitation-register.json. Zero approved items. tools/verify_recording_register.py runs before building. An import-only row must have no packaged file or distribution claim. A packaged row needs a separate distribution evidence digest and exact bytes under recitations. Require distinct opaque reviewer IDs and approval digests for rights and verse identity, active dated permission, matching reader and Hafs reference. Store source documents privately. The checks validate structure and consistency only. Off-device reviewers must verify identities, dates, evidence and listening results before any addition. Remove expired or withdrawn items from the active register and rebuild. Do not add private URLs or reviewer names.
