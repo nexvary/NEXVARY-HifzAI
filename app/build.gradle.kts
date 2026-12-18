@@ -5,15 +5,15 @@ plugins {
 }
 android {
     namespace = "com.nexvary.hifzai"
-    compileSdk = 35
+    compileSdk = 36
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "com.nexvary.hifzai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.5.0-dev"
+        versionCode = 9
+        versionName = "0.9.0-dev"
         ndk {
             val proofAbi = providers.gradleProperty("hifzTestAbi").orNull
             if (proofAbi != null) {
@@ -39,8 +39,10 @@ android {
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/asr-assets"))
 }
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    implementation(platform("androidx.compose:compose-bom:2026.03.01"))
     implementation("androidx.activity:activity-compose:1.9.3")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.material3:material3")
@@ -48,10 +50,11 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
-    androidTestImplementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    androidTestImplementation(platform("androidx.compose:compose-bom:2026.03.01"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
@@ -86,3 +89,17 @@ val prepareLocalWhisperModel = tasks.register<Exec>("prepareLocalWhisperModel") 
     outputs.file(layout.buildDirectory.file("generated/asr-assets/licenses/Android-NDK-NOTICE.txt"))
 }
 tasks.named("preBuild") { dependsOn(prepareLocalWhisperModel) }
+
+// Always check the actual files, including on incremental internal builds.
+val verifyMushaf = tasks.register<Exec>("verifyMushaf") {
+    group = "verification"
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "-m", "unittest", "test_embedded_quran", "test_partition_metadata")
+    environment("PYTHONPATH", rootProject.file("tests").absolutePath)
+}
+val verifyAudioRegister = tasks.register<Exec>("verifyAudioRegister") {
+    group = "verification"
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "tools/verify_recording_register.py")
+}
+tasks.named("preBuild") { dependsOn(verifyMushaf, verifyAudioRegister) }

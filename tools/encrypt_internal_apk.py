@@ -1,6 +1,8 @@
 """Host-only authenticated transport. No plaintext APK is uploaded from a public repo."""
 import argparse
 import hashlib
+import ssl
+import time
 import json
 import subprocess
 from pathlib import Path
@@ -9,7 +11,14 @@ from pathlib import Path
 def encrypt(apk: Path, certificate: Path, directory: Path):
     if not apk.is_file() or not certificate.is_file():
         raise ValueError('Input file or public recipient certificate missing')
-    # A public certificate is sufficient. This script never needs a private key.
+    pem = certificate.read_bytes().strip()
+    if (pem.count(b'-----BEGIN ') != 1 or not pem.startswith(b'-----BEGIN CERTIFICATE-----')
+            or not pem.endswith(b'-----END CERTIFICATE-----')):
+        raise ValueError('Provide exactly one public PEM certificate')
+    start = subprocess.run(['openssl','x509','-in',str(certificate),'-noout','-startdate'],
+                           text=True,capture_output=True)
+    if start.returncode or ssl.cert_time_to_seconds(start.stdout.strip().split('=',1)[1]) > time.time():
+        raise ValueError('Invalid recipient certificate or not yet active')
     check = subprocess.run(['openssl','x509','-in',str(certificate),'-noout','-checkend','0'],capture_output=True)
     if check.returncode:
         raise ValueError('Recipient certificate invalid or expired')

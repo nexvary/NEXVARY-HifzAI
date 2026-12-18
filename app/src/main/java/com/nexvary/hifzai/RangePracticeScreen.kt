@@ -15,7 +15,7 @@ import com.nexvary.hifzai.learning.*
 
 @Composable
 internal fun RangePracticeScreen(
-    corpus: QuranCorpus, verses: List<VerifiedVerse>, store: ProgressStore,
+    corpus: QuranCorpus, verses: List<VerifiedVerse>, store: ProgressStore, focused: Boolean = false,
     record: (VerifiedVerse, RecallGrade, Int, Boolean, Boolean) -> Unit, finish: () -> Unit
 ) {
     if (verses.isEmpty()) { Text("تعذر تحميل نطاق الحفظ"); return }
@@ -49,9 +49,17 @@ internal fun RangePracticeScreen(
     Text("جلسة حفظ النطاق", style = MaterialTheme.typography.headlineSmall)
     Text("سورة " + corpus.info(verse.chapter).arabicName + " • الآية " + verse.verse +
         " • " + (index+1) + " من " + verses.size + " في النطاق")
-    Text("تعبر الجلسة السور عند الحاجة وتتوقف عند نهاية الجزء أو الصفحة؛ النص الأصلي لا يتغير.")
+    if (!focused) Text("تعبر الجلسة السور عند الحاجة وتتوقف عند نهاية الجزء أو الصفحة؛ النص الأصلي لا يتغير.")
     if (stage == PracticeKind.BRIDGE) {
-        BridgeTrainer.tailOfPrevious(verses, index, textForExercise = corpus::ayahText)?.let { tail ->
+        val nextCue = BridgeTrainer.headOfNext(verses, index, textForExercise = corpus::ayahText)
+        var reverse by rememberSaveable(verse.id) { mutableStateOf(false) }
+        if (nextCue != null) OutlinedButton(onClick = { reverse = !reverse }) {
+            Text(if (reverse) "الربط بالسابق" else "الربط بالتالي")
+        }
+        if (reverse && nextCue != null) {
+            Text("استرجع ما يسبق هذه البداية")
+            Text(nextCue, fontFamily = quranTypeface, fontSize = 23.sp, lineHeight = 44.sp)
+        } else BridgeTrainer.tailOfPrevious(verses, index, textForExercise = corpus::ayahText)?.let { tail ->
             Text("تلميح الربط من السابق:")
             Text(tail, fontFamily = quranTypeface, fontSize = 23.sp, lineHeight = 44.sp)
         } ?: Text("لا نربط آيتين من سورتين مختلفتين؛ استرجع الآية الحالية وحدها")
@@ -59,7 +67,8 @@ internal fun RangePracticeScreen(
     val fraction = RecallLadder.concealment(stage, hints, reveal)
     Card {
         if (stage == PracticeKind.READ) Box(Modifier.padding(20.dp)) { CanonicalQuranText(corpus, verse) }
-        else Text(if (fraction == 1f) "الآية مخفية • استرجعها من ذاكرتك" else VerseMask.display(corpus.ayahText(verse), fraction, verse.id),
+        else Text(if (fraction == 1f) "الآية مخفية • استرجعها من ذاكرتك" else if (hints > 0 && !reveal) VerseMask.edgeHint(corpus.ayahText(verse), hints, stage, verse.id)
+            else VerseMask.display(corpus.ayahText(verse), fraction, verse.id),
             fontFamily = if (fraction == 1f) null else quranTypeface,
             fontSize = if (fraction == 1f) 20.sp else 29.sp, lineHeight = 52.sp,
             modifier = Modifier.fillMaxWidth().padding(20.dp))
@@ -73,7 +82,7 @@ internal fun RangePracticeScreen(
         }
     }
     if (stage == PracticeKind.RECALL || stage == PracticeKind.BRIDGE) {
-        OutlinedTextField(value = typed, onValueChange = { typed = it.take(1800) },
+        if (!focused) OutlinedTextField(value = typed, onValueChange = { typed = it.take(1800) },
             label = { Text("إجابة كتابية اختيارية لا تُحفظ") }, modifier = Modifier.fillMaxWidth())
         Text("تقييم ذاتي؛ لا تصحيح تجويد أو مخارج")
         Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -88,5 +97,5 @@ internal fun RangePracticeScreen(
         Text("تابع سُلّم حفظ النطاق")
     }
     OutlinedButton(onClick = { next() }, modifier = Modifier.fillMaxWidth()) { Text("تجاوز دون تسجيل تقييم") }
-    Text("التلميح والكشف يظلان مساعدة للمحاولة. التسجيل الصوتي الذاتي متاح في جلسة الآية؛ جلسة النطاق لا تطلب الميكروفون.")
+    if (!focused) Text("التلميح والكشف يظلان مساعدة للمحاولة. التسجيل الصوتي الذاتي متاح في جلسة الآية؛ جلسة النطاق لا تطلب الميكروفون.")
 }

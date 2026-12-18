@@ -1,0 +1,37 @@
+// Linux verification only, outside application packaging. No credentials or local paths in output.
+allprojects {
+    afterEvaluate { project ->
+        if (project.path == ':app') {
+            tasks.register('verifyOfflineInputs') {
+                doLast {
+                    def records = []
+                    def collectInputs = { scope, cfg ->
+                        cfg.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+                            def digest = java.security.MessageDigest.getInstance('SHA-256')
+                            artifact.file.withInputStream { input ->
+                                byte[] buffer = new byte[65536]
+                                int n
+                                while ((n = input.read(buffer)) != -1) digest.update(buffer, 0, n)
+                            }
+                            records << [scope, artifact.moduleVersion.id.toString(), artifact.file.name,
+                                        digest.digest().encodeHex().toString()].join(' ')
+                        }
+                    }
+                    collectInputs('debug-runtime', project.configurations.debugRuntimeClasspath)
+                    [project.rootProject, project].each {
+                        collectInputs('build-classpath', it.buildscript.configurations.classpath)
+                    }
+                    def actual = records.unique().sort().join('\n') + '\n'
+                    def candidate = project.rootProject.file('build/offline-inputs.txt')
+                    candidate.parentFile.mkdirs()
+                    candidate.text = actual
+                    def expected = project.rootProject.file('docs/ANDROID_INPUTS_080.lock')
+                    if (!expected.isFile() || expected.text != actual) {
+                        throw new GradleException('Dependency inventory mismatch. Review build/offline-inputs.txt against the approved lock.')
+                    }
+                    println("Verified ${records.size()} resolved Android inputs")
+                }
+            }
+        }
+    }
+}
