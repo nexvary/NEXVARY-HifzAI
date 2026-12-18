@@ -98,6 +98,8 @@ def evaluate(dataset, references, today, threshold=0.9):
         raise ValueError('Model, riwayah and 1–10000 samples required')
     seen = set()
     speaker_splits = {}
+    speaker_regions = {}
+    speaker_totals = defaultdict(lambda: defaultdict(lambda: [0, 0, 0, 0, 0, 0]))
     aggregate = defaultdict(lambda: defaultdict(int))
     for sample in samples:
         for key in ('sample_id', 'speaker_id'):
@@ -122,6 +124,8 @@ def evaluate(dataset, references, today, threshold=0.9):
         speaker_splits[speaker] = sample['split']
         if sample.get('region') not in ('EG', 'SA', 'OTHER'):
             raise ValueError('Explicit broad region required')
+        if speaker_regions.setdefault(speaker, sample['region']) != sample['region']:
+            raise ValueError('Inconsistent speaker region')
         if type(sample.get('expert_correct')) is not bool:
             raise ValueError('Independent human lexical annotation required')
         # ASR quality is measured against a HUMAN transcript of what was spoken,
@@ -142,12 +146,20 @@ def evaluate(dataset, references, today, threshold=0.9):
         split = 'split:' + sample['split']
         region = 'region:' + sample['region']
         verse = 'verse:' + sample['verse']
+        abstain = confidence < threshold or not normalize(sample['hypothesis'])
         for group in ('all', region, verse, split, f'{split}/{region}', f'{split}/{verse}'):
             row = aggregate[group]
             row['samples'] += 1
             for key, value in asr.items():
                 row[key] += value
-            if confidence < threshold or not normalize(sample['hypothesis']):
+            totals = speaker_totals[group][speaker]
+            totals[0] += asr['distance']
+            totals[1] += asr['reference_words']
+            totals[2] += asr['character_distance']
+            totals[3] += asr['reference_characters']
+            totals[4] += int(not abstain)
+            totals[5] += 1
+            if abstain:
                 row['abstained'] += 1
                 continue
             row['compared'] += 1
@@ -157,7 +169,14 @@ def evaluate(dataset, references, today, threshold=0.9):
             row['missed_error'] += int(not correct and lexical['distance'] == 0)
     def ratio(n, d):
         return n/d if d else None
-    for row in aggregate.values():
+    for group, row in aggregate.items():
+        # Give each speaker one vote regardless of recording count. No per-speaker output.
+        people = speaker_totals[group].values()
+        row['speakers'] = len(people)
+        for offset, metric in [(0, 'wer'), (2, 'cer'), (4, 'coverage')]:
+            row['speaker_macro_' + metric] = math.fsum(
+                counts[offset] / counts[offset + 1] for counts in people) / len(people)
+        row['largest_speaker_share'] = max(counts[5] for counts in people) / row['samples']
         row['wer'] = ratio(row['distance'], row['reference_words'])
         row['cer'] = ratio(row['character_distance'], row['reference_characters'])
         row['coverage'] = ratio(row['compared'], row['samples'])

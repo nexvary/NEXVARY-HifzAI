@@ -16,7 +16,8 @@ except ModuleNotFoundError:  # Direct invocation from tools/.
     from evaluate_recitation import evaluate, canonical_references, require_distinct_output, CORPUS_SHA256
 
 
-METRICS = ('wer', 'cer', 'coverage', 'false_alarm_rate', 'missed_error_rate')
+METRICS = ('wer', 'cer', 'coverage', 'false_alarm_rate', 'missed_error_rate',
+           'speaker_macro_wer', 'speaker_macro_cer', 'speaker_macro_coverage')
 
 
 def compare(baseline, candidate, references, today, threshold=0.9):

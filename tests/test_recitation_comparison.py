@@ -27,6 +27,7 @@ class PairedRecitationComparisonTests(unittest.TestCase):
         delta = report['groups']['all']['candidate_minus_baseline']
         self.assertEqual(-0.5, delta['wer'])
         self.assertLess(delta['cer'], 0)
+        self.assertEqual(-0.5, delta['speaker_macro_wer'])
         self.assertEqual(-1, delta['false_alarm_rate'])
         self.assertEqual(delta, report['groups']['split:evaluation/region:EG']['candidate_minus_baseline'])
         self.assertFalse(report['automatic_grading_enabled'])

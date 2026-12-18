@@ -23,6 +23,28 @@ class RecitationEvaluationTests(unittest.TestCase):
     def run_fixture(self, data):
         return evaluate(data, {'fixture': 'نص تعليمي للاختبار'}, dt.date(2026, 11, 2))
 
+    def test_imbalanced_speakers_keep_abstention_and_region_denominators(self):
+        dataset = self.fixture()
+        first = dataset['samples'][0]
+        first['hypothesis'] = first['human_transcript']
+        dataset['samples'].extend([
+            dict(first, sample_id='repeat'),
+            dict(first, sample_id='silent', speaker_id='second', hypothesis='', region='SA')
+        ])
+        report = self.run_fixture(dataset)
+        row = report['groups']['split:evaluation']
+        self.assertEqual(2, row['speakers'])
+        self.assertAlmostEqual(2/3, row['largest_speaker_share'])
+        self.assertAlmostEqual(1/3, row['wer'])
+        self.assertAlmostEqual(0.5, row['speaker_macro_wer'])
+        self.assertAlmostEqual(0.5, row['speaker_macro_cer'])
+        self.assertAlmostEqual(0.5, row['speaker_macro_coverage'])
+        self.assertEqual(0, report['groups']['split:evaluation/region:SA']['speaker_macro_coverage'])
+        self.assertNotIn('silent', json.dumps(report))
+        dataset['samples'][-1]['speaker_id'] = first['speaker_id']
+        with self.assertRaises(ValueError):
+            self.run_fixture(dataset)
+
     def test_edit_operations_and_repeated_words(self):
         self.assertEqual(1, alignment('ألف باء جيم', 'ألف جيم')['omitted'])
         self.assertEqual(1, alignment('ألف باء', 'ألف جديد باء')['inserted'])
