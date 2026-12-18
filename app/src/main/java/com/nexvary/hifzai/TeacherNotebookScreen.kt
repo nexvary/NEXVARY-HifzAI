@@ -94,7 +94,7 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
                     Text(student.alias)
                     val tasks = assignments.filter { it.studentId == student.id }
-                    val overdue = tasks.count { !it.completed && it.dueDate < today.toString() }
+                    val overdue = tasks.count { !it.completed && runCatching { LocalDate.parse(it.dueDate) < today }.getOrDefault(false) }
                     Text("مهام مكتملة ${tasks.count { it.completed }} من ${tasks.size} • متأخرة $overdue")
                     if (renameId == student.id) {
                         OutlinedTextField(newAlias, { newAlias = it.take(40) }, singleLine = true,
@@ -190,7 +190,12 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
         AlertDialog(onDismissRequest = { deleteStudent = null }, title = { Text("حذف الطالب؟") },
             text = { Text("تُحذف بياناته وجلساته والملاحظات المحلية المرتبطة، ولا يمكن الاستعادة.") },
             confirmButton = { TextButton(onClick = {
-                act { notebook.removeStudent(id) }; if (studentId == id) studentId = null; deleteStudent = null
+                act {
+                    notebook.removeStudent(id)
+                    if (renameId == id) { renameId = null; newAlias = "" }
+                    if (studentId == id) studentId = null
+                }
+                deleteStudent = null
             }) { Text("احذف") } }, dismissButton = { TextButton(onClick = { deleteStudent = null }) { Text("إلغاء") } })
     }
     editing?.takeIf { picker == null }?.let { lesson ->

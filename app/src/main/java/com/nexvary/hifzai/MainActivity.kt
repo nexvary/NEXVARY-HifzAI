@@ -311,13 +311,17 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     val fingerprint = memories[verse.id] ?: MemoryFingerprint(verse.id)
     val recommendation = LearningTrends.recentRecommendation(store.history(verse.id), today)
         ?: MemoryCoach.recommend(currentCard, fingerprint)
-    val dueCount = MemoryCoach.dueCount(cards.values, today)
+    val cardSnapshot = cards.toMap()
+    val memorySnapshot = memories.toMap()
+    val dueCount = remember(cardSnapshot, today) { MemoryCoach.dueCount(cardSnapshot.values, today) }
     val dayWork = store.workload(today)
     val planChapter = if (followsDailyPlan) dailyPlanChapter else selectedSurah
-    val dailyPlan = learningGoal.planFor(corpus, cards, today, planChapter, dayWork)
-    val studied = memories.values.count { it.attempts > 0 }
-    val independent = MemoryCoach.independentRecallPercent(memories.values)
-    val attempts = memories.values.sumOf { it.attempts }
+    val dailyPlan = remember(corpus, cardSnapshot, today, planChapter, dayWork, learningGoal) {
+        learningGoal.planFor(corpus, cardSnapshot, today, planChapter, dayWork)
+    }
+    val studied = remember(memorySnapshot) { memorySnapshot.values.count { it.attempts > 0 } }
+    val independent = remember(memorySnapshot) { MemoryCoach.independentRecallPercent(memorySnapshot.values) }
+    val attempts = remember(memorySnapshot) { memorySnapshot.values.sumOf { it.attempts } }
 
     fun openExternal(url: String) {
         try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -639,7 +643,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     val fraction = RecallLadder.concealment(stage, hintCount, revealed)
                     val exercise = corpus.ayahText(verse)
                     val visualText = if (hintCount > 0 && !revealed && stage != PracticeKind.READ)
-                        VerseMask.edgeHint(exercise, hintCount)
+                        VerseMask.edgeHint(exercise, hintCount, stage, verse.id)
                     else VerseMask.display(exercise, fraction, verse.id)
                     Card(
                         shape = RoundedCornerShape(20.dp),

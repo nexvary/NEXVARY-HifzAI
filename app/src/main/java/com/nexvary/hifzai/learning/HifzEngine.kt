@@ -54,11 +54,12 @@ object HifzScheduler {
 
 /** Visibility mask: the original text is NEVER mutated or persisted in masked form. */
 object VerseMask {
-    fun edgeHint(text: String, hints: Int): String {
+    fun edgeHint(text: String, hints: Int, stage: PracticeKind = PracticeKind.RECALL, seed: Int = 0): String {
         require(hints > 0)
         val words = text.trim().split(Regex("\\s+"))
+        val masked = display(text, RecallLadder.concealment(stage), seed).trim().split(Regex("\\s+"))
         return words.mapIndexed { i, word ->
-            if (i == 0 || (hints >= 2 && i == words.lastIndex)) word else "●●●"
+            if (i == 0 || (hints >= 2 && i == words.lastIndex)) word else masked[i]
         }.joinToString(" ")
     }
 

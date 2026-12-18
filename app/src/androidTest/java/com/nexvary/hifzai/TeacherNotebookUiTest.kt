@@ -80,6 +80,17 @@ class TeacherNotebookUiTest {
     }
     @After fun clean() { notebook.clear() }
 
+    @Test fun renameKeepsTheSelectedProfile() {
+        val before = notebook.students()
+        openNotebook()
+        click("تعديل الاسم المستعار", first = true)
+        rule.onNodeWithText("الاسم المستعار الجديد").performScrollTo().performTextReplacement("ملف تجريبي")
+        screenshot("hifz-alias.png")
+        click("حفظ الاسم المستعار")
+        assertEquals(before.first().copy(alias = "ملف تجريبي"), notebook.students().first())
+        assertEquals(before.last(), notebook.students().last())
+    }
+
     @Test fun agendaReportsCorruptReferencesAndDatesUntilTheUserExplicitlyRepairsThem() {
         val today = LocalDate.now()
         val corpus = QuranCorpus.load(context)

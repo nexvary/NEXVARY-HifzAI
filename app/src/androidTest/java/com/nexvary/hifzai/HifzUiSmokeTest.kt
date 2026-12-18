@@ -259,6 +259,11 @@ class HifzUiSmokeTest {
         screenshot("hifz-practice.png")
         repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
         screenshot("hifz-recall.png")
+        click("٥ ربط الآيات")
+        click("ربط عكسي من بداية الآية التالية")
+        rule.onNodeWithText("استرجع الآية التي تسبق هذه البداية").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-reverse.png")
+        click("٤ تسميع حر")
         click("نسيت")
         rule.onNodeWithText("سورة البقرة • الآية 255 من 286").assertExists()
         repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
