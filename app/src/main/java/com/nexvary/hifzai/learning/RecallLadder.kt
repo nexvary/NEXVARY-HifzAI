@@ -56,9 +56,9 @@ object DailyMemorizationPlan {
      * Future-due cards are never pushed into a new-verse session.
      *
      * Due cards are split into two groups ordered by priority, then by oldest due date:
-     *   1. Lapsed (repetitions=0, lapses>0, dueEpochDay<=today): capped at ceil(maxDue/2)
+     *   1. Lapsed (repetitions=0, lapses>0, dueEpochDay<=today): alternating with ordinary reviews
      *      so ordinary overdue cards are never starved of session slots.
-     *   2. Ordinary overdue (repetitions>0, dueEpochDay<=today): fills remaining slots.
+     *   2. Ordinary overdue (repetitions>0, dueEpochDay<=today): takes unused slots and vice versa.
      *
      * To distinguish current-session failures from previously-lapsed-due cards, callers may
      * pass [sessionLapses] — an in-memory set of verse IDs graded AGAIN this session.
@@ -70,13 +70,17 @@ object DailyMemorizationPlan {
         today: Long,
         maxDue: Int = 15,
         maxNew: Int = 2,
-        sessionLapses: Set<Int> = emptySet()
+        sessionLapses: Set<Int> = emptySet(),
+        completedReviews: Int = 0
     ): DailyPlan {
         require(maxDue >= 0 && maxNew >= 0)
         val unique = verses.distinctBy { it.id }
 
-        // Anti-starvation: lapsed cards get at most ceil(maxDue/2) slots.
-        val lapsedCap = if (maxDue == 0) 0 else ((maxDue + 1) / 2).coerceAtLeast(1)
+        require(completedReviews >= 0)
+        // Replanning after every grade must not reset the first turn to lapsed.
+        // With a one-review daily goal, rotate the first turn across dates.
+        val ordinaryFirst = if (maxDue == 1 && completedReviews == 0)
+            today % 2L != 0L else completedReviews % 2 != 0
         val lapsed = unique.filter { v ->
             val c = cards[v.id]
             c != null && c.repetitions == 0 && c.lapses > 0 && c.dueEpochDay <= today
@@ -86,7 +90,7 @@ object DailyMemorizationPlan {
             { cards[it.id]?.dueEpochDay ?: Long.MAX_VALUE },
             { it.chapter },
             { it.verse }
-        )).take(lapsedCap)
+        )).take(maxDue)
 
         val lapsedIds = lapsed.map { it.id }.toHashSet()
         val normal = unique.filter { v ->
@@ -96,9 +100,18 @@ object DailyMemorizationPlan {
             { cards[it.id]?.dueEpochDay ?: Long.MAX_VALUE },
             { it.chapter },
             { it.verse }
-        )).take(maxDue - lapsed.size)
+        )).take(maxDue)
 
-        val due = lapsed + normal
+        val due = buildList {
+            var failed = 0
+            var ordinary = 0
+            while (size < maxDue && (failed < lapsed.size || ordinary < normal.size)) {
+                val preferNormal = (size % 2 == 0) == ordinaryFirst
+                if (ordinary < normal.size && (preferNormal || failed == lapsed.size))
+                    add(normal[ordinary++])
+                else add(lapsed[failed++])
+            }
+        }
 
         val newCards = unique.filter { v ->
             val c = cards[v.id]

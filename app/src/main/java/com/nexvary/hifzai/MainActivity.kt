@@ -622,18 +622,25 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                         }
                     }
                     if (stage == PracticeKind.BRIDGE) {
-                        Text(
-                            "من نهاية الآية السابقة:",
-                            color = muted, fontSize = 14.sp
-                        )
-                        Text(
+                        val nextCue = BridgeTrainer.headOfNext(verses, index, textForExercise = corpus::ayahText)
+                        var reverse by rememberSaveable(verse.id) { mutableStateOf(false) }
+                        val useNext = reverse && nextCue != null
+                        Text(if (useNext) "استرجع الآية التي تسبق هذه البداية" else "من نهاية الآية السابقة:",
+                            color = muted, fontSize = 14.sp)
+                        Text(if (useNext) nextCue.orEmpty() else
                             BridgeTrainer.tailOfPrevious(verses, index, textForExercise = corpus::ayahText)
                                 ?: "هذه أول آية، اختر الآية التالية لتدريب الربط.",
-                            color = green, fontFamily = quranTypeface, fontSize = 20.sp
-                        )
+                            color = green, fontFamily = quranTypeface, fontSize = 20.sp, lineHeight = 40.sp)
+                        if (nextCue != null) OutlinedButton(onClick = { reverse = !reverse },
+                            modifier = Modifier.fillMaxWidth()) {
+                            Text(if (useNext) "الرجوع إلى الربط بالسابق" else "ربط عكسي من بداية الآية التالية")
+                        }
                     }
                     val fraction = RecallLadder.concealment(stage, hintCount, revealed)
-                    val visualText = VerseMask.display(corpus.ayahText(verse), fraction, verse.id)
+                    val exercise = corpus.ayahText(verse)
+                    val visualText = if (hintCount > 0 && !revealed && stage != PracticeKind.READ)
+                        VerseMask.edgeHint(exercise, hintCount)
+                    else VerseMask.display(exercise, fraction, verse.id)
                     Card(
                         shape = RoundedCornerShape(20.dp),
                         border = BorderStroke(1.dp, gold.copy(alpha = 0.35f)),
@@ -655,6 +662,9 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                                 textAlign = TextAlign.Center
                             )
                         }
+                    }
+                    if (hintCount > 0 && !revealed && stage != PracticeKind.READ) {
+                        Text(if (hintCount == 1) "تلميح بأول كلمة" else "تلميح بأول كلمة وآخر كلمة", color = muted)
                     }
                     Text(recommendation.explanation, color = muted, fontSize = 14.sp)
                     Text(recommendation.evidence.description, color = muted, fontSize = 13.sp)

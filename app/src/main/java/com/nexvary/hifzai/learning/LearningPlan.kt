@@ -13,6 +13,7 @@ data class LearningGoal(val newVerses: Int = 2, val reviews: Int = 15,
         require(work.epochDay == today)
         val completed = work.allVerseIds
         return DailyMemorizationPlan.create(verses.filter { it.id !in completed }, cards, today,
+            completedReviews = work.reviewVerseIds.size,
             maxDue = if (mode == StudyMode.NEW_ONLY) 0 else (reviews - work.reviewVerseIds.size).coerceAtLeast(0),
             maxNew = if (mode == StudyMode.REVIEW_ONLY) 0 else (newVerses - work.newVerseIds.size).coerceAtLeast(0))
     }
@@ -22,6 +23,7 @@ data class LearningGoal(val newVerses: Int = 2, val reviews: Int = 15,
         require(newChapter in 1..114 && work.epochDay == today)
         val covered = work.allVerseIds
         val due = DailyMemorizationPlan.create(corpus.verses.filter { it.id !in covered }, cards, today,
+            completedReviews = work.reviewVerseIds.size,
             maxDue = if (mode == StudyMode.NEW_ONLY) 0 else (reviews - work.reviewVerseIds.size).coerceAtLeast(0),
             maxNew = 0)
         val new = DailyMemorizationPlan.create(corpus.chapter(newChapter).filter { it.id !in covered }, cards, today,
