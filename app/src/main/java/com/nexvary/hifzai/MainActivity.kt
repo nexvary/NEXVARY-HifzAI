@@ -347,14 +347,13 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     }
     destination?.let { url ->
         SourceConfirmation(url, { destination = null }) {
-        destination = null
-        try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
-        catch (_: SecurityException) { message = "تعذّر فتح الرابط على هذا الجهاز" }
-        catch (_: android.content.ActivityNotFoundException) {
-            message = "لا يوجد متصفح لفتح الرابط؛ ثبّت متصفحًا ثم أعد المحاولة"
+            destination = null
+            try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            catch (_: SecurityException) { message = "تعذّر فتح الرابط على هذا الجهاز" }
+            catch (_: android.content.ActivityNotFoundException) {
+                message = "لا يوجد متصفح لفتح الرابط؛ ثبّت متصفحًا ثم أعد المحاولة"
+            }
         }
-    }
-
     }
 
     fun chooseSurah(chapter: Int) {
@@ -572,6 +571,8 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
             }
             when (screen) {
                 Screen.HOME -> {
+                    StartHere(store, { screen = Screen.TODAY }, { focusToday() })
+                    store.schedule?.let { TodayPortion(it, corpus, today, dayWork, ::startRange) { screen = Screen.TODAY } }
                     if (GentleReturnPolicy.shouldSuggest(gentleReturnEnabled, gentleReturnAnchor, today)) {
                         Text("مرّ أسبوع دون تدريب مسجل. إن رغبت، عد بجلسة قصيرة على مهلك.", color = gold)
                         OutlinedButton(onClick = {
@@ -1243,6 +1244,8 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     Section("الإعدادات", "خصص تجربتك واختر الصفحات التالية")
                     AppearanceControls(appearance, changeAppearance)
                     ReviewFlags(store, corpus, ::jumpTo)
+                    OutlinedButton(onClick = { store.introduced = false; screen = Screen.HOME },
+                        modifier = Modifier.fillMaxWidth()) { Text("إعادة عرض خطوات البداية") }
                     OutlinedButton(onClick = { recitation.clear(); screen = Screen.SHORT_PRACTICE }, modifier = Modifier.fillMaxWidth()) {
                         Text("تدريب الأطفال بإشراف محلي")
                     }
@@ -1311,7 +1314,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
                     if (confirmClear) {
-                        Text("تأكيد: سيُحذف التقدم والجلسة وملفات التدريب القصير ودفتر المعلم المحلي ولا يمكن استعادتها.",
+                        Text("تأكيد: سيُحذف التقدم والجلسة وملاحظات المحتوى وملفات التدريب القصير ودفتر المعلم المحلي ولا يمكن استعادتها.",
                             color = gold)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             OutlinedButton(onClick = { confirmClear = false }) { Text("إلغاء") }

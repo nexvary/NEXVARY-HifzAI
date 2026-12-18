@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -28,13 +28,14 @@ internal fun AdaptiveBottomNavigation(availableWidth: Dp, destinations: List<Nav
     val columns = if (fitting == 4 && destinations.size == 5) 3 else fitting
     Surface(color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().windowInsetsPadding(NavigationBarDefaults.windowInsets)
-            .testTag("bottom-navigation").selectableGroup()) {
+            .semantics { isTraversalGroup = true; traversalIndex = 1f }.testTag("bottom-navigation").selectableGroup()) {
             destinations.chunked(columns).forEach { row ->
                 // Intrinsic height lets the text and font padding determine
                 // row height. NavigationBarItem constrains its label at 2x.
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
                     row.forEach { destination ->
                         Column(Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)
+                            .semantics { traversalIndex = destinations.indexOf(destination).toFloat() }
                             .selectable(selected = destination.selected, role = Role.Tab,
                                 onClick = destination.select).padding(horizontal = 4.dp, vertical = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
