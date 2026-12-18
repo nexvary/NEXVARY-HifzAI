@@ -44,30 +44,32 @@ jobs:
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           test -n "$SDKMANAGER"
           printf 'y\n' | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "ndk;28.2.13676358" "cmake;3.22.1"
+          "$SDKMANAGER" "platforms;android-36" "build-tools;35.0.0" "platform-tools" "ndk;28.2.13676358" "cmake;3.22.1"
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.11.1'
       - name: Run unit tests and assemble APK
-        run: gradle :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon --stacktrace
+        run: gradle -I tools/dependency_inventory.gradle :app:verifyOfflineInputs :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --no-daemon --stacktrace
+      - name: Compare resolved artifacts with scoped inventory
+        run: python tools/verify_android_inputs.py
+      - name: Print full lint diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          reports = list(Path('app/build').rglob('lint-results-debug.txt'))
+          for report in reports:
+              print(report.read_text())
+          if not reports:
+              print('No lint text report produced; inspect the build step above.')
+          PY
+      - name: Summarize actual JVM results in logs
+        if: always()
+        run: python tools/summarize_test_results.py app/build/test-results/testDebugUnitTest
       - name: Verify pinned ASR model, licenses and native packaging
         run: python tools/verify_native_asr_apk.py app/build/outputs/apk/debug/app-debug.apk
-      - name: Preserve native packaging evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: HifzAI-native-asr-packaging
-          path: build/native-asr/packaging.json
-          if-no-files-found: error
       - name: Enforce local-only permissions in built APK
         run: python tools/verify_local_only.py --apk app/build/outputs/apk/debug/app-debug.apk --aapt2 "$ANDROID_HOME/build-tools/35.0.0/aapt2"
-      - name: Preserve local-only APK evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: HifzAI-local-only-permissions
-          path: build/local-only/permissions.json
-          if-no-files-found: error
       - name: Verify APK signature and alignment
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
@@ -77,7 +79,18 @@ jobs:
       - name: Calculate APK checksum
         run: |
           cd app/build/outputs/apk/debug
-          sha256sum *.apk > SHA256SUMS
+          sha256sum app-debug.apk > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          git rev-parse HEAD > SOURCE_COMMIT
+          cat SOURCE_COMMIT SHA256SUMS
+      - name: Preserve only source and digest of verified debug build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HifzAI-debug-receipt
+          path: |
+            app/build/outputs/apk/debug/SOURCE_COMMIT
+            app/build/outputs/apk/debug/SHA256SUMS
+          if-no-files-found: error
       - name: Encrypt explicitly requested internal test build
         # A public certificate is not a secret. The private key never enters GitHub or the APK.
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/dev/foundation' && contains(github.event.head_commit.message, '[internal-apk]')
@@ -96,7 +109,7 @@ jobs:
         if: success() && github.event.repository.private == true
         uses: actions/upload-artifact@v4
         with:
-          name: NEXVARY-HifzAI-Android-0.5.0-dev-debug
+          name: NEXVARY-HifzAI-Android-0.10.0-dev-debug
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/debug/SHA256SUMS
@@ -110,3 +123,17 @@ jobs:
             app/build/test-results/
             app/build/reports/tests/
             app/build/reports/lint-results-debug.*
+      - name: Preserve native packaging evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HifzAI-native-asr-packaging
+          path: build/native-asr/packaging.json
+          if-no-files-found: error
+      - name: Preserve local-only APK evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HifzAI-local-only-permissions
+          path: build/local-only/permissions.json
+          if-no-files-found: error

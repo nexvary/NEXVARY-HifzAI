@@ -24,5 +24,10 @@ object ReciterCatalog {
         ReciterProfile("ali-al-hudhaifi", "علي الحذيفي", ReciterCountry.SAUDI_ARABIA)
     )
 
+    fun filtered(country: ReciterCountry?, query: String): List<ReciterProfile> {
+        val key = QuranSearchIndex.normalize(query).trim()
+        return all.filter { (country == null || it.country == country) &&
+            QuranSearchIndex.normalize(it.nameArabic).contains(key) }
+    }
     fun byCountry(country: ReciterCountry) = all.filter { it.country == country }
 }

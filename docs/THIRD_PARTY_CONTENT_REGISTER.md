@@ -29,3 +29,16 @@ Playwright 1.62.1 / playwright-core 1.62.1 (Apache-2.0) and optional macOS fseve
 
 ## نموذج تفريغ تجريبي محلي
 Whisper Tiny (أوزان MIT) وwhisper.cpp/ggml 1.9.5 (MIT) مثبتة الإصدارات والبصمات في LOCAL_ASR_MODEL.md. نُسخ الترخيص كاملة في assets، وإشعارات NDK الفعلية تُضاف أثناء البناء. الترخيص لا يثبت الدقة أو صلاحية الحكم على التلاوة؛ لا عينات كلام قرآني لتقييم مستقل، ولا اعتماد علمي. لا تسجيلات مشايخ مستوردة.
+
+## 0.6.0-dev
+
+[Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.
+
+## 0.7 recording ledger
+Zero authorized recordings. The executable register uses CatalogRecording and RecitationRights. Each recording requires its own row. Keep permission originals privately with the reviewer. Match the actual reciter, riwayah, verse, boundaries and bytes before enabling a row. Playback or offline permission alone cannot authorize distribution.
+
+| Recording ID | Reciter ID | Surah and ayah | Riwayah | HTTPS source | Bytes and SHA-256 | License document | Playback and offline scope | Expiry and revocation | Reviewer approval | Reference review | Timing verified | Distribution document |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## 0.8 recording register
+The single packaged source is app/src/main/assets/recitation-register.json. Zero approved items. tools/verify_recording_register.py runs before building. An import-only row must have no packaged file or distribution claim. A packaged row needs a separate distribution evidence digest and exact bytes under recitations. Require distinct opaque reviewer IDs and approval digests for rights and verse identity, active dated permission, matching reader and Hafs reference. Store source documents privately. The checks validate structure and consistency only. Off-device reviewers must verify identities, dates, evidence and listening results before any addition. Remove expired or withdrawn items from the active register and rebuild. Do not add private URLs or reviewer names.

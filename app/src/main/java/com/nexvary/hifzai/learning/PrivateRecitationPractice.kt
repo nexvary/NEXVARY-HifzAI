@@ -30,6 +30,8 @@ class PrivateRecitationPractice(context: Context) {
     @Suppress("DEPRECATION")
     fun start() {
         erase()
+        if (appContext.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED) throw SecurityException("Microphone permission required")
         val next = if (Build.VERSION.SDK_INT >= 31) {
             MediaRecorder(appContext)
         } else {

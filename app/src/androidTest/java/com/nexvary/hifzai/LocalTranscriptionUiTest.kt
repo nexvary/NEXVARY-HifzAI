@@ -22,6 +22,7 @@ import androidx.test.rule.GrantPermissionRule
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Rule
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
@@ -33,8 +34,46 @@ import java.util.concurrent.atomic.AtomicBoolean
 class LocalTranscriptionUiTest {
     @get:Rule val microphone = GrantPermissionRule.grant(Manifest.permission.RECORD_AUDIO)
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @Before fun ready() { rule.awaitHifzReady() }
     private fun click(text: String) { rule.onNodeWithText(text).performScrollTo().performClick(); rule.waitForIdle() }
     private fun has(text: String) = rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+
+    @Test fun opensTheExpectedVerseFromRecallAndReturnsToPractice() {
+        rule.onNodeWithText("الإعدادات").performClick()
+        click("حذف تقدم الحفظ من الجهاز")
+        click("حذف البيانات")
+        rule.awaitHifzReady()
+        rule.onNodeWithText("الحفظ").performClick()
+        repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
+        val path = "تفريغ تجريبي للآية الحالية"
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val progress = context.getSharedPreferences("hifz_progress_v1", Context.MODE_PRIVATE)
+        val before = progress.all.toMap()
+        click(path)
+        rule.onNodeWithText("الآية المتوقعة: الفاتحة • 1").assertExists()
+        click("رجوع")
+        rule.onNodeWithText(path).assertExists()
+        rule.onNodeWithText("الآية المتوقعة: الفاتحة • 1").assertDoesNotExist()
+        assertEquals(before, progress.all)
+    }
+
+    @Test fun cancelledCaptureCanBeRestartedImmediately() {
+        rule.onNodeWithText("الإعدادات").performClick()
+        click("تفريغ صوتي محلي تجريبي")
+        val start = "ابدأ تسميعًا محليًا تجريبيًا"
+        val recording = "الميكروفون يعمل الآن • الصوت في الذاكرة المؤقتة فقط"
+        val lowMemory = "الذاكرة المتاحة لا تكفي لتشغيل النموذج بأمان الآن"
+        click(start)
+        rule.waitUntil(7000) { has(recording) || has(lowMemory) }
+        val firstStarted = has(recording)
+
+        click("إلغاء ومحو المسودة")
+        click(start)
+        rule.waitUntil(7000) { has(recording) || has(lowMemory) }
+        if (firstStarted) rule.onNodeWithText(recording).assertExists()
+        click("إلغاء ومحو المسودة")
+        rule.onNodeWithText("لا تسجيل ولا تفريغ محفوظ في هذه الصفحة.").assertExists()
+    }
 
     @Test fun microphoneOrExplicitResourceRefusalStaysPrivateAndStopsInBackground() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
