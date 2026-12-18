@@ -12,8 +12,8 @@ android {
         applicationId = "com.nexvary.hifzai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.5.0-dev"
+        versionCode = 6
+        versionName = "0.6.0-dev"
         ndk {
             val proofAbi = providers.gradleProperty("hifzTestAbi").orNull
             if (proofAbi != null) {
@@ -89,3 +89,12 @@ val prepareLocalWhisperModel = tasks.register<Exec>("prepareLocalWhisperModel") 
     outputs.file(layout.buildDirectory.file("generated/asr-assets/licenses/Android-NDK-NOTICE.txt"))
 }
 tasks.named("preBuild") { dependsOn(prepareLocalWhisperModel) }
+
+// Always check the actual files, including on incremental internal builds.
+val verifyMushaf = tasks.register<Exec>("verifyMushaf") {
+    group = "verification"
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "-m", "unittest", "test_embedded_quran", "test_partition_metadata")
+    environment("PYTHONPATH", rootProject.file("tests").absolutePath)
+}
+tasks.named("preBuild") { dependsOn(verifyMushaf) }
