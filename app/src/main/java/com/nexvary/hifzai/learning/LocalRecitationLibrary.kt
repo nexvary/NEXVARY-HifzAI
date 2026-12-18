@@ -63,6 +63,34 @@ internal class LocalRecitationLibrary(
         Usage(files.sumOf { it.length() }, QUOTA_BYTES, files.size)
     }
 
+    data class Audit(val verified: Int, val unavailable: Int, val corrupt: Int, val unknown: Int)
+
+    /** On-demand read-only inspection. Neither import nor playback relies on this snapshot. */
+    fun inspect(today: Long): Audit = synchronized(cacheLock) {
+        val index = catalog.recordings.groupBy { it.rights.sha256 }
+        val files = if (!directory.exists()) emptyList() else
+            (directory.listFiles() ?: throw IOException("Cannot inspect cache")).toList()
+        var verified = 0
+        var unavailable = 0
+        var corrupt = 0
+        var unknown = 0
+        for (file in files) {
+            if (!file.name.endsWith(".audio")) continue
+            val record = index[file.name.removeSuffix(".audio")]?.singleOrNull()
+            when {
+                record == null || java.nio.file.Files.isSymbolicLink(file.toPath()) -> unknown++
+                !record.eligible(today) -> unavailable++
+                else -> try {
+                    catalog.bind(record.rights.recordingId, file, today)
+                    verified++
+                } catch (_: IllegalArgumentException) {
+                    corrupt++
+                }
+            }
+        }
+        Audit(verified, unavailable, corrupt, unknown)
+    }
+
     fun clearFiles(): Boolean = synchronized(cacheLock) {
         (!directory.exists() || OfflineAudioStore(directory, QUOTA_BYTES).clear()).also { changes.value++ }
     }

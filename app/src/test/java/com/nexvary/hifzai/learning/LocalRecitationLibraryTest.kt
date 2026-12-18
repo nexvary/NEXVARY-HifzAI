@@ -41,6 +41,21 @@ class LocalRecitationLibraryTest {
             .exceptionOrNull() is IllegalArgumentException)
     }
 
+    @Test fun inspectDoesNotOpenSourcesModifyFilesOrTrustOldRights() {
+        val dir = folder.newFolder()
+        fun library(entry: CatalogRecording) = LocalRecitationLibrary(
+            RecitationCatalog.create(listOf(entry), corpus, setOf("generator")), dir) { error("Unexpected read") }
+        val library = library(entry())
+        val saved = library.importReviewed("test") { bytes.inputStream() }
+        val unknown = File(dir, "other.audio").apply { writeBytes(bytes) }
+        assertEquals(LocalRecitationLibrary.Audit(1,0,0,1), library.inspect(today))
+        assertEquals(LocalRecitationLibrary.Audit(0,1,0,1), library(entry(true)).inspect(today))
+        saved.file.writeBytes(bytes.reversedArray())
+        assertEquals(LocalRecitationLibrary.Audit(0,0,1,1), library.inspect(today))
+        assertArrayEquals(bytes.reversedArray(), saved.file.readBytes())
+        assertArrayEquals(bytes, unknown.readBytes())
+    }
+
     @Test fun quotaAndRemovalOnlyTouchCacheFiles() {
         val dir = folder.newFolder()
         val library = LocalRecitationLibrary(RecitationCatalog.create(listOf(entry()), corpus, setOf("generator")),

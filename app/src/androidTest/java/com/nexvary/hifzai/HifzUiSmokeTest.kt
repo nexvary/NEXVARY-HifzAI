@@ -506,6 +506,10 @@ class HifzUiSmokeTest {
         rule.waitUntil(10000) { rule.onAllNodesWithText("عدد الملفات", substring = true).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("عدد الملفات", substring = true).performScrollTo()
         screenshot("hifz-audio-storage.png")
+        click("فحص بصمات الملفات والحقوق")
+        rule.waitUntil(10000) { rule.onAllNodesWithText("مطابق للسجل", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("الفحص يخص النسخ", substring = true).performScrollTo().assertIsDisplayed()
+        screenshot("hifz-audit.png")
     }
 
 }

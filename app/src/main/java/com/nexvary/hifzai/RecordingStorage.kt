@@ -27,8 +27,31 @@ internal fun RecordingStorage(library: LocalRecitationLibrary, playback: Recitat
         } else usage = withContext(Dispatchers.IO) { library.usage() }
     }
     if (failed) Text("تعذر حذف بعض الملفات")
+    var scanning by remember { mutableStateOf(false) }
+    var result by remember(revision) { mutableStateOf<LocalRecitationLibrary.Audit?>(null) }
+    var scanFailed by remember(revision) { mutableStateOf(false) }
+    LaunchedEffect(scanning, revision) {
+        if (scanning) {
+            val audit = withContext(Dispatchers.IO) {
+                runCatching { library.inspect(java.time.LocalDate.now().toEpochDay()) }
+            }
+            result = audit.getOrNull()
+            scanFailed = audit.isFailure
+            scanning = false
+        }
+    }
     usage?.let { info ->
         Text("عدد الملفات ${info.files} • ${info.bytes} من ${info.quota} بايت")
+        OutlinedButton(onClick = { scanning = true; result = null; scanFailed = false },
+            enabled = !clearing && !scanning) {
+            Text(if (scanning) "جارٍ التحقق…" else "فحص بصمات الملفات والحقوق")
+        }
+        if (scanFailed) Text("تعذرت قراءة الملفات. لم تُحذف أي نسخة أثناء الفحص.")
+        result?.let {
+            Text("مطابق للسجل • ${it.verified} • غير مأذون حاليًا • ${it.unavailable}")
+            Text("بصمة أو حجم مختلف • ${it.corrupt} • غير معروف • ${it.unknown}")
+            Text("الفحص يخص النسخ المحلية وقت الطلب. يعاد التحقق قبل التشغيل.")
+        }
         if (info.files > 0) {
             if (!confirm) TextButton(onClick = { confirm = true }, enabled = !clearing) { Text("حذف النسخ المحلية") }
             else {
