@@ -27,3 +27,12 @@ class InternalTransportTests(unittest.TestCase):
             p=Path(temp);f=p/'fixture';f.write_bytes(b'synthetic')
             with self.assertRaises(ValueError):encrypt(f,p/'missing.pem',p/'output')
             self.assertFalse((p/'output').exists())
+
+    def test_multiple_pem_blocks_rejected_before_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p = Path(temp)
+            bundle = p/'bundle.pem'
+            bundle.write_bytes(b'-----BEGIN CERTIFICATE-----\n-----END CERTIFICATE-----\n' * 2)
+            with self.assertRaisesRegex(ValueError, 'exactly one'):
+                encrypt(bundle, bundle, p/'output')
+            self.assertFalse((p/'output').exists())
