@@ -59,6 +59,16 @@ class TeacherNotebook(context: Context) {
         }
         check(prefs.edit().putString("students", data.toString()).commit())
     }
+    fun renameStudent(id: String, alias: String) {
+        val current = students()
+        val target = requireNotNull(current.singleOrNull { it.id == id }) { "ملف الطالب غير موجود" }
+        NotebookRules.validateStudent(alias, target.guardianConsent)
+        require(current.none { it.id != id && it.alias == alias.trim() }) { "اختر اسمًا مستعارًا مختلفًا" }
+        val data = JSONArray(prefs.getString("students", "[]"))
+        data.getJSONObject(current.indexOf(target)).put("alias", alias.trim())
+        check(prefs.edit().putString("students", data.toString()).commit())
+    }
+
     fun addLesson(studentId: String, teacher: String, dateTime: String, note: String) {
         val student = students().first { it.id == studentId }
         NotebookRules.validateLesson(student, teacher, dateTime, note)

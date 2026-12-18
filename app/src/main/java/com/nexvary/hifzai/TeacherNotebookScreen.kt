@@ -40,6 +40,8 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
     var complaint by remember { mutableStateOf("") }
     var complaintLesson by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf("") }
+    var renameId by remember { mutableStateOf<String?>(null) }
+    var newAlias by remember { mutableStateOf("") }
     var deleteStudent by remember { mutableStateOf<String?>(null) }
     var editing by remember { mutableStateOf<NotebookLesson?>(null) }
     var editedTime by remember { mutableStateOf("") }
@@ -91,6 +93,21 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
             Card {
                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
                     Text(student.alias)
+                    val tasks = assignments.filter { it.studentId == student.id }
+                    val overdue = tasks.count { !it.completed && it.dueDate < today.toString() }
+                    Text("مهام مكتملة ${tasks.count { it.completed }} من ${tasks.size} • متأخرة $overdue")
+                    if (renameId == student.id) {
+                        OutlinedTextField(newAlias, { newAlias = it.take(40) }, singleLine = true,
+                            label = { Text("الاسم المستعار الجديد") }, modifier = Modifier.fillMaxWidth())
+                        OutlinedButton(onClick = { act {
+                            notebook.renameStudent(student.id, newAlias)
+                            renameId = null
+                            newAlias = ""
+                        } }, enabled = newAlias.isNotBlank()) { Text("حفظ الاسم المستعار") }
+                        TextButton(onClick = { renameId = null; newAlias = "" }) { Text("إلغاء التعديل") }
+                    } else OutlinedButton(onClick = { renameId = student.id; newAlias = student.alias }) {
+                        Text("تعديل الاسم المستعار")
+                    }
                     Text("جلسات: " + lessons.count { it.studentId == student.id } +
                         " • مكتملة: " + lessons.count { it.studentId == student.id && it.completed })
                     OutlinedButton(onClick = { studentId = student.id; page = 1 }) { Text("جدولة جلسة لهذا الطالب") }
@@ -98,7 +115,7 @@ internal fun TeacherNotebookScreen(corpus: QuranCorpus, today: LocalDate) {
                         assignmentStudent = student.id; editingAssignment = null
                         assignmentStart = ""; assignmentEnd = ""; assignmentDue = LocalDate.now().toString(); message = ""
                     }) { Text("تعيين نطاق مراجعة محلي") }
-                    assignments.filter { it.studentId == student.id }.forEach { task ->
+                    tasks.forEach { task ->
                         Text("مراجعة " + assignmentChapterName(task) + " • " + task.firstAyah + "–" + task.lastAyah +
                             " • " + task.dueDate)
                         OutlinedButton(onClick = { act { notebook.completeAssignment(task.id, !task.completed) } }) {
