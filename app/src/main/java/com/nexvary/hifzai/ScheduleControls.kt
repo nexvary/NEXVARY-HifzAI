@@ -96,7 +96,7 @@ internal fun ScheduleControls(corpus: QuranCorpus, partitions: QuranPartitions, 
             if (showCoverage && portion != null) {
                 val coverage by produceState<GoalCoverage?>(null, saved, today, corpus) {
                     value = withContext(Dispatchers.IO) {
-                        GoalCoverage.measure(saved, corpus, today, store.retainedHistories(corpus))
+                        GoalCoverage.measure(saved, corpus, today, store.retainedHistories(corpus, saved))
                     }
                 }
                 val summary = coverage

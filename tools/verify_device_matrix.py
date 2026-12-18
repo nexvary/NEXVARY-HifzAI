@@ -18,6 +18,14 @@ def require(ok, why):
         raise ValueError(why)
 
 
+def validate_benchmark(benchmark):
+    sizes = dict(rows=20, samples=5, dense_rows=6236, goal_rows=4)
+    require(all(type(benchmark.get(k)) is int and benchmark[k] == v for k, v in sizes.items()),
+            'Unexpected benchmark population')
+    for field in ('scan_ns', 'snapshot_ns', 'dense_scan_ns', 'dense_snapshot_ns', 'goal_ns'):
+        require(type(benchmark.get(field)) is int and benchmark[field] > 0, 'Missing or invalid time')
+
+
 def profile(archive, source):
     with zipfile.ZipFile(archive) as z:
         require(len(z.namelist()) == len(set(z.namelist())), 'Duplicate zip entry')
@@ -49,12 +57,8 @@ def profile(archive, source):
             require(len(count) == 1 and not re.search('FAILURES!!!|shortMsg=|INSTRUMENTATION_FAILED', log),
                     'Unsuccessful instrumentation')
             counts.append(int(count[0]))
-        benchmark = None
-        if 'history-benchmark.json' in z.namelist():
-            benchmark = json.loads(read('history-benchmark.json'))
-            require(benchmark['rows'] == 20 and benchmark['samples'] == 5 and
-                    all(type(benchmark[k]) is int and benchmark[k] > 0 for k in ('scan_ns','snapshot_ns')),
-                    'Invalid sparse-history probe')
+        benchmark = json.loads(read('history-benchmark.json'))
+        validate_benchmark(benchmark)
         technical = json.loads(read('native-asr-technical.json'))
         require(technical['native_inference_completed'] is True and technical['real_speech_samples'] == 0
                 and technical['asr_accuracy_evaluated'] is False, 'Unexpected inference evidence')

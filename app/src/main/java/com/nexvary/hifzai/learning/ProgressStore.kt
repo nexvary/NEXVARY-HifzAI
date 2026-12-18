@@ -254,11 +254,25 @@ class ProgressStore(context: Context) {
         decodeHistory(runCatching { prefs.getString("history_$id", null) }.getOrNull())
 
     /** Read one consistent snapshot. Skip absent, malformed and out-of-corpus keys. */
-    fun retainedHistories(corpus: QuranCorpus): Map<Int, List<RecallObservation>> {
+    fun retainedHistories(corpus: QuranCorpus, goal: StudySchedule? = null): Map<Int, List<RecallObservation>> {
+        val snapshot = prefs.all
         val result = sortedMapOf<Int, List<RecallObservation>>()
-        prefs.all.forEach { (key, value) ->
+        // Large stores already contain many counters. Use canonical keys directly and
+        // avoid decoding unrelated ranges when the learner inspects a small goal.
+        if (snapshot.size >= corpus.verses.size / 2) {
+            val ordered = linkedMapOf<Int, List<RecallObservation>>()
+            for (verse in corpus.verses) {
+                if (goal != null && verse.id !in goal.firstId..goal.lastId) continue
+                val raw = snapshot["history_${verse.id}"] as? String ?: continue
+                val rows = decodeHistory(raw)
+                if (rows.isNotEmpty()) ordered[verse.id] = rows
+            }
+            return ordered
+        }
+        snapshot.forEach { (key, value) ->
             if (value !is String || !key.startsWith("history_")) return@forEach
             val id = key.substringAfter('_').toIntOrNull() ?: return@forEach
+            if (goal != null && id !in goal.firstId..goal.lastId) return@forEach
             if (key != "history_$id" || corpus.find(id / 1000, id % 1000) == null) return@forEach
             val rows = decodeHistory(value)
             if (rows.isNotEmpty()) result[id] = rows
@@ -268,7 +282,7 @@ class ProgressStore(context: Context) {
 
     private fun decodeHistory(raw: String?): List<RecallObservation> = runCatching {
         val a = JSONArray(raw ?: return emptyList())
-        (0 until a.length()).map { i ->
+        (maxOf(0, a.length() - 30) until a.length()).map { i ->
             val j = a.getJSONObject(i)
             RecallObservation(j.getLong("day"), RecallGrade.valueOf(j.getString("grade")),
                 j.getInt("hints"), j.getBoolean("exposed"),

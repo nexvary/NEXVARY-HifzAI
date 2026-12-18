@@ -29,7 +29,7 @@ class OfflineProbeTest {
             fun scan() = corpus.verses.mapNotNull { v ->
                 store.history(v.id).takeIf { it.isNotEmpty() }?.let { v.id to it }
             }.toMap()
-            val expected = scan()
+            var expected = scan()
             assertEquals(20, expected.size)
             assertEquals(expected, store.retainedHistories(corpus))
             fun median(block: () -> Map<Int, List<RecallObservation>>) = List(5) {
@@ -39,10 +39,22 @@ class OfflineProbeTest {
                 assertEquals(expected, result)
                 elapsed
             }.sorted()[2]
+            val goal = StudySchedule(GoalUnit.VERSE, 1006, 2002, 0, 7)
+            val portion = expected.filterKeys { it in goal.firstId..goal.lastId }
+            assertEquals(portion, store.retainedHistories(corpus, goal))
             val full = median(::scan)
             val sparse = median { store.retainedHistories(corpus) }
+            val dense = clearHistory()
+            corpus.verses.forEach { dense.putString("history_${it.id}", row) }
+            check(dense.commit())
+            expected = scan()
+            assertEquals(6236, expected.size)
+            val denseScan = median(::scan)
+            val denseSnapshot = median { store.retainedHistories(corpus) }
+            expected = portion
+            val filtered = median { store.retainedHistories(corpus, goal) }
             context.filesDir.resolve("history-benchmark.json").writeText(
-                """{"rows":20,"samples":5,"scan_ns":$full,"snapshot_ns":$sparse}""")
+                """{"rows":20,"samples":5,"scan_ns":$full,"snapshot_ns":$sparse,"dense_rows":6236,"dense_scan_ns":$denseScan,"dense_snapshot_ns":$denseSnapshot,"goal_rows":4,"goal_ns":$filtered}""")
         } finally {
             val restore = clearHistory()
             original.forEach { (key, value) -> restore.putString(key, value as String) }
