@@ -35,6 +35,8 @@ internal fun ShortPractice(corpus: QuranCorpus, start: VerifiedVerse, exit: () -
     val activity = LocalContext.current as ComponentActivity
     val keyguard = remember(activity) { activity.getSystemService(KeyguardManager::class.java) }
     val profiles = remember(activity) { ChildProfiles(activity) }
+    var english by rememberSaveable { mutableStateOf(false) }
+    fun label(ar: String, en: String) = if (english) en else ar
     var supervisor by remember { mutableStateOf(false) }
     var revision by remember { mutableIntStateOf(0) }
     var confirm by remember { mutableIntStateOf(0) }
@@ -50,7 +52,7 @@ internal fun ShortPractice(corpus: QuranCorpus, start: VerifiedVerse, exit: () -
     }
     fun authenticate() {
         @Suppress("DEPRECATION")
-        val intent = keyguard.createConfirmDeviceCredentialIntent("المشرف المحلي", "افتح سجلات التدريب القصير")
+        val intent = keyguard.createConfirmDeviceCredentialIntent(label("المشرف المحلي", "Local supervisor"), label("افتح سجلات التدريب القصير", "Unlock practice records"))
         if (intent != null) runCatching { unlock.launch(intent) }.onFailure { error = true }
         else error = true
     }
@@ -95,55 +97,56 @@ internal fun ShortPractice(corpus: QuranCorpus, start: VerifiedVerse, exit: () -
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text("تدريب قصير بإشراف محلي", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-            Text("نسخة تجريبية • لا تسجيل ولا مشاركة")
-            if (error) Text("تعذر إتمام العملية على الجهاز.")
+            Text(label("تدريب قصير بإشراف محلي", "Short supervised practice"), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+            Text(label("نسخة تجريبية • لا تسجيل ولا مشاركة", "Preview • No recording or sharing"))
+            TextButton(onClick = { english = !english }) { Text(if (english) "العربية" else "English") }
+            if (error) Text(label("تعذر إتمام العملية على الجهاز.", "Unable to complete this action on the device."))
             if (slot >= 0) {
                 if (index < verses.size) {
                     val verse = verses[index]
-                    Text("${corpus.info(verse.chapter).arabicName} • ${index + 1} من ${verses.size}")
+                    Text(label("${corpus.info(verse.chapter).arabicName} • ${index + 1} من ${verses.size}", "${corpus.info(verse.chapter).arabicName} • ${index + 1} of ${verses.size}"))
                     if (!hidden) {
                         CanonicalQuranText(corpus, verse, 32)
-                        LargeAction("قرأت الآية • أخفها") { hidden = true }
+                        LargeAction(label("قرأت الآية • أخفها", "I read it • Hide the verse")) { hidden = true }
                     } else {
-                        Text("سمّع من ذاكرتك ثم اختر بنفسك")
-                        LargeAction("تذكّرتها") { grade(true) }
-                        LargeAction("أحتاج إلى مراجعة") { grade(false) }
+                        Text(label("سمّع من ذاكرتك ثم اختر بنفسك", "Recite from memory, then rate yourself"))
+                        LargeAction(label("تذكّرتها", "I remembered it")) { grade(true) }
+                        LargeAction(label("أحتاج إلى مراجعة", "I need more practice")) { grade(false) }
                     }
-                } else Text("انتهى التدريب. يمكنك أخذ استراحة.")
-                if (slot > 0 && keyguard.isDeviceSecure) LargeAction("العودة إلى المشرف") { authenticate() }
-                else LargeAction("إنهاء التدريب") { exit() }
+                } else Text(label("انتهى التدريب. يمكنك أخذ استراحة.", "All done. Take a break."))
+                if (slot > 0 && keyguard.isDeviceSecure) LargeAction(label("العودة إلى المشرف", "Return to supervisor")) { authenticate() }
+                else LargeAction(label("إنهاء التدريب", "End practice")) { exit() }
             } else {
-                Text("حتى ثلاث آيات من الموضع الحالي. يبقى تقدم القارئ منفصلًا.")
-                LargeAction("تدريب بلا ملف") { begin(0) }
-                if (!keyguard.isDeviceSecure) Text("إدارة الملفات تتطلب قفل شاشة آمنًا على الجهاز.")
+                Text(label("حتى ثلاث آيات من الموضع الحالي. يبقى تقدم القارئ منفصلًا.", "Up to three verses from here. Reader progress stays separate."))
+                LargeAction(label("تدريب بلا ملف", "Practice as a guest")) { begin(0) }
+                if (!keyguard.isDeviceSecure) Text(label("إدارة الملفات تتطلب قفل شاشة آمنًا على الجهاز.", "Set a secure screen lock to manage profiles."))
                 else if (!supervisor) {
-                    Text("يفتح قفل الجهاز السجلات لمن يملكه. لا نتحقق من صفة ولي الأمر.")
-                    LargeAction("إدارة ملفات التدريب") { authenticate() }
+                    Text(label("يفتح قفل الجهاز السجلات لمن يملكه. لا نتحقق من صفة ولي الأمر.", "Anyone with the device credential can access records. Parental identity is unverified."))
+                    LargeAction(label("إدارة ملفات التدريب", "Manage profiles")) { authenticate() }
                 } else {
                     val list = remember(revision) { profiles.all() }
-                    Text("التقييمات ذاتية. لا تُحفظ أسماء حقيقية أو تسجيلات.")
+                    Text(label("التقييمات ذاتية. لا تُحفظ أسماء حقيقية أو تسجيلات.", "Self-ratings only. No real names or recordings are stored."))
                     if (list.size < 8) {
                         OutlinedButton(onClick = { supervised = !supervised }) {
-                            Text(if (supervised) "الإشراف مُقرّ • تراجع" else "أقرّ بأنني أشرف على التدريب")
+                            Text(if (supervised) label("الإشراف مُقرّ • تراجع", "Supervision acknowledged • Undo") else label("أقرّ بأنني أشرف على التدريب", "I supervise this practice"))
                         }
-                        if (supervised) LargeAction("إضافة ملف باسم مستعار") {
+                        if (supervised) LargeAction(label("إضافة ملف باسم مستعار", "Add a profile with a nickname")) {
                             error = runCatching { profiles.create(true); revision++; supervised = false }.isFailure
                         }
                     }
                     list.forEach { profile ->
-                        Text("${profile.alias} • تذكّر ذاتي ${profile.recalled} من ${profile.attempts}")
-                        LargeAction("ابدأ مع ${profile.alias}") { begin(profile.slot) }
+                        Text(label("${profile.alias} • تذكّر ذاتي ${profile.recalled} من ${profile.attempts}", "${profile.alias} • Self-recalled ${profile.recalled} of ${profile.attempts}"))
+                        LargeAction(label("ابدأ مع ${profile.alias}", "Start with ${profile.alias}")) { begin(profile.slot) }
                         if (confirm == profile.slot) {
-                            Text("سيُحذف هذا الملف وحده نهائيًا")
-                            LargeAction("تأكيد حذف ${profile.alias}") {
+                            Text(label("سيُحذف هذا الملف وحده نهائيًا", "Only this profile will be permanently deleted"))
+                            LargeAction(label("تأكيد حذف ${profile.alias}", "Confirm deletion of ${profile.alias}")) {
                                 error = runCatching { profiles.delete(profile.slot); revision++; confirm = 0 }.isFailure
                             }
-                            TextButton(onClick = { confirm = 0 }) { Text("تراجع") }
-                        } else OutlinedButton(onClick = { confirm = profile.slot }) { Text("حذف ملف ${profile.alias}") }
+                            TextButton(onClick = { confirm = 0 }) { Text(label("تراجع", "Cancel")) }
+                        } else OutlinedButton(onClick = { confirm = profile.slot }) { Text(label("حذف ملف ${profile.alias}", "Delete profile ${profile.alias}")) }
                     }
                 }
-                OutlinedButton(onClick = exit, modifier = Modifier.fillMaxWidth()) { Text("العودة للإعدادات") }
+                OutlinedButton(onClick = exit, modifier = Modifier.fillMaxWidth()) { Text(label("العودة للإعدادات", "Back to settings")) }
             }
         }
     }

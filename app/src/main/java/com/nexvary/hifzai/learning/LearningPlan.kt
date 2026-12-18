@@ -74,6 +74,16 @@ object LearningTrends {
     fun byMode(observations: List<RecallObservation>, endDay: Long): Map<PracticeKind, LearningPeriodSummary> =
         observations.filter { it.kind != null }.groupBy { it.kind!! }.mapValues { week(it.value, endDay) }
 
+    /** Percentage points between non-overlapping retained weeks. Missing data is not 0%. */
+    fun weeklyChange(observations: List<RecallObservation>, today: Long): Map<PracticeKind, Int> {
+        val previous = byMode(observations, today - 7)
+        return byMode(observations, today).mapNotNull { (kind, summary) ->
+            val now = summary.independentPercent ?: return@mapNotNull null
+            val before = previous[kind]?.independentPercent ?: return@mapNotNull null
+            kind to now - before
+        }.toMap()
+    }
+
     /** More recent observations guide a drill without changing the review schedule. */
     fun recentRecommendation(history: List<RecallObservation>, today: Long): TrainingRecommendation? {
         val recent = history.filter { it.epochDay in (today - 13)..today }.takeLast(10)

@@ -11,6 +11,13 @@ class LearningPlanTest {
         exposed: Boolean = false, kind: PracticeKind? = PracticeKind.RECALL) =
         RecallObservation(day, grade, hints, exposed, DifficultyTag.NONE, kind)
 
+    @Test fun changeRequiresComparableWeeksAndExcludesFutureAndUnknownModes() {
+        val events = listOf(observation(7, hints = 1), observation(8), observation(14, exposed = true),
+            observation(14, kind = PracticeKind.BRIDGE), observation(15), observation(8, kind = null))
+        assertEquals(mapOf(PracticeKind.RECALL to 50), LearningTrends.weeklyChange(events, 14))
+        assertTrue(LearningTrends.weeklyChange(events, 21).keys.none { it == PracticeKind.BRIDGE })
+    }
+
     @Test fun modeBudgetAndFutureDueAreRespected() {
         assertEquals(listOf(1001), LearningGoal(2, 1).plan(verses, cards, 10).dueVerseIds)
         assertEquals(listOf(1003, 1004), LearningGoal(2, 1).plan(verses, cards, 10).newVerseIds)

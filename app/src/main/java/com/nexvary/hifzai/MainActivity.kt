@@ -46,6 +46,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -905,14 +907,30 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     Card(colors = CardDefaults.cardColors(containerColor = panel)) {
                         Box(Modifier.fillMaxWidth().padding(18.dp)) { CanonicalQuranText(corpus, verse, 26) }
                     }
-                    val suggestions = remember(verse.id, corpus) {
-                        SimilarityIndex.similarTo(verse, corpus.verses, 0.45, corpus::ayahText).take(12)
+                    var pivotId by rememberSaveable(verse.id) { mutableIntStateOf(verse.id) }
+                    val pivot = corpus.verses.firstOrNull { it.id == pivotId } ?: verse
+                    if (pivot != verse) {
+                        Text("موضع المقارنة • " + corpus.info(pivot.chapter).arabicName + " • " + pivot.verse)
+                        CanonicalQuranText(corpus, pivot, 24)
+                        TextButton(onClick = { pivotId = verse.id }) { Text("الرجوع إلى أصل الخريطة") }
                     }
-                    if (suggestions.isEmpty()) {
+                    val matches by produceState<List<VerifiedVerse>?>(null, pivot.id, corpus) {
+                        value = null
+                        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                            SimilarityIndex.similarTo(pivot, corpus.verses, 0.45, corpus::ayahText).take(12)
+                    }
+                    }
+                    val suggestions = matches
+                    if (suggestions == null) Text("جارٍ إعداد خريطة التشابه…")
+                    else if (suggestions.isEmpty()) {
                         Text("لا توجد اقتراحات لفظية فوق معيار التشابه الحالي. " +
                             "هذا لا يعني عدم وجود متشابهات يقررها المختصون.",
                             color = muted)
                     } else {
+                        Text("خريطة المواضع المقترحة حسب السورة")
+                        suggestions.groupBy { it.chapter }.forEach { (chapter, group) ->
+                            Text(corpus.info(chapter).arabicName + " • " + group.joinToString("، ") { it.verse.toString() })
+                        }
                         suggestions.forEach { candidate ->
                             Card(colors = CardDefaults.cardColors(containerColor = panel),
                                 shape = RoundedCornerShape(18.dp)) {
@@ -922,6 +940,9 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                                         " • الآية " + candidate.verse,
                                         color = gold, fontSize = 15.sp)
                                     CanonicalQuranText(corpus, candidate, 23)
+                                    OutlinedButton(onClick = { pivotId = candidate.id }) {
+                                        Text("استكشف المتشابهات من هذا الموضع")
+                                    }
                                     OutlinedButton(onClick = { openCorpusVerse(candidate) }) {
                                         Text("تدريب هذا الموضع")
                                     }
@@ -954,10 +975,21 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             LearningTrends.last30Days(retained, today), LearningTrends.last30Days(retained, today - 30))
                         Text("تقييم ذاتي من آخر ٣٠ محاولة محفوظة لكل آية؛ لا يثبت تحسنًا سببيًا أو احتفاظًا طويل المدى.")
                         PracticeInsights(corpus, partitions.getOrNull(), cards, memories, retained, today, learningGoal, ::openCorpusVerse)
-                        LearningTrends.byMode(retained, today).forEach { (kind, summary) ->
-                            Text((if (kind == PracticeKind.BRIDGE) "ربط الآيات" else "استرجاع الآية") +
+                        val changes = remember(retained, today) { LearningTrends.weeklyChange(retained, today) }
+                        LearningTrends.byMode(retained, today).filterValues { it.attempts > 0 }.forEach { (kind, summary) ->
+                            val label = when (kind) {
+                                PracticeKind.READ -> "قراءة"
+                                PracticeKind.MASK_LIGHT -> "إخفاء خفيف"
+                                PracticeKind.MASK_HEAVY -> "إخفاء مكثف"
+                                PracticeKind.BRIDGE -> "ربط الآيات"
+                                PracticeKind.RECALL -> "استرجاع الآية"
+                            }
+                            Text(label +
                                 " • " + summary.attempts + " محاولة • " +
                                 (summary.independentPercent?.let { "$it% دون مساعدة" } ?: "لا بيانات"))
+                            changes[kind]?.let { delta ->
+                                Text("التغيّر عن الأسبوع السابق بالنقاط المئوية • " + (if (delta > 0) "+" else "") + delta)
+                            }
                         }
                     }
                     verses.drop(insightsPage * 15).take(15).forEachIndexed { pageOffset, item ->
