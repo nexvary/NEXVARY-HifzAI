@@ -30,6 +30,16 @@ class RecitationEvaluationTests(unittest.TestCase):
         self.assertEqual(1, alignment('ألف ألف باء', 'ألف باء')['distance'])
         self.assertEqual(0, alignment('نَصّ تَعْلِيمِيّ', 'نص تعليمي')['distance'])
 
+    def test_held_out_abstention_keeps_word_error_denominator(self):
+        data = self.fixture()
+        data["samples"][0]["confidence"] = 0.1
+        row = self.run_fixture(data)["groups"]["split:evaluation"]
+        self.assertEqual(1, row["abstention_rate"])
+        self.assertIsNone(row["false_alarm_rate"])
+        self.assertAlmostEqual(1/3, row["omitted_per_reference_word"])
+        self.assertEqual(0, row["inserted_per_reference_word"])
+        self.assertEqual(0, row["substituted_per_reference_word"])
+
     def test_metrics_and_private_output(self):
         report = self.run_fixture(self.fixture())
         row = report['groups']['all']

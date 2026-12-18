@@ -161,6 +161,9 @@ def evaluate(dataset, references, today, threshold=0.9):
         row['wer'] = ratio(row['distance'], row['reference_words'])
         row['cer'] = ratio(row['character_distance'], row['reference_characters'])
         row['coverage'] = ratio(row['compared'], row['samples'])
+        row['abstention_rate'] = ratio(row['abstained'], row['samples'])
+        for operation in ('omitted', 'inserted', 'substituted'):
+            row[operation + '_per_reference_word'] = ratio(row[operation], row['reference_words'])
         row['false_alarm_rate'] = ratio(row['false_alarm'], row['human_correct'])
         row['missed_error_rate'] = ratio(row['missed_error'], row['human_incorrect'])
     return {'schema_version': 2, 'model_id': dataset['model_id'], 'riwayah': dataset['riwayah'],

@@ -71,7 +71,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: HifzAI-0.6.0-dev-layout-${{ matrix.kind }}-API-${{ matrix.api }}
+          name: HifzAI-0.7.0-dev-layout-${{ matrix.kind }}-API-${{ matrix.api }}
           path: ui-proof/
           if-no-files-found: error
       - name: Keep XML instrumentation results

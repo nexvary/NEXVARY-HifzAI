@@ -29,7 +29,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
     private val generation = AtomicInteger(0)
     @Volatile private var stopCapture = false
     @Volatile private var recorder: AudioRecord? = null
-    private var nativeSession = 0L // All handle mutation/cancellation/release is synchronized.
+    private var request: WhisperRequest? = null
     @Volatile private var closed = false
 
     private fun emit(id: Int, value: State) { main.post {
@@ -84,25 +84,20 @@ internal class LocalTranscription(context: Context, private val changed: (State)
                 if (!AudioInputGate.usable(buffer, count)) { emit(id,State.Unable("غير قادر على التأكد: التسجيل قصير أو منخفض الصوت")); return@execute }
                 val processingStarted = SystemClock.elapsedRealtime()
                 emit(id,State.Processing)
-                val model = LocalWhisperModel.verifiedFile(app)
-                val handle = synchronized(this) {
-                    if (generation.get()!=id || closed) 0L else NativeWhisper.createSession().also { nativeSession = it }
+                val job = synchronized(this) {
+                    if (generation.get() != id || closed) return@execute
+                    WhisperRequest(app).also { request = it }
                 }
-                if (handle == 0L) return@execute
-                try {
-                    val bytes = NativeWhisper.transcribe(handle,model.absolutePath, buffer, count)
-                    val draft = bytes?.toString(Charsets.UTF_8)?.trim()?.take(2000)
-                    val result = if (draft.isNullOrBlank()) {
-                        State.Unable("غير قادر على التأكد من التفريغ")
-                    } else {
-                        State.Draft(draft, SystemClock.elapsedRealtime() - processingStarted)
-                    }
-                    emit(id, result)
-                    bytes?.fill(0)
-                } finally { synchronized(this) {
-                    if (nativeSession==handle) nativeSession = 0
-                    NativeWhisper.release(handle)
-                } }
+                val bytes = try { job.run(buffer, count) }
+                    finally { synchronized(this) { if (request === job) request = null } }
+                val elapsed = SystemClock.elapsedRealtime() - processingStarted
+                val draft = try { bytes?.toString(Charsets.UTF_8)?.trim() } finally { bytes?.fill(0) }
+                val result = when {
+                    elapsed >= WhisperWorkerService.LIMIT_MS -> State.Unable("انتهت مهلة التفريغ. جرّب تسجيلًا أقصر.")
+                    draft.isNullOrBlank() || draft.length > 2000 -> State.Unable("غير قادر على التأكد من التفريغ")
+                    else -> State.Draft(draft, elapsed)
+                }
+                emit(id, result)
             } catch (_: Throwable) {
                 // Native loading/resource failures are not a successful assessment.
                 emit(id,State.Unable("غير قادر على التأكد؛ تعذر تشغيل التفريغ المحلي على هذا الجهاز"))
@@ -115,7 +110,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
     @Synchronized fun cancel() {
         generation.incrementAndGet(); stopCapture = true
         runCatching { recorder?.stop() }
-        if (nativeSession != 0L) NativeWhisper.cancel(nativeSession)
+        request?.cancel()
     }
     @Synchronized fun close() { cancel(); closed = true; worker.shutdownNow() }
 }

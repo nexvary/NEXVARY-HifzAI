@@ -50,6 +50,7 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
         }
         LocalTranscription.State.Processing -> {
             Text("جارٍ تجهيز النموذج والتفريغ على الجهاز…")
+            Text("مهلة المعالجة دقيقة واحدة. يمكنك الإلغاء في أي وقت.")
             LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
         }
         is LocalTranscription.State.Draft -> {
