@@ -368,6 +368,23 @@ class LocalDataAndAudioTest {
         } finally { notebook.clear() }
     }
 
+    @Test fun shortProfilesRequireSupervisionAndDeleteOnlyOneRecord() {
+        val profiles = com.nexvary.hifzai.learning.ChildProfiles(context)
+        val personal = context.getSharedPreferences("hifz_progress_v1", 0).all
+        profiles.clear()
+        try {
+            assertTrue(runCatching { profiles.create(false) }.isFailure)
+            val first = profiles.create(true)
+            val second = profiles.create(true)
+            profiles.record(first.slot, true)
+            profiles.record(second.slot, false)
+            profiles.delete(first.slot)
+            assertEquals(second.copy(attempts = 1), profiles.all().single())
+            assertEquals(0, profiles.create(true).attempts)
+            assertEquals(personal, context.getSharedPreferences("hifz_progress_v1", 0).all)
+        } finally { profiles.clear() }
+    }
+
     @Test fun localTeacherDataConsentSchedulingAndDeletion() {
         val notebook = TeacherNotebook(context)
         notebook.clear()

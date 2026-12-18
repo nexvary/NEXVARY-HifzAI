@@ -127,7 +127,7 @@ private val gold: Color @Composable get() = MaterialTheme.colorScheme.primary
 private val green: Color @Composable get() = MaterialTheme.colorScheme.secondary
 private val muted: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
-private enum class Screen { HOME, PRACTICE, MUSHAF, CHAPTERS, SIMILAR, INSIGHTS, RECITERS, SETTINGS, SEARCH, TODAY, PRIVACY, SOURCES, ABOUT, HELP, TEACHERS, EXERCISES, PARTITIONS, RANGE_PRACTICE, LOCAL_TRANSCRIPTION, SAVED_PLACES }
+private enum class Screen { HOME, PRACTICE, MUSHAF, CHAPTERS, SIMILAR, INSIGHTS, RECITERS, SETTINGS, SEARCH, TODAY, PRIVACY, SOURCES, ABOUT, HELP, TEACHERS, EXERCISES, PARTITIONS, RANGE_PRACTICE, LOCAL_TRANSCRIPTION, SAVED_PLACES, SHORT_PRACTICE }
 
 class MainActivity : ComponentActivity() {
     private lateinit var resets: RuntimeResetStore
@@ -136,7 +136,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         resets = RuntimeResetStore(this)
         if (resets.pending) RecitationPlaybackService.stopForDataReset()
-        dataReset = LocalDataReset(resets, { ProgressStore(this).clear() }, { TeacherNotebook(this).clear() })
+        dataReset = LocalDataReset(resets, { ProgressStore(this).clear() && com.nexvary.hifzai.learning.ChildProfiles(this).clear() }, { TeacherNotebook(this).clear() })
         val resetResult = dataReset.recover()
         creationToken = resets.token
         val restored = savedInstanceState?.takeIf { resets.acceptsSaved(it.getString(RESET_STATE_KEY)) }
@@ -479,6 +479,10 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     }
     BackHandler(enabled = screen != Screen.HOME, onBack = ::goBack)
 
+    if (screen == Screen.SHORT_PRACTICE) {
+        ShortPractice(corpus, verse) { screen = Screen.SETTINGS }
+        return
+    }
     val windowWidthPx = LocalWindowInfo.current.containerSize.width
     val windowWidth = with(LocalDensity.current) { windowWidthPx.toDp() }
     val contentPadding = maxOf(18.dp, (windowWidth - 840.dp) / 2)
@@ -1146,6 +1150,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                 }
                 Screen.TEACHERS -> TeacherNotebookScreen(corpus, LocalDate.ofEpochDay(today))
                 Screen.EXERCISES -> VerseExercisesScreen(corpus, verses, index, ::openCorpusVerse)
+                Screen.SHORT_PRACTICE -> Unit
                 Screen.SETTINGS -> {
                     OutlinedButton(onClick = {
                         transcriptionFromPractice = false
@@ -1155,6 +1160,9 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     Section("الإعدادات", "خصص تجربتك واختر الصفحات التالية")
                     AppearanceControls(appearance, changeAppearance)
+                    OutlinedButton(onClick = { recitation.clear(); screen = Screen.SHORT_PRACTICE }, modifier = Modifier.fillMaxWidth()) {
+                        Text("تدريب الأطفال بإشراف محلي")
+                    }
                     LearningGoalControls(learningGoal, dailyStudyMinutes, { value ->
                         dailyStudyMinutes = value; store.dailyStudyMinutes = value
                     }) { value ->
