@@ -977,13 +977,23 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                         MetricCard("محاولات الاسترجاع", attempts.toString(), Modifier.weight(1f))
                         MetricCard("بدون تلميح", independent.toString() + "%", Modifier.weight(1f))
                     }
-                    var observations by remember(attempts) { mutableStateOf<List<RecallObservation>?>(null) }
-                    LaunchedEffect(attempts, store, corpus) {
-                        observations = withContext(Dispatchers.IO) { corpus.verses.flatMap { store.history(it.id) } }
+                    var observations by remember(attempts, today) {
+                        mutableStateOf<Pair<List<RecallObservation>, com.nexvary.hifzai.learning.RecallFollowUp>?>(null)
                     }
-                    val retained = observations
+                    LaunchedEffect(attempts, store, corpus, today) {
+                        observations = withContext(Dispatchers.IO) {
+                            val log = corpus.verses.mapNotNull { v ->
+                                store.history(v.id).takeIf { it.isNotEmpty() }?.let { v.id to it }
+                            }.toMap()
+                            log.values.flatten() to com.nexvary.hifzai.learning.RecallFollowUp.from(log, today)
+                        }
+                    }
+                    val retained = observations?.first
                     if (retained == null) Text("جارٍ قراءة المحاولات المحلية…")
                     else {
+                        observations?.second?.let { report ->
+                            FollowUpPanel(report, corpus) { openPracticeVerse(it, PracticeKind.RECALL, false) }
+                        }
                         LearningPeriodCard("آخر ٧ أيام", "الأسبوع السابق",
                             LearningTrends.week(retained, today), LearningTrends.week(retained, today - 7))
                         LearningPeriodCard("آخر ٣٠ يومًا", "فترة الثلاثين يومًا السابقة",
