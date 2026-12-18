@@ -31,3 +31,6 @@
 ## 0.6.0-dev
 
 [Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.
+
+## 0.7.0-dev
+See LOCAL_070.md for current scope, partial evidence, device checks and unresolved fields. Prioritize build advisory triage, shared-device review, ARM profiling and accessible rendering. All release gates remain closed.

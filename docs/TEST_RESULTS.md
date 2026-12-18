@@ -205,3 +205,8 @@ API 26 صغير عند الخط 1.5×. تعذر أيضًا العثور على �
 ## 0.6.0-dev
 
 [Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.
+
+## 0.7.0-dev
+At 86fd0c7, before the final reset warning wording, 154 JVM and 79 Python passed. The Python tree included concurrent inventory generation. Lint reported 0 errors and 46 warnings. Both Debug packages built. APK v2, zipalign -P 16, all four native ABIs, local-only permissions, embedded model, Quran files and Amiri byte comparison passed. Release dry run retained the blocker. Use the draft PR checks for exact final-source counts and device artifacts.
+
+API 26 x86_64 TCG offline on a645bcc passed two stalled-worker tests in 1.836 s. Real generated-tone inference failed its success assertion at 60,231 ms with no result. The older unbounded run exceeded 20 minutes. This measures bounded failure, not successful inference speed. Preserve first failures separately from reruns. See LOCAL_070.md.

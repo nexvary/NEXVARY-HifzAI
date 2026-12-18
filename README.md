@@ -107,3 +107,6 @@ An unmodified official Tanzil metadata asset now supplies 30 juz and 604 page ve
 ### دفعة الاستكمال — PR19 وPR20
 
 تنقل يتكيف مع الخط وعرض النافذة، وخيار وقت يومي بمعاينة وتطبيق صريح، وأداة مقارنة ASR زوجية محلية. أضيفت بنية خدمة تلاوات مع إشعار وأزرار وسائط، منفصلة عن التسجيل الخاص المؤقت؛ لا تزال واجهة المكتبة والتسجيلات المأذونة ناقصة. راجع [تفاصيل الدفعة](docs/CONTINUATION_2026-11-03.md)، [الخدمة وحدودها](docs/BACKGROUND_RECITATION.md)، [الفجوات المقارنة](docs/COMPETITOR_GAPS_2026-11-03.md)، ونتائج CI المطابقة في PR19/PR20. لا اعتماد نهائي أو إصدار عام من هذه الإضافات.
+
+## 0.7.0-dev
+See docs/LOCAL_070.md for current scope, partial evidence, device checks and unresolved fields. Prioritize build advisory triage, shared-device review, ARM profiling and accessible rendering. All release gates remain closed.

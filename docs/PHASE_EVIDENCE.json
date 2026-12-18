@@ -328,12 +328,21 @@
     {
       "phase": "022",
       "required_function": "Let learners choose memorization goal",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/StudySchedule.kt",
+        "app/src/main/java/com/nexvary/hifzai/ScheduleControls.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/StudySchedule.kt": "6294fdda832d58e44cf63b3c742341ca9a37cbb7",
+        "app/src/main/java/com/nexvary/hifzai/ScheduleControls.kt": "6294fdda832d58e44cf63b3c742341ca9a37cbb7"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/QuranPartitionsTest.kt",
+        "app/src/androidTest/java/com/nexvary/hifzai/HifzUiSmokeTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "هدف محلي لمدد ١ أو ٧ أو ٣٠ يومًا، دون اعتماد تعليمي"
     },
     {
       "phase": "023",
@@ -620,12 +629,20 @@
     {
       "phase": "037",
       "required_function": "Separate memorization from revision modes",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt",
+        "app/src/main/java/com/nexvary/hifzai/LearningGoalControls.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt": "45de446934dd1e290845649916a5fef44678552d",
+        "app/src/main/java/com/nexvary/hifzai/LearningGoalControls.kt": "e2d61e83b1f0ce393c1ba9baac9b2ad05a40fa26"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LearningPlanTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "ميزانيات مستقلة وخيارات حفظ فقط أو مراجعة فقط، دون دراسة أثر"
     },
     {
       "phase": "038",
@@ -679,12 +696,20 @@
     {
       "phase": "041",
       "required_function": "Implement single-screen focus practice",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/RangePracticeScreen.kt",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/RangePracticeScreen.kt": "6294fdda832d58e44cf63b3c742341ca9a37cbb7",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "45de446934dd1e290845649916a5fef44678552d"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/HifzUiSmokeTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "إخفاء التنقل والأدوات في النطاق، يلزم اختبار استخدام ميداني"
     },
     {
       "phase": "042",
@@ -715,12 +740,21 @@
     {
       "phase": "044",
       "required_function": "Make large readable touch targets",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/ShortPractice.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/ShortPractice.kt": "45de446934dd1e290845649916a5fef44678552d",
+        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt": "49b41311ce87154892ef43ff3d7429debe03884a"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/HifzUiSmokeTest.kt",
+        "app/src/androidTest/java/com/nexvary/hifzai/LocalDataAndAudioTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير فقط، يلزم تدقيق شامل"
     },
     {
       "phase": "045",
@@ -888,12 +922,20 @@
     {
       "phase": "055",
       "required_function": "Offer minimal distraction mode",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/RangePracticeScreen.kt",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/RangePracticeScreen.kt": "6294fdda832d58e44cf63b3c742341ca9a37cbb7",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "45de446934dd1e290845649916a5fef44678552d"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/HifzUiSmokeTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "إخفاء التنقل والأدوات في النطاق، يلزم اختبار استخدام ميداني"
     },
     {
       "phase": "056",
@@ -1162,12 +1204,18 @@
     {
       "phase": "068",
       "required_function": "Add background audio service",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationPlaybackService.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationPlaybackService.kt": "5d7eb61ea7300f34bc9b7319fbb1844a243e6595"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/RecitationPlaybackServiceTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "جلسة وسائط وأوامر اصطناعية، يلزم جهاز وسماعة وحقوق",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "RecitationPlaybackService.kt; RecitationPlaybackServiceTest.kt",
@@ -1242,12 +1290,21 @@
     {
       "phase": "071",
       "required_function": "Design gapless ayah transitions",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalAudioPlayer.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationQueue.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalAudioPlayer.kt": "5d7eb61ea7300f34bc9b7319fbb1844a243e6595",
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalRecitationQueue.kt": "5d7eb61ea7300f34bc9b7319fbb1844a243e6595"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/LocalAudioPlaybackTest.kt",
+        "app/src/androidTest/java/com/nexvary/hifzai/RecitationPlaybackServiceTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "إشعار اكتمال بدل انتظار دورة الاستطلاع، لا يوجد قياس يثبت انعدام الفجوة",
       "continuation_tracking": {
         "classification": "not_implemented",
         "implementation_references": "—",
@@ -1288,12 +1345,18 @@
     {
       "phase": "073",
       "required_function": "Support headset media controls",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationPlaybackService.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/RecitationPlaybackService.kt": "5d7eb61ea7300f34bc9b7319fbb1844a243e6595"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/RecitationPlaybackServiceTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "جلسة وسائط وأوامر اصطناعية، يلزم جهاز وسماعة وحقوق",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "RecitationPlaybackService.kt; RecitationPlaybackServiceTest.kt",
@@ -1382,12 +1445,20 @@
     {
       "phase": "077",
       "required_function": "Design favorite reciter setting",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/ProgressStore.kt",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/ProgressStore.kt": "6294fdda832d58e44cf63b3c742341ca9a37cbb7",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "45de446934dd1e290845649916a5fef44678552d"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/LearningDevelopmentUiTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "تفضيل محلي، لا يمنح إذن استماع أو توزيع",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "MainActivity.kt; ProgressStore.kt; LearningDevelopmentUiTest.kt",
@@ -1450,12 +1521,18 @@
     {
       "phase": "081",
       "required_function": "Define ASR evaluation corpus",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "tools/evaluate_recitation.py"
+      ],
+      "implementation_commits": {
+        "tools/evaluate_recitation.py": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b"
+      },
+      "tests_or_checks": [
+        "tests/test_recitation_evaluation.py"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "بنية مجموعة تقييم ومعدلات حسب الآية على عينات اصطناعية، لا بيانات بشرية معتمدة",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "RECITATION_EVALUATION_PROTOCOL.md; evaluate_recitation.py",
@@ -1542,23 +1619,26 @@
         "app/src/main/java/com/nexvary/hifzai/learning/LocalWhisperModel.kt",
         "app/src/main/cpp/hifz_whisper.cpp",
         "app/src/main/cpp/CMakeLists.txt",
-        "docs/LOCAL_ASR_MODEL.md"
+        "docs/LOCAL_ASR_MODEL.md",
+        "app/src/main/java/com/nexvary/hifzai/learning/WhisperWorkerService.kt"
       ],
       "implementation_commits": {
-        "app/src/main/java/com/nexvary/hifzai/learning/LocalTranscription.kt": "853600b2e1f64f64ce83ecd47d487f71d89efe7e",
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalTranscription.kt": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b",
         "app/src/main/java/com/nexvary/hifzai/learning/NativeWhisper.kt": "3492ee58aa7a4c44afcc930dc32874a620353994",
         "app/src/main/java/com/nexvary/hifzai/learning/LocalWhisperModel.kt": "853600b2e1f64f64ce83ecd47d487f71d89efe7e",
         "app/src/main/cpp/hifz_whisper.cpp": "3492ee58aa7a4c44afcc930dc32874a620353994",
         "app/src/main/cpp/CMakeLists.txt": "3492ee58aa7a4c44afcc930dc32874a620353994",
-        "docs/LOCAL_ASR_MODEL.md": "3492ee58aa7a4c44afcc930dc32874a620353994"
+        "docs/LOCAL_ASR_MODEL.md": "3492ee58aa7a4c44afcc930dc32874a620353994",
+        "app/src/main/java/com/nexvary/hifzai/learning/WhisperWorkerService.kt": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b"
       },
       "tests_or_checks": [
         "app/src/test/java/com/nexvary/hifzai/learning/AudioInputGateTest.kt",
         "app/src/androidTest/java/com/nexvary/hifzai/NativeAsrSmokeTest.kt",
-        "tests/test_asr_asset_policy.py"
+        "tests/test_asr_asset_policy.py",
+        "app/src/androidTest/java/com/nexvary/hifzai/WhisperDeadlineTest.kt"
       ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "تفريغ Whisper Tiny فعلي محلي تجريبي، مثبت المصدر والبصمة والترخيص؛ دقة الكلام والتلاوة غير مقيسة، صفر عينات كلام في اختبار النغمة، لا تصحيح أو تجويد أو اعتماد",
+      "problems": "قياس زمن ومهلة وعزل العملية، ينقص قياس الذاكرة والحرارة على ARM",
       "continuation_tracking": {
         "classification": "partial_existing",
         "implementation_references": "LocalTranscription.kt; NativeAsrSmokeTest.kt",
@@ -1570,12 +1650,18 @@
     {
       "phase": "087",
       "required_function": "Measure false positives by verse",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "tools/evaluate_recitation.py"
+      ],
+      "implementation_commits": {
+        "tools/evaluate_recitation.py": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b"
+      },
+      "tests_or_checks": [
+        "tests/test_recitation_evaluation.py"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "بنية مجموعة تقييم ومعدلات حسب الآية على عينات اصطناعية، لا بيانات بشرية معتمدة",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "evaluate_recitation.py; test_recitation_evaluation.py",
@@ -1587,12 +1673,18 @@
     {
       "phase": "088",
       "required_function": "Measure false negatives by verse",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "tools/evaluate_recitation.py"
+      ],
+      "implementation_commits": {
+        "tools/evaluate_recitation.py": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b"
+      },
+      "tests_or_checks": [
+        "tests/test_recitation_evaluation.py"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "بنية مجموعة تقييم ومعدلات حسب الآية على عينات اصطناعية، لا بيانات بشرية معتمدة",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "evaluate_recitation.py; test_recitation_evaluation.py",
@@ -1816,12 +1908,21 @@
     {
       "phase": "099",
       "required_function": "Measure latency and resource needs",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/WhisperWorkerService.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalTranscription.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/WhisperWorkerService.kt": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b",
+        "app/src/main/java/com/nexvary/hifzai/learning/LocalTranscription.kt": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/NativeAsrSmokeTest.kt",
+        "app/src/androidTest/java/com/nexvary/hifzai/WhisperDeadlineTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "قياس زمن ومهلة وعزل العملية، ينقص قياس الذاكرة والحرارة على ARM",
       "continuation_tracking": {
         "classification": "partial_existing",
         "implementation_references": "NativeAsrSmokeTest.kt",
@@ -2302,12 +2403,20 @@
     {
       "phase": "117",
       "required_function": "Measure improvement by practice mode",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/learning/LearningPlan.kt": "45de446934dd1e290845649916a5fef44678552d",
+        "app/src/main/java/com/nexvary/hifzai/MainActivity.kt": "45de446934dd1e290845649916a5fef44678552d"
+      },
+      "tests_or_checks": [
+        "app/src/test/java/com/nexvary/hifzai/learning/LearningPlanTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول",
+      "problems": "فرق أسبوعي بالنقاط المئوية للمحاولات المحتفظ بها فقط، تقييم ذاتي",
       "continuation_tracking": {
         "classification": "partial_new",
         "implementation_references": "LearningPlan.kt; LearningGoalControls.kt; LearningPlanTest.kt",
@@ -3881,12 +3990,19 @@
     {
       "phase": "196",
       "required_function": "Check APK signing pipeline",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        ".github/workflows/android.yml"
+      ],
+      "implementation_commits": {
+        ".github/workflows/android.yml": "a645bcc75c3f4fd5f012307337b5e3a73f47a54b"
+      },
+      "tests_or_checks": [
+        "tools/verify_native_asr_apk.py",
+        ".github/workflows/android.yml"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "تحقق توقيع Debug فقط دون توقيع إصدار عام"
     },
     {
       "phase": "197",
@@ -4035,12 +4151,21 @@
     {
       "phase": "208",
       "required_function": "Add Arabic and English localization",
-      "status": "not_implemented_or_not_evidenced",
-      "implementation": [],
-      "implementation_commits": {},
-      "tests_or_checks": [],
+      "status": "partial_unaccepted",
+      "implementation": [
+        "app/src/main/java/com/nexvary/hifzai/ShortPractice.kt",
+        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt"
+      ],
+      "implementation_commits": {
+        "app/src/main/java/com/nexvary/hifzai/ShortPractice.kt": "45de446934dd1e290845649916a5fef44678552d",
+        "app/src/main/java/com/nexvary/hifzai/learning/ChildProfiles.kt": "49b41311ce87154892ef43ff3d7429debe03884a"
+      },
+      "tests_or_checks": [
+        "app/src/androidTest/java/com/nexvary/hifzai/HifzUiSmokeTest.kt",
+        "app/src/androidTest/java/com/nexvary/hifzai/LocalDataAndAudioTest.kt"
+      ],
       "verification": "Referenced tests must be matched to reports for the exact source revision; no overall completion claim",
-      "problems": "لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول"
+      "problems": "أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير فقط، يلزم تدقيق شامل"
     },
     {
       "phase": "209",
@@ -4214,5 +4339,6 @@
     "note": "Separate implementation classification from historical acceptance status. No requirement is promoted to final_complete."
   },
   "latest_continuation_source_revision": "6829762760de2c87304ef66e2c3df1f53661dfab",
-  "local_060_implementation_revision": "bfd9c43cfe4e7ce42dc7f3a05f68a78fbeb31251"
+  "local_060_implementation_revision": "bfd9c43cfe4e7ce42dc7f3a05f68a78fbeb31251",
+  "local_070_implementation_revision": "9412938f59589a0d0d808c5ddf68166c0bcf10e7"
 }

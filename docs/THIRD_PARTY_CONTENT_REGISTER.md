@@ -33,3 +33,9 @@ Whisper Tiny (أوزان MIT) وwhisper.cpp/ggml 1.9.5 (MIT) مثبتة الإص
 ## 0.6.0-dev
 
 [Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.
+
+## 0.7 recording ledger
+Zero authorized recordings. The executable register uses CatalogRecording and RecitationRights. Each recording requires its own row. Keep permission originals privately with the reviewer. Match the actual reciter, riwayah, verse, boundaries and bytes before enabling a row. Playback or offline permission alone cannot authorize distribution.
+
+| Recording ID | Reciter ID | Surah and ayah | Riwayah | HTTPS source | Bytes and SHA-256 | License document | Playback and offline scope | Expiry and revocation | Reviewer approval | Reference review | Timing verified | Distribution document |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
