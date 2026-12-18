@@ -340,11 +340,21 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     val independent = remember(memorySnapshot) { MemoryCoach.independentRecallPercent(memorySnapshot.values) }
     val attempts = remember(memorySnapshot) { memorySnapshot.values.sumOf { it.attempts } }
 
+    var destination by remember { mutableStateOf<String?>(null) }
     fun openExternal(url: String) {
+        if (com.nexvary.hifzai.learning.ReferencePolicy.permits(url)) destination = url
+        else message = "هذا الرابط غير مدرج في مصادر التطبيق"
+    }
+    destination?.let { url ->
+        SourceConfirmation(url, { destination = null }) {
+        destination = null
         try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+        catch (_: SecurityException) { message = "تعذّر فتح الرابط على هذا الجهاز" }
         catch (_: android.content.ActivityNotFoundException) {
             message = "لا يوجد متصفح لفتح الرابط؛ ثبّت متصفحًا ثم أعد المحاولة"
         }
+    }
+
     }
 
     fun chooseSurah(chapter: Int) {
@@ -812,7 +822,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                 Screen.MUSHAF -> {
                     var reportAyah by rememberSaveable(selectedSurah) { mutableStateOf<Int?>(null) }
                     reportAyah?.let { ayah ->
-                        corpus.find(selectedSurah, ayah)?.let { ContentReportDialog(it) { reportAyah = null } }
+                        corpus.find(selectedSurah, ayah)?.let { ContentReportDialog(it, corpus) { reportAyah = null } }
                     }
                     Section("المصحف الشريف", "تصفح آيات " + corpus.info(selectedSurah).arabicName +
                         " كما وردت من المصدر • دون تعديل أو إخفاء")
@@ -1063,7 +1073,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     RecitationRangePreview(corpus, ReciterCatalog.all.firstOrNull { it.slug == favoriteReciter },
                         verse, today, library, recitation)
-                    ReciterCatalog.all.groupBy { it.country }.forEach { (country, people) ->
+                    ReciterDirectory { country, people ->
                         Text(country.displayArabic, color = green, fontSize = 21.sp)
                         people.forEach { person ->
                             Card(colors = CardDefaults.cardColors(containerColor = panel)) {
@@ -1155,7 +1165,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     Text(QuranCorpus.SOURCE_CREDIT, color = gold)
                     Text("نسخة حرفية مطابقة لتنزيل Tanzil الرسمي • 114 سورة و6236 آية. المطابقة التقنية لا تعني اعتماد اللجنة.")
                     Text("CC BY 3.0 مع شرط Tanzil بعدم تغيير النص. جميع علامات النص محفوظة؛ فهرس البحث مستقل.")
-                    Text("SHA-256: " + QuranCorpus.SOURCE_SHA256, fontSize = 12.sp)
+                    Text("SHA-256: " + QuranCorpus.SOURCE_SHA256, fontSize = 12.sp, style = MaterialTheme.typography.bodySmall.copy(textDirection = androidx.compose.ui.text.style.TextDirection.Ltr))
                     Text("حدود الأجزاء والصفحات: Tanzil Metadata 1.0، المصدر يحدد cc-by دون رقم إصدار؛ توضيح إصدار الرخصة والتدقيق المتخصص ضمن موانع الاعتماد النهائي.")
                     OutlinedButton(onClick = { openExternal("https://tanzil.net/docs/Quran_Metadata") }, modifier = Modifier.fillMaxWidth()) {
                         Text("مصدر حدود الأجزاء والصفحات")
@@ -1232,6 +1242,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     Section("الإعدادات", "خصص تجربتك واختر الصفحات التالية")
                     AppearanceControls(appearance, changeAppearance)
+                    ReviewFlags(store, corpus, ::jumpTo)
                     OutlinedButton(onClick = { recitation.clear(); screen = Screen.SHORT_PRACTICE }, modifier = Modifier.fillMaxWidth()) {
                         Text("تدريب الأطفال بإشراف محلي")
                     }

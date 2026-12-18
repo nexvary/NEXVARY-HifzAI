@@ -10,6 +10,23 @@ import java.time.LocalDate
 class ProgressStore(context: Context) {
     private val prefs = context.getSharedPreferences("hifz_progress_v1", Context.MODE_PRIVATE)
 
+    var introduced: Boolean
+        get() = runCatching { prefs.getBoolean("guide_seen_v1", false) }.getOrDefault(false)
+        set(value) { prefs.edit().putBoolean("guide_seen_v1", value).apply() }
+
+    fun flags(corpus: QuranCorpus) = runCatching {
+        prefs.getStringSet("review_flags_v1", emptySet()).orEmpty()
+            .mapNotNull { ReviewFlag.decode(it, corpus) }.distinctBy { it.id }.sortedBy { it.id }.take(50)
+    }.getOrDefault(emptyList())
+
+    fun setFlag(verse: VerifiedVerse, category: ContentIssue?, corpus: QuranCorpus): Boolean {
+        require(corpus.find(verse.chapter, verse.verse) == verse)
+        val entries = flags(corpus).filterNot { it.id == verse.id }.toMutableList()
+        if (category != null) entries += ReviewFlag(verse.id, category)
+        if (entries.size > 50) return false
+        return prefs.edit().putStringSet("review_flags_v1", entries.map { it.encoded() }.toSet()).commit()
+    }
+
     var schedule: StudySchedule?
         get() = runCatching {
             val data = JSONObject(prefs.getString("study_schedule_v1", null) ?: return null)

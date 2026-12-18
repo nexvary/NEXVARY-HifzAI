@@ -26,16 +26,18 @@ import androidx.compose.ui.unit.dp
 import com.nexvary.hifzai.learning.QuranCorpus
 import com.nexvary.hifzai.learning.VerifiedVerse
 
-private enum class ContentIssue(val label: String) {
-    DISPLAY("عرض النص أو التشكيل"),
-    ADDRESS("ترقيم الآية أو مرجعها"),
-    OTHER("ملاحظة أخرى على المحتوى")
-}
+import com.nexvary.hifzai.learning.ContentIssue
+import com.nexvary.hifzai.learning.ProgressStore
+import androidx.compose.runtime.remember
+import androidx.compose.material3.OutlinedButton
 
 @Composable
-internal fun ContentReportDialog(verse: VerifiedVerse, dismiss: () -> Unit) {
+internal fun ContentReportDialog(verse: VerifiedVerse, corpus: QuranCorpus, dismiss: () -> Unit) {
     val context = LocalContext.current
-    var issue by rememberSaveable(verse.id) { mutableStateOf(ContentIssue.DISPLAY) }
+    val store = remember(context) { ProgressStore(context) }
+    var failure by remember { mutableStateOf(false) }
+    val saved = remember(verse.id) { store.flags(corpus).firstOrNull { it.id == verse.id } }
+    var issue by rememberSaveable(verse.id) { mutableStateOf(saved?.issue ?: ContentIssue.DISPLAY) }
     val draft = "بلاغ محتوى • NEXVARY HifzAI\n" +
         "مرجع الآية: ${verse.chapter}:${verse.verse}\n" +
         "نوع الملاحظة: ${issue.label}\n" + QuranCorpus.SOURCE_CREDIT
@@ -56,6 +58,11 @@ internal fun ContentReportDialog(verse: VerifiedVerse, dismiss: () -> Unit) {
                     }
                 }
                 Text(draft)
+                Text("الحفظ المحلي يسجل المرجع والفئة فقط في الإعدادات. لا يرسل بلاغًا ولا يغير المصحف.")
+                OutlinedButton(onClick = {
+                    if (store.setFlag(verse, issue, corpus)) dismiss() else failure = true
+                }) { Text(if (saved == null) "حفظ للمراجعة محليًا" else "تحديث الملاحظة المحلية") }
+                if (failure) Text("تعذر إتمام العملية. الحد المحلي ٥٠ موضعًا.")
             }
         },
         confirmButton = {
@@ -64,7 +71,8 @@ internal fun ContentReportDialog(verse: VerifiedVerse, dismiss: () -> Unit) {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, draft)
                 }
-                context.startActivity(Intent.createChooser(send, "مشاركة بلاغ المحتوى"))
+                runCatching { context.startActivity(Intent.createChooser(send, "مشاركة بلاغ المحتوى")) }
+                    .onFailure { failure = true }
             }) { Text("مشاركة المسودة") }
         },
         dismissButton = { TextButton(onClick = dismiss) { Text("إلغاء البلاغ") } }
