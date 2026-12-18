@@ -64,6 +64,24 @@ class HifzUiSmokeTest {
         }
     }
 
+    @Test fun overdueGoalCanResumeWithoutChangingItsDates() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        val goal = com.nexvary.hifzai.learning.StudySchedule(com.nexvary.hifzai.learning.GoalUnit.VERSE,
+            1001, 1007, java.time.LocalDate.now().toEpochDay() - 10, 7)
+        store.schedule = goal
+        store.observe(1001, RecallObservation(goal.starts, RecallGrade.GOOD, 0, false, DifficultyTag.NONE, PracticeKind.RECALL))
+        click("تفاصيل الخطة اليومية والمراجعات")
+        click("ملخص الهدف واستدراك الفائت")
+        rule.waitUntil(15000) { rule.onAllNodesWithText("استدرك هذا النطاق").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("نجاح مستقل 1 • متأخر 6").assertExists()
+        rule.onNodeWithText("استدرك هذا النطاق").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-catch-up.png")
+        click("استدرك هذا النطاق")
+        rule.onNodeWithText("جلسة حفظ النطاق").assertExists()
+        check(store.session()?.rangeStart == 1002 && store.session()?.rangeEnd == 1002)
+        check(store.schedule == goal)
+    }
+
     @Test fun browsePastFortyAndReturnToFirstSearchPage() {
         rule.onNodeWithText("المصحف").performClick()
         click("البحث في القرآن والانتقال المباشر")

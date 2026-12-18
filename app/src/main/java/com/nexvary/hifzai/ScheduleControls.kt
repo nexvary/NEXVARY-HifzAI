@@ -10,6 +10,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.nexvary.hifzai.learning.*
 import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 internal fun ScheduleControls(corpus: QuranCorpus, partitions: QuranPartitions, store: ProgressStore,
@@ -82,6 +84,36 @@ internal fun ScheduleControls(corpus: QuranCorpus, partitions: QuranPartitions, 
                 else -> {
                     Text(label("من ${address(portion.first().id)} إلى ${address(portion.last().id)}", "From ${address(portion.first().id)} to ${address(portion.last().id)}"))
                     Button(onClick = { begin(portion) }, modifier = Modifier.fillMaxWidth()) { Text(label("تدريب حصة هذا اليوم", "Practice this portion")) }
+                }
+            }
+            var showCoverage by rememberSaveable(saved.firstId, saved.lastId, saved.starts, saved.days) {
+                mutableStateOf(false)
+            }
+            OutlinedButton(onClick = { showCoverage = !showCoverage }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (showCoverage) label("إغلاق ملخص الهدف", "Hide goal summary")
+                    else label("ملخص الهدف واستدراك الفائت", "Goal summary and catch-up"))
+            }
+            if (showCoverage && portion != null) {
+                val coverage by produceState<GoalCoverage?>(null, saved, today, corpus) {
+                    value = withContext(Dispatchers.IO) {
+                        GoalCoverage.measure(saved, corpus, today, store.retainedHistories(corpus))
+                    }
+                }
+                val summary = coverage
+                if (summary == null) Text(label("جارٍ حساب التقدم…", "Calculating progress…"))
+                else {
+                    Text(label("آيات قُيّمت ${summary.attempted} من ${summary.size}", "Assessed verses ${summary.attempted} of ${summary.size}"),
+                        Modifier.semantics { heading() })
+                    Text(label("نجاح مستقل ${summary.independent} • متأخر ${summary.overdue}",
+                        "Independent success ${summary.independent} • Overdue ${summary.overdue}"))
+                    Text(label("نحسب التسميع والربط من يوم البداية حتى اليوم، بما فيه الاستدراك. الاستقلال نجاح ذاتي في تسميع حر دون مساعدة. قد تخرج المحاولات القديمة من آخر ٣٠ محاولة لكل آية.",
+                        "Counts recall and linking since the start date, including late work. Independent success means unaided self-rated recall. Only the last 30 attempts per verse are available."))
+                    val gap = summary.catchUp
+                    if (gap.isNotEmpty()) {
+                        Text(label("أول نطاق فائت", "First overdue range") + " • " +
+                            address(gap.first().id) + " – " + address(gap.last().id))
+                        Button(onClick = { begin(gap) }) { Text(label("استدرك هذا النطاق", "Practise this range")) }
+                    }
                 }
             }
             TextButton(onClick = { store.schedule = null; plan = null }) { Text(label("إزالة الهدف دون حذف التقدم", "Remove goal and keep progress")) }
