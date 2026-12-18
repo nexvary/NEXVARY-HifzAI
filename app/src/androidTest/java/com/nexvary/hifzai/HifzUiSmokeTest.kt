@@ -269,6 +269,13 @@ class HifzUiSmokeTest {
             rule.onAllNodesWithText("آخر ٣٠ يومًا").fetchSemanticsNodes().isNotEmpty()
         }
         screenshot("hifz-insights.png")
+        click("تقويم التدريب وخريطة التقدم")
+        rule.onNodeWithText("محاولات بتلميح خلال ٣٠ يومًا").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-calendar.png")
+        click("عرض الأجزاء")
+        rule.onNodeWithText("الجزء 1 •", substring = true).performScrollTo().assertIsDisplayed()
+        screenshot("hifz-coverage.png")
+        click("إغلاق التقويم والخريطة")
         rule.onNodeWithText("آخر ٣٠ يومًا").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("فترة الثلاثين يومًا السابقة:", substring = true)
             .performScrollTo().assertIsDisplayed()

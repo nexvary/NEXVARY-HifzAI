@@ -931,6 +931,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                         LearningPeriodCard("آخر ٣٠ يومًا", "فترة الثلاثين يومًا السابقة",
                             LearningTrends.last30Days(retained, today), LearningTrends.last30Days(retained, today - 30))
                         Text("تقييم ذاتي من آخر ٣٠ محاولة محفوظة لكل آية؛ لا يثبت تحسنًا سببيًا أو احتفاظًا طويل المدى.")
+                        PracticeInsights(corpus, partitions.getOrNull(), cards, memories, retained, today, learningGoal, ::openCorpusVerse)
                         LearningTrends.byMode(retained, today).forEach { (kind, summary) ->
                             Text((if (kind == PracticeKind.BRIDGE) "ربط الآيات" else "استرجاع الآية") +
                                 " • " + summary.attempts + " محاولة • " +
