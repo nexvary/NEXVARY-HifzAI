@@ -29,6 +29,27 @@ internal fun FollowUpPanel(summary: RecallFollowUp, corpus: QuranCorpus, train: 
         }
     }
     Text("هذا وصف لآخر ٣٠ محاولة لكل آية. قد تتغير نقطة البداية مع خروج سجلات قديمة. النتائج ذاتية وغير معتمدة.")
+    var periods by rememberSaveable { mutableStateOf(false) }
+    OutlinedButton(onClick = { periods = !periods }, modifier = Modifier.fillMaxWidth()) {
+        Text(if (periods) "إخفاء الأشهر" else "متابعة ٣٠ و٦٠ و٩٠ يومًا")
+    }
+    if (periods) {
+        Text("مجموعة شهر أول نجاح محفوظ", Modifier.semantics { heading() })
+        Text("كل آية تنتمي إلى شهر واحد ضمن السجل المتاح. تُحسب أول محاولة تسميع حر في يوم القياس فقط.")
+        var position by rememberSaveable { mutableIntStateOf(0) }
+        val i = position.coerceIn(0, summary.cohorts.lastIndex.coerceAtLeast(0))
+        val group = summary.cohorts.getOrNull(i)
+        if (group == null) Text("لا يوجد نجاح مستقل محفوظ بعد")
+        else {
+            Text("شهر ${group.month} • ${group.size} آية")
+            group.points.forEach { p ->
+                Text("بعد ${p.days} يومًا • " + (p.percent?.let { "$it%" } ?: "لا قياس"))
+                Text("مستقل ${p.independent} من ${p.observed} • غائب ${p.missing} • لم يحن الموعد ${group.size - p.eligible}")
+            }
+            if (i > 0) OutlinedButton(onClick = { position = i - 1 }) { Text("شهر أحدث") }
+            if (i < summary.cohorts.lastIndex) OutlinedButton(onClick = { position = i + 1 }) { Text("شهر أقدم") }
+        }
+    }
     fun find(id: Int) = corpus.find(id / 1000, id % 1000)
     @Composable fun drill(verse: VerifiedVerse) {
         OutlinedButton(onClick = { train(verse) }, modifier = Modifier.fillMaxWidth()) {
@@ -38,7 +59,11 @@ internal fun FollowUpPanel(summary: RecallFollowUp, corpus: QuranCorpus, train: 
     val due = summary.dueToday.mapNotNull(::find)
     if (due.isNotEmpty()) {
         Text("موعد قياس اليوم • ${due.size}")
-        due.take(5).forEach { drill(it) }
+        var offset by rememberSaveable { mutableIntStateOf(0) }
+        val first = offset.coerceIn(0, (due.lastIndex / 5) * 5)
+        due.drop(first).take(5).forEach { drill(it) }
+        if (first > 0) TextButton(onClick = { offset = first - 5 }) { Text("قياسات سابقة") }
+        if (first + 5 < due.size) TextButton(onClick = { offset = first + 5 }) { Text("قياسات تالية") }
     }
     Text("تعثر متكرر", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     Text("يومان أو أكثر من آخر خمسة أيام تسميع للآية، مع تعثر مرة على الأقل في آخر يومين. يشمل التلميح والكشف.")

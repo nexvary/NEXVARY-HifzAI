@@ -84,6 +84,19 @@ object LearningTrends {
         }.toMap()
     }
 
+    data class Stability(val unchanged: Int, val trials: Int)
+
+    /** Sensitivity to removing one retained observation. Never a prediction of skill. */
+    fun recentStability(history: List<RecallObservation>, today: Long): Stability? {
+        val sample = history.filter { it.epochDay in (today - 13)..today }.takeLast(10)
+        if (sample.size < 4) return null
+        val baseline = recentRecommendation(sample, today)?.kind ?: return null
+        val unchanged = sample.indices.count { index ->
+            recentRecommendation(sample.filterIndexed { i, _ -> i != index }, today)?.kind == baseline
+        }
+        return Stability(unchanged, sample.size)
+    }
+
     /** More recent observations guide a drill without changing the review schedule. */
     fun recentRecommendation(history: List<RecallObservation>, today: Long): TrainingRecommendation? {
         val recent = history.filter { it.epochDay in (today - 13)..today }.takeLast(10)

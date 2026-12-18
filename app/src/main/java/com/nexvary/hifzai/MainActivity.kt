@@ -328,7 +328,8 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     val verse = verses[index]
     val currentCard = cards[verse.id] ?: ReviewCard(verse.id)
     val fingerprint = memories[verse.id] ?: MemoryFingerprint(verse.id)
-    val recommendation = LearningTrends.recentRecommendation(store.history(verse.id), today)
+    val currentHistory = store.history(verse.id)
+    val recommendation = LearningTrends.recentRecommendation(currentHistory, today)
         ?: MemoryCoach.recommend(currentCard, fingerprint)
     val cardSnapshot = cards.toMap()
     val memorySnapshot = memories.toMap()
@@ -725,6 +726,10 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     Text(recommendation.explanation, color = muted, fontSize = 14.sp)
                     Text(recommendation.evidence.description, color = muted, fontSize = 13.sp)
+                    remember(currentHistory, today) { LearningTrends.recentStability(currentHistory, today) }?.let {
+                        Text("عند حذف محاولة واحدة بالتناوب بقي الاقتراح نفسه في ${it.unchanged} من ${it.trials} حالات. هذا يقيس ثبات الاقتراح فقط ولا يتنبأ بإتقانك.",
+                            color = muted, fontSize = 13.sp)
+                    }
                     if (stage != PracticeKind.READ) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (!revealed && hintCount < 2) {
