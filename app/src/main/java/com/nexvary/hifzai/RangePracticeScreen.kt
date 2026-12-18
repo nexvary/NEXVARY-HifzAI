@@ -59,7 +59,8 @@ internal fun RangePracticeScreen(
     val fraction = RecallLadder.concealment(stage, hints, reveal)
     Card {
         if (stage == PracticeKind.READ) Box(Modifier.padding(20.dp)) { CanonicalQuranText(corpus, verse) }
-        else Text(if (fraction == 1f) "الآية مخفية • استرجعها من ذاكرتك" else VerseMask.display(corpus.ayahText(verse), fraction, verse.id),
+        else Text(if (fraction == 1f) "الآية مخفية • استرجعها من ذاكرتك" else if (hints > 0 && !reveal) VerseMask.edgeHint(corpus.ayahText(verse), hints, stage, verse.id)
+            else VerseMask.display(corpus.ayahText(verse), fraction, verse.id),
             fontFamily = if (fraction == 1f) null else quranTypeface,
             fontSize = if (fraction == 1f) 20.sp else 29.sp, lineHeight = 52.sp,
             modifier = Modifier.fillMaxWidth().padding(20.dp))

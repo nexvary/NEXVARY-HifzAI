@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -13,6 +14,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import org.junit.Before
+import android.os.ParcelFileDescriptor
+import com.nexvary.hifzai.learning.RuntimeResetStore
 import com.nexvary.hifzai.learning.ProgressStore
 import com.nexvary.hifzai.learning.TeacherNotebook
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -32,9 +35,12 @@ class HifzUiSmokeTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     @Before fun cleanSyntheticTestState() {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        ProgressStore(context).clear()
-        TeacherNotebook(context).clear()
+        rule.awaitHifzReady()
+        rule.onNodeWithText("الإعدادات").performClick()
+        rule.waitForIdle()
+        click("حذف تقدم الحفظ من الجهاز")
+        click("حذف البيانات")
+        rule.awaitHifzReady()
     }
 
     private fun click(text: String) {
@@ -50,6 +56,117 @@ class HifzUiSmokeTest {
         }
     }
 
+    @Test fun liveSystemFontChangeRecreatesWithoutLosingTheCurrentAttempt() {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val initial = context.resources.configuration.fontScale
+        val changed = if (initial > 1.2f) 1f else 1.5f
+        fun setScale(value: Float) {
+            if (kotlin.math.abs(context.resources.configuration.fontScale - value) < 0.01f) {
+                rule.awaitHifzReady(); return
+            }
+            val previous = rule.activity
+            val descriptor = instrumentation.uiAutomation.executeShellCommand("settings put system font_scale $value")
+            ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { it.readBytes() }
+            rule.waitUntil(15000) {
+                runCatching { rule.activity !== previous &&
+                    kotlin.math.abs(rule.activity.resources.configuration.fontScale - value) < 0.01f
+                }.getOrDefault(false)
+            }
+            rule.awaitHifzReady()
+        }
+        rule.onNodeWithText("الحفظ").performClick(); rule.waitForIdle()
+        repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
+        click("تلميح")
+        val expected = ProgressStore(context).session()!!
+        try {
+            setScale(changed)
+            org.junit.Assert.assertEquals(expected, ProgressStore(context).session())
+            setScale(initial)
+            org.junit.Assert.assertEquals(expected, ProgressStore(context).session())
+        } finally { setScale(initial) }
+    }
+
+    @Test fun repeatedVerifiedLoadsRecreationAndDeletionKeepAttemptStateConsistent() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        repeat(4) {
+            rule.onNodeWithText("الحفظ").performClick(); rule.waitForIdle()
+            repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
+            click("تلميح")
+            val expected = store.session()!!
+            rule.activityRule.scenario.recreate(); rule.awaitHifzReady()
+            org.junit.Assert.assertEquals(expected, store.session())
+            rule.onNodeWithText("الإعدادات").performClick(); rule.waitForIdle()
+            click("حذف تقدم الحفظ من الجهاز"); click("حذف البيانات")
+            rule.awaitHifzReady()
+            org.junit.Assert.assertNull(store.session())
+            rule.activityRule.scenario.recreate(); rule.awaitHifzReady()
+            org.junit.Assert.assertNull(store.session())
+        }
+    }
+
+    @Test fun rapidRecreationDuringVerificationKeepsOnlyTheLiveActivityAndTheValidAttempt() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        rule.onNodeWithText("الحفظ").performClick(); rule.waitForIdle()
+        repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
+        click("تلميح")
+        val expected = store.session()!!
+        // Do not wait for corpus IO between recreations: destroyed Activities
+        // must never publish a late composition into a newer Activity.
+        repeat(6) { rule.activityRule.scenario.recreate() }
+        rule.awaitHifzReady()
+        org.junit.Assert.assertEquals(expected, store.session())
+        rule.onNodeWithText("الإعدادات").performClick(); rule.waitForIdle()
+        click("حذف تقدم الحفظ من الجهاز"); click("حذف البيانات")
+        rule.awaitHifzReady()
+        org.junit.Assert.assertNull(store.session())
+    }
+
+    @Test fun interruptedDeletionRecoversBeforeRestoringTheOldAssistedAttempt() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val store = ProgressStore(context)
+        val notebook = TeacherNotebook(context)
+        notebook.addStudent("بيانات اصطناعية للاستعادة", true)
+        rule.onNodeWithText("الحفظ").performClick(); rule.waitForIdle()
+        repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
+        click("تلميح")
+        org.junit.Assert.assertTrue(store.session()!!.hints > 0)
+        rule.runOnUiThread {
+            check(RuntimeResetStore(context).begin())
+            check(store.clear()) // Interruption before the second store is cleared.
+        }
+        rule.activityRule.scenario.recreate(); rule.awaitHifzReady()
+        org.junit.Assert.assertNull(store.session())
+        org.junit.Assert.assertTrue(notebook.students().isEmpty())
+        org.junit.Assert.assertFalse(RuntimeResetStore(context).pending)
+        rule.onNodeWithText("افتح المصحف الكامل • ١١٤ سورة").assertExists()
+        rule.onNodeWithText("الحفظ").performClick(); rule.waitForIdle()
+        org.junit.Assert.assertEquals(0, store.session()!!.hints)
+        org.junit.Assert.assertFalse(store.session()!!.exposed)
+        val fresh = store.session()
+        rule.activityRule.scenario.recreate(); rule.awaitHifzReady()
+        org.junit.Assert.assertEquals(fresh, store.session())
+    }
+
+    @Test fun persistentResetRejectsSavedAttemptFromAnOlderDataGeneration() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val store = ProgressStore(context)
+        rule.onNodeWithText("الحفظ").performClick(); rule.waitForIdle()
+        repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
+        click("تلميح")
+        org.junit.Assert.assertNotNull(store.session())
+        rule.runOnUiThread {
+            check(store.clear())
+            check(RuntimeResetStore(context).advance())
+        }
+        rule.activityRule.scenario.recreate(); rule.awaitHifzReady()
+        org.junit.Assert.assertNull(store.session())
+        rule.onNodeWithText("افتح المصحف الكامل • ١١٤ سورة").assertExists()
+        rule.onNodeWithText("الحفظ").performClick(); rule.waitForIdle()
+        org.junit.Assert.assertEquals(0, store.session()!!.hints)
+        org.junit.Assert.assertFalse(store.session()!!.exposed)
+    }
+
     @Test
     fun launchAndOpenFullOfflineMushaf() {
         rule.waitForIdle()
@@ -61,6 +178,46 @@ class HifzUiSmokeTest {
         rule.onNodeWithText("اختيار السورة • الفاتحة").assertExists()
         screenshot("hifz-reader.png")
     }
+    @Test fun multipleBookmarksSurviveRecreationNavigateAcrossChaptersAndDeleteOnlyThePlace() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        store.bookmark(1, 2)
+        click("افتح المصحف الكامل • ١١٤ سورة")
+        click("أضف علامة للآية 1")
+        click("أضف علامة للآية 1")
+        click("البحث في القرآن والانتقال المباشر")
+        rule.onNodeWithText("سورة:آية مثل ٢:٢٥٥").performTextInput("٢:٢٥٥")
+        click("انتقل إلى الآية")
+        click("أضف علامة للآية 255")
+        click("العلامات المرجعية")
+        rule.onNodeWithText("العلامات المرجعية • 2 من 50").assertExists()
+        rule.activityRule.scenario.recreate(); rule.awaitHifzReady()
+        rule.onNodeWithText("العلامات المرجعية • 2 من 50").assertExists()
+        screenshot("hifz-saved-places.png")
+        click("رجوع")
+        rule.onNodeWithText("اختيار السورة • البقرة").assertExists()
+        click("العلامات المرجعية")
+        click("حذف علامة الفاتحة • الآية 1")
+        rule.onNodeWithText("العلامات المرجعية • 1 من 50").assertExists()
+        org.junit.Assert.assertEquals(1 to 2, store.bookmark())
+        click("انتقل إلى البقرة • الآية 255")
+        rule.onNodeWithText("اختيار السورة • البقرة").assertExists()
+        org.junit.Assert.assertEquals(listOf(2255), store.savedPlaces(
+            com.nexvary.hifzai.learning.QuranCorpus.load(InstrumentationRegistry.getInstrumentation().targetContext)
+        ).map { it.id })
+        click("العلامات المرجعية")
+        click("حذف علامة البقرة • الآية 255")
+        rule.onNodeWithText("لا توجد علامات بعد؛ أضف علامة من بطاقة الآية في المصحف").assertExists()
+        val corpus = com.nexvary.hifzai.learning.QuranCorpus.load(
+            InstrumentationRegistry.getInstrumentation().targetContext)
+        corpus.verses.take(6).forEach { store.addSavedPlace(it.chapter, it.verse, corpus) }
+        rule.activityRule.scenario.recreate(); rule.awaitHifzReady()
+        click("العلامات التالية")
+        rule.onNodeWithText("صفحة 2 من 2").assertExists()
+        click("حذف علامة الفاتحة • الآية 6")
+        rule.onNodeWithText("العلامات المرجعية • 5 من 50").assertExists()
+        rule.onNodeWithText("انتقل إلى الفاتحة • الآية 1").assertExists()
+    }
+
     @Test
     fun navigateEveryPageAndCaptureRealScreens() {
         rule.waitForIdle()
@@ -89,19 +246,46 @@ class HifzUiSmokeTest {
         rule.onNodeWithText("سورة:آية مثل ٢:٢٥٥").performTextInput("٢:٢٥٥")
         click("انتقل إلى الآية")
         rule.onNodeWithText("اختيار السورة • البقرة").assertExists()
+        click("أبلغ عن مشكلة في الآية 255")
+        rule.onNodeWithText("معاينة بلاغ المحتوى").assertExists()
+        rule.onNodeWithText("ترقيم الآية أو مرجعها").performScrollTo().performClick()
+        rule.onNodeWithText("مرجع الآية: 2:255", substring = true).assertExists()
+        rule.onNodeWithText("نوع الملاحظة: ترقيم الآية أو مرجعها", substring = true).assertExists()
+        rule.onNodeWithText("إلغاء البلاغ").performClick()
+        rule.onNodeWithText("معاينة بلاغ المحتوى").assertDoesNotExist()
         rule.onNodeWithText("الحفظ").performClick()
+        rule.onNodeWithText("اقتراح بداية • لا توجد محاولات مسجلة لهذه الآية")
+            .performScrollTo().assertIsDisplayed()
         screenshot("hifz-practice.png")
         repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
         screenshot("hifz-recall.png")
+        click("انتقل إلى ربط الآيات")
+        click("ربط عكسي من بداية الآية التالية")
+        rule.onNodeWithText("استرجع الآية التي تسبق هذه البداية").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-reverse.png")
         click("نسيت")
         rule.onNodeWithText("سورة البقرة • الآية 255 من 286").assertExists()
         repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
         click("تدرّب على الآيات المتشابهة لفظيًا")
         screenshot("hifz-similar.png")
         rule.onNodeWithText("تقدمي").performClick()
+        rule.waitUntil(15000) {
+            rule.onAllNodesWithText("آخر ٣٠ يومًا").fetchSemanticsNodes().isNotEmpty()
+        }
         screenshot("hifz-insights.png")
+        click("تقويم التدريب وخريطة التقدم")
+        rule.onNodeWithText("محاولات بتلميح خلال ٣٠ يومًا").performScrollTo().assertIsDisplayed()
+        screenshot("hifz-calendar.png")
+        click("عرض الأجزاء")
+        rule.onNodeWithText("الجزء 1 •", substring = true).performScrollTo().assertIsDisplayed()
+        screenshot("hifz-coverage.png")
+        click("إغلاق التقويم والخريطة")
+        rule.onNodeWithText("آخر ٣٠ يومًا").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("فترة الثلاثين يومًا السابقة:", substring = true)
+            .performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("الإعدادات").performClick()
         screenshot("hifz-settings.png")
+        rule.onNodeWithText("حفظ التقدم في ملف CSV").performScrollTo().assertIsDisplayed()
         listOf("الخصوصية وحماية الأطفال" to "privacy", "المصادر والتراخيص" to "sources",
             "دفتر المعلم المحلي" to "teachers", "المساعدة" to "help", "حول التطبيق" to "about").forEach { (label, name) ->
             click(label)

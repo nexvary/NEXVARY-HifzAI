@@ -29,3 +29,7 @@ Playwright 1.62.1 / playwright-core 1.62.1 (Apache-2.0) and optional macOS fseve
 
 ## نموذج تفريغ تجريبي محلي
 Whisper Tiny (أوزان MIT) وwhisper.cpp/ggml 1.9.5 (MIT) مثبتة الإصدارات والبصمات في LOCAL_ASR_MODEL.md. نُسخ الترخيص كاملة في assets، وإشعارات NDK الفعلية تُضاف أثناء البناء. الترخيص لا يثبت الدقة أو صلاحية الحكم على التلاوة؛ لا عينات كلام قرآني لتقييم مستقل، ولا اعتماد علمي. لا تسجيلات مشايخ مستوردة.
+
+## 0.6.0-dev
+
+[Internal scope, evidence and outstanding checks](LOCAL_060.md). Prior reports retain their original source scope. All release and submission gates remain blocked.

@@ -37,16 +37,24 @@ Java_com_nexvary_hifzai_learning_NativeWhisper_release(JNIEnv *, jclass, jlong h
 }
 extern "C" JNIEXPORT jbyteArray JNICALL
 Java_com_nexvary_hifzai_learning_NativeWhisper_transcribe(JNIEnv * env, jclass,
-    jlong handle, jstring model, jfloatArray input) {
+    jlong handle, jstring model, jfloatArray input, jint count) {
     auto * s = reinterpret_cast<Session *>(handle);
     if (!s) return nullptr;
     s->status.store(1);
     if (s->cancelled.load()) { s->status.store(4); return nullptr; }
     if (!model || !input) return nullptr;
-    const jsize count = env->GetArrayLength(input);
+    if (count > env->GetArrayLength(input)) return nullptr;
     if (count < 8000 || count > 480000) return nullptr; // 0.5–30 s, 16 kHz mono only.
     try {
         std::vector<float> pcm(count);
+        // Clear even on model failure, cancellation or a native exception.
+        struct Wipe {
+            std::vector<float>& data;
+            ~Wipe() {
+                volatile float* samples = data.data();
+                for (size_t i = 0; i < data.size(); ++i) samples[i] = 0.f;
+            }
+        } wipe{pcm};
         env->GetFloatArrayRegion(input, 0, count, pcm.data());
         if (env->ExceptionCheck()) return nullptr;
         for (float value : pcm) if (!std::isfinite(value) || std::abs(value)>1.f) return nullptr;
@@ -71,7 +79,7 @@ Java_com_nexvary_hifzai_learning_NativeWhisper_transcribe(JNIEnv * env, jclass,
         p.max_tokens = 128; p.abort_callback = abort_decode; p.abort_callback_user_data = s;
         s->status.store(5);
         const int result = whisper_full(ctx.get(), p, pcm.data(), count);
-        std::fill(pcm.begin(), pcm.end(), 0.f);
+
         if (result != 0 || abort_decode(s)) {
             if (s->cancelled.load()) s->status.store(4);
             else if (std::chrono::steady_clock::now() > s->deadline) s->status.store(3);

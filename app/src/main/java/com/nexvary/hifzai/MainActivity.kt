@@ -41,34 +41,40 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import com.nexvary.hifzai.learning.AppAppearance
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.unit.LayoutDirection
@@ -76,6 +82,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import androidx.compose.ui.graphics.toArgb
 import com.nexvary.hifzai.learning.TeacherNotebook
 import com.nexvary.hifzai.learning.PracticeSession
 import com.nexvary.hifzai.learning.RecallObservation
@@ -91,6 +100,10 @@ import com.nexvary.hifzai.learning.HifzScheduler
 import com.nexvary.hifzai.learning.MemoryCoach
 import com.nexvary.hifzai.learning.MemoryFingerprint
 import com.nexvary.hifzai.learning.PracticeKind
+import com.nexvary.hifzai.learning.LocalDataReset
+import com.nexvary.hifzai.learning.RuntimeResetStore
+import com.nexvary.hifzai.learning.RecitationPlaybackService
+import com.nexvary.hifzai.learning.ProgressCsv
 import com.nexvary.hifzai.learning.ProgressStore
 import com.nexvary.hifzai.learning.ReciterCatalog
 import com.nexvary.hifzai.learning.RecallGrade
@@ -98,57 +111,122 @@ import com.nexvary.hifzai.learning.SimilarityIndex
 import com.nexvary.hifzai.learning.VerifiedVerse
 import com.nexvary.hifzai.learning.ReviewCard
 import com.nexvary.hifzai.learning.VerseMask
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import com.nexvary.hifzai.learning.LearningGoal
+import com.nexvary.hifzai.learning.LearningTrends
+import com.nexvary.hifzai.learning.GentleReturnPolicy
 import java.time.LocalDate
 
 internal val quranTypeface = FontFamily(Font(R.font.amiri_quran))
 
-private val navy = Color(0xFF081521)
-private val panel = Color(0xFF122B39)
-private val silver = Color(0xFFEEF1F2)
-private val gold = Color(0xFFD6B465)
-private val green = Color(0xFF43C8AA)
-private val muted = Color(0xFFB9C6CF)
+private val navy: Color @Composable get() = MaterialTheme.colorScheme.background
+private val panel: Color @Composable get() = MaterialTheme.colorScheme.surface
+private val silver: Color @Composable get() = MaterialTheme.colorScheme.onSurface
+private val gold: Color @Composable get() = MaterialTheme.colorScheme.primary
+private val green: Color @Composable get() = MaterialTheme.colorScheme.secondary
+private val muted: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
-private enum class Screen { HOME, PRACTICE, MUSHAF, CHAPTERS, SIMILAR, INSIGHTS, RECITERS, SETTINGS, SEARCH, TODAY, PRIVACY, SOURCES, ABOUT, HELP, TEACHERS, EXERCISES, PARTITIONS, RANGE_PRACTICE, LOCAL_TRANSCRIPTION }
+private enum class Screen { HOME, PRACTICE, MUSHAF, CHAPTERS, SIMILAR, INSIGHTS, RECITERS, SETTINGS, SEARCH, TODAY, PRIVACY, SOURCES, ABOUT, HELP, TEACHERS, EXERCISES, PARTITIONS, RANGE_PRACTICE, LOCAL_TRANSCRIPTION, SAVED_PLACES }
 
 class MainActivity : ComponentActivity() {
+    private lateinit var resets: RuntimeResetStore
+    private var creationToken = "initial"
+    private lateinit var dataReset: LocalDataReset
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        resets = RuntimeResetStore(this)
+        if (resets.pending) RecitationPlaybackService.stopForDataReset()
+        dataReset = LocalDataReset(resets, { ProgressStore(this).clear() }, { TeacherNotebook(this).clear() })
+        val resetResult = dataReset.recover()
+        creationToken = resets.token
+        val restored = savedInstanceState?.takeIf { resets.acceptsSaved(it.getString(RESET_STATE_KEY)) }
+        super.onCreate(restored)
         java.io.File(cacheDir, "hifz_private_session.m4a").delete()
+        if (resetResult == LocalDataReset.Result.PENDING) {
+            showStartupMessage("تعذر التحقق من حالة البيانات؛ لن تُستعاد الجلسة قبل معالجة الخطأ.", retry = true)
+            return
+        }
+        showStartupMessage("جارٍ التحقق من النص القرآني المحلي…")
+        // Verify outside composition. A successful Activity gets one unconditional
+        // verified root, never a loading subtree that is replaced inside Compose.
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching { QuranCorpus.load(applicationContext) } }
+            if (isFinishing || isDestroyed) return@launch
+            if (!resets.acceptsSaved(creationToken)) { recreate(); return@launch }
+            result.fold(onSuccess = { corpus -> showVerifiedContent(corpus) }, onFailure = { error ->
+                android.util.Log.e("HifzCorpus", "Bundled Quran verification failed", error)
+                showStartupMessage("تعذر التحقق من سلامة النص القرآني. تم إيقاف عرض المصحف؛ أعد تثبيت نسخة سليمة.")
+            })
+        }
+    }
+
+    /** Native startup/error view: no saved Compose session is consumed before verification. */
+    private fun showStartupMessage(message: String, retry: Boolean = false) {
+        val appearance = ProgressStore(this).appearance
+        val night = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val colors = if (appearance.usesDarkColors(night)) HifzDarkColors else HifzLightColors
+        val space = (24 * resources.displayMetrics.density).toInt()
+        val view = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER
+            layoutDirection = android.view.View.LAYOUT_DIRECTION_RTL
+            setPadding(space, space, space, space)
+            setBackgroundColor(colors.background.toArgb())
+            addView(android.widget.TextView(this@MainActivity).apply {
+                text = message; textSize = 20f; setTextColor(colors.onBackground.toArgb())
+            })
+            if (retry) addView(android.widget.Button(this@MainActivity).apply {
+                text = "إعادة المحاولة"; setOnClickListener { recreate() }
+            })
+        }
+        setContentView(view)
+    }
+
+    private fun showVerifiedContent(corpus: QuranCorpus) {
+        val export = androidx.lifecycle.ViewModelProvider(this)[ProgressExportViewModel::class.java]
+        val recitation = androidx.lifecycle.ViewModelProvider(this)[RecitationLibraryViewModel::class.java]
+        recitation.reconnect(applicationContext)
         setContent {
-            MaterialTheme(
-                colorScheme = darkColorScheme(
-                    primary = gold, onPrimary = navy,
-                    background = navy, onBackground = silver,
-                    surface = panel, onSurface = silver,
-                    secondary = green, onSecondary = navy,
-                    secondaryContainer = panel, onSecondaryContainer = gold
-                )
-            ) {
+            val preferences = remember { ProgressStore(this@MainActivity) }
+            var appearance by remember { mutableStateOf(preferences.appearance) }
+            HifzTheme(appearance) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    App()
+                    VerifiedAppContent(corpus, appearance, export, recitation, changeAppearance = {
+                        preferences.appearance = it
+                        appearance = it
+                    }, resetRuntime = {
+                        val result = dataReset.request()
+                        if (result != LocalDataReset.Result.NOT_STARTED) {
+                            RecitationPlaybackService.stopForDataReset()
+                            export.clearForReset()
+                            recitation.clear()
+                        }
+                        if (result != LocalDataReset.Result.NOT_STARTED) recreate()
+                        result != LocalDataReset.Result.NOT_STARTED
+                    })
                 }
             }
         }
     }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(RESET_STATE_KEY, creationToken)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        if (resets.acceptsSaved(savedInstanceState.getString(RESET_STATE_KEY)))
+            super.onRestoreInstanceState(savedInstanceState)
+    }
+
+    private companion object { const val RESET_STATE_KEY = "hifz_reset_generation" }
 }
 
+/** The Activity installs this root only after canonical verification succeeds. */
 @Composable
-private fun App() {
+private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, export: ProgressExportViewModel, recitation: RecitationLibraryViewModel, changeAppearance: (AppAppearance) -> Unit, resetRuntime: () -> Boolean) {
     val context = LocalContext.current
-    val corpusResult = remember(context) { runCatching { QuranCorpus.load(context) } }
-    val corpus = corpusResult.getOrNull()
-    if (corpus == null) {
-        Column(
-            Modifier.fillMaxSize().background(navy).padding(24.dp),
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text("تعذر التحقق من سلامة النص القرآني", color = gold, fontSize = 22.sp)
-            Text("تم إيقاف عرض المصحف لحماية سلامة النص. أعد تثبيت نسخة سليمة من المصدر الرسمي.",
-                color = silver)
-        }
-        return
-    }
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     val store = remember(context) { ProgressStore(context) }
     val voicePractice = remember(context) { PrivateRecitationPractice(context) }
@@ -197,6 +275,12 @@ private fun App() {
     val scrollState = rememberScrollState()
     var quranFontSize by remember { mutableIntStateOf(store.fontSize) }
     var advanced by remember { mutableStateOf(store.advanced) }
+    var learningGoal by remember { mutableStateOf(store.learningGoal) }
+    var dailyStudyMinutes by remember { mutableStateOf(store.dailyStudyMinutes) }
+    var savedPlaces by remember { mutableStateOf(store.savedPlaces(corpus)) }
+    var favoriteReciter by remember { mutableStateOf(store.favoriteReciter) }
+    var gentleReturnEnabled by remember { mutableStateOf(store.gentleReturnEnabled) }
+    var gentleReturnAnchor by remember { mutableStateOf(store.gentleReturnAnchorDay) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var jumpQuery by rememberSaveable { mutableStateOf("") }
     var stage by rememberSaveable { mutableStateOf(savedSession?.stage ?: PracticeKind.READ) }
@@ -204,18 +288,40 @@ private fun App() {
     var revealed by remember { mutableStateOf(false) }
     var answerWasRevealed by rememberSaveable { mutableStateOf(savedSession?.exposed ?: false) }
     var difficulty by rememberSaveable { mutableStateOf(savedSession?.difficulty ?: DifficultyTag.NONE) }
+    var followsDailyPlan by rememberSaveable { mutableStateOf(savedSession?.followsDailyPlan ?: false) }
+    var dailyPlanChapter by rememberSaveable { mutableIntStateOf(savedSession?.planChapter?.takeIf { it > 0 } ?: selectedSurah) }
     var message by remember { mutableStateOf("") }
+    var transcriptionFromPractice by rememberSaveable { mutableStateOf(false) }
+    val exportState by export.status.collectAsState()
+    val createProgressFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) {
+            val snapshot = memories.toMap()
+            val resolver = context.applicationContext.contentResolver
+            export.write({ ProgressCsv.encode(corpus.verses, snapshot) }) {
+                resolver.openOutputStream(uri, "wt")
+            }
+        } else {
+            export.cancelPicking()
+        }
+    }
     var confirmClear by remember { mutableStateOf(false) }
-    val today = LocalDate.now().toEpochDay()
+    var today by remember { mutableLongStateOf(LocalDate.now().toEpochDay()) }
     val verse = verses[index]
     val currentCard = cards[verse.id] ?: ReviewCard(verse.id)
     val fingerprint = memories[verse.id] ?: MemoryFingerprint(verse.id)
-    val recommendation = MemoryCoach.recommend(currentCard, fingerprint)
-    val dueCount = MemoryCoach.dueCount(cards.values, today)
-    val dailyPlan = DailyMemorizationPlan.create(verses, cards, today)
-    val studied = memories.values.count { it.attempts > 0 }
-    val independent = MemoryCoach.independentRecallPercent(memories.values)
-    val attempts = memories.values.sumOf { it.attempts }
+    val recommendation = LearningTrends.recentRecommendation(store.history(verse.id), today)
+        ?: MemoryCoach.recommend(currentCard, fingerprint)
+    val cardSnapshot = cards.toMap()
+    val memorySnapshot = memories.toMap()
+    val dueCount = remember(cardSnapshot, today) { MemoryCoach.dueCount(cardSnapshot.values, today) }
+    val dayWork = store.workload(today)
+    val planChapter = if (followsDailyPlan) dailyPlanChapter else selectedSurah
+    val dailyPlan = remember(corpus, cardSnapshot, today, planChapter, dayWork, learningGoal) {
+        learningGoal.planFor(corpus, cardSnapshot, today, planChapter, dayWork)
+    }
+    val studied = remember(memorySnapshot) { memorySnapshot.values.count { it.attempts > 0 } }
+    val independent = remember(memorySnapshot) { MemoryCoach.independentRecallPercent(memorySnapshot.values) }
+    val attempts = remember(memorySnapshot) { memorySnapshot.values.sumOf { it.attempts } }
 
     fun openExternal(url: String) {
         try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -225,8 +331,11 @@ private fun App() {
     }
 
     fun chooseSurah(chapter: Int) {
+        followsDailyPlan = false
         selectedSurah = chapter.coerceIn(1, 114)
         index = 0
+        stage = PracticeKind.READ; hintCount = 0; revealed = false; answerWasRevealed = false
+        difficulty = DifficultyTag.NONE; rangeStart = 0; rangeEnd = 0
         readerPage = 0
         insightsPage = 0
         chapterQuery = ""
@@ -234,21 +343,12 @@ private fun App() {
         screen = Screen.MUSHAF
     }
 
-    fun openCorpusVerse(chosen: VerifiedVerse) {
+    fun openPracticeVerse(chosen: VerifiedVerse, training: PracticeKind, followPlan: Boolean) {
+        followsDailyPlan = followPlan
+        rangeStart = 0; rangeEnd = 0
         selectedSurah = chosen.chapter
         index = chosen.verse - 1
         readerPage = index / 8
-        stage = PracticeKind.MASK_LIGHT
-        hintCount = 0
-        revealed = false
-        answerWasRevealed = false
-        typedRecall = ""
-        difficulty = DifficultyTag.NONE
-        screen = Screen.PRACTICE
-    }
-
-    fun openVerse(newIndex: Int, training: PracticeKind = PracticeKind.READ) {
-        index = newIndex.coerceIn(0, verses.lastIndex)
         stage = training
         hintCount = 0
         revealed = false
@@ -258,15 +358,24 @@ private fun App() {
         screen = Screen.PRACTICE
     }
 
+    fun openCorpusVerse(chosen: VerifiedVerse) = openPracticeVerse(chosen, PracticeKind.MASK_LIGHT, false)
+
+    fun openVerse(newIndex: Int, training: PracticeKind = PracticeKind.READ, followPlan: Boolean = false) {
+        openPracticeVerse(verses[newIndex.coerceIn(0, verses.lastIndex)], training, followPlan)
+    }
+
     fun focusToday() {
-        val first = MemoryCoach.studyOrder(verses, cards, today)
-            .firstOrNull { it.id in dailyPlan.allVerseIds }
-            ?: MemoryCoach.studyOrder(verses, cards, today).first()
-        val nextIndex = verses.indexOfFirst { it.id == first.id }.coerceAtLeast(0)
-        openVerse(nextIndex, MemoryCoach.recommend(
+        today = LocalDate.now().toEpochDay()
+        val origin = if (followsDailyPlan) dailyPlanChapter else selectedSurah
+        val livePlan = learningGoal.planFor(corpus, cards, today, origin, store.workload(today))
+        val firstId = livePlan.allVerseIds.firstOrNull()
+        if (firstId == null) { message = "لا توجد آيات ضمن هدفك الحالي؛ عدّل الخطة أو اختر آية يدويًا"; return }
+        val first = corpus.verses.first { it.id == firstId }
+        dailyPlanChapter = origin
+        openPracticeVerse(first, MemoryCoach.recommend(
             cards[first.id] ?: ReviewCard(first.id),
             memories[first.id] ?: MemoryFingerprint(first.id)
-        ).kind)
+        ).kind, followPlan = true)
     }
 
     fun changeStage(next: PracticeKind) {
@@ -279,14 +388,18 @@ private fun App() {
     fun jumpTo(chapter: Int, ayah: Int) {
         val found = corpus.find(chapter, ayah)
         if (found == null) { message = "رقم السورة أو الآية غير موجود"; return }
+        followsDailyPlan = false
         selectedSurah = chapter
         index = ayah - 1
+        stage = PracticeKind.READ; hintCount = 0; revealed = false; answerWasRevealed = false
+        difficulty = DifficultyTag.NONE; rangeStart = 0; rangeEnd = 0
         readerPage = index / 8
         screen = Screen.MUSHAF
         message = "تم الانتقال إلى " + corpus.info(chapter).arabicName + " • " + ayah
     }
 
     fun grade(grade: RecallGrade) {
+        today = LocalDate.now().toEpochDay()
         // Revealed answers must never count as independent recall.
         val assisted = hintCount + if (answerWasRevealed) 1 else 0
         val effectiveGrade = RecallLadder.boundedGrade(grade, hintCount, answerWasRevealed)
@@ -296,18 +409,39 @@ private fun App() {
         )
         cards[verse.id] = newCard
         memories[verse.id] = newMemory
-        store.save(newCard, newMemory)
-        store.observe(verse.id, RecallObservation(today, effectiveGrade, hintCount, answerWasRevealed, difficulty))
+        store.recordAssessment(newCard, newMemory, RecallObservation(today, effectiveGrade, hintCount, answerWasRevealed, difficulty, stage),
+            firstAttempt = fingerprint.attempts == 0 && currentCard.repetitions == 0 && currentCard.lapses == 0)
+        gentleReturnAnchor = store.gentleReturnAnchorDay
         message = "سُجل تقييم الآية " + verse.verse +
             (if (assisted > 0) " (بمساعدة)" else " (بدون كشف)") +
             " • موعد المراجعة بعد " + newCard.intervalDays + " يوم"
-        val next = if (effectiveGrade == RecallGrade.AGAIN) index else (index + 1) % verses.size
-        openVerse(next)
+        if (followsDailyPlan && effectiveGrade != RecallGrade.AGAIN) {
+            val nextId = learningGoal.planFor(corpus, cards, today, dailyPlanChapter, store.workload(today)).allVerseIds.firstOrNull()
+            if (nextId == null) {
+                store.clearSession(); followsDailyPlan = false
+                stage = PracticeKind.READ; hintCount = 0; revealed = false; answerWasRevealed = false
+                typedRecall = ""; difficulty = DifficultyTag.NONE
+                if (selectedSurah != dailyPlanChapter) { selectedSurah = dailyPlanChapter; index = 0; readerPage = 0 }
+                message += " • انتهت الخطة المقترحة لليوم؛ يبقى التدريب اليدوي متاحًا"
+                screen = Screen.TODAY
+            } else {
+                val advice = MemoryCoach.recommend(cards.getValue(nextId), memories.getValue(nextId))
+                openPracticeVerse(corpus.verses.first { it.id == nextId }, advice.kind, followPlan = true)
+            }
+        } else {
+            val next = if (effectiveGrade == RecallGrade.AGAIN) index else (index + 1) % verses.size
+            openVerse(next, followPlan = followsDailyPlan)
+        }
     }
 
     DisposableEffect(context, voicePractice) {
         val activity = context as? ComponentActivity
         val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_START) {
+                today = LocalDate.now().toEpochDay()
+                gentleReturnEnabled = store.gentleReturnEnabled
+                gentleReturnAnchor = store.gentleReturnAnchorDay
+            }
             if (event == Lifecycle.Event.ON_STOP) {
                 voicePractice.erase()
                 typedRecall = ""
@@ -317,9 +451,10 @@ private fun App() {
         activity?.lifecycle?.addObserver(observer)
         onDispose { activity?.lifecycle?.removeObserver(observer) }
     }
-    LaunchedEffect(screen, selectedSurah, index, stage, hintCount, answerWasRevealed, difficulty) {
+    LaunchedEffect(screen, selectedSurah, index, stage, hintCount, answerWasRevealed, difficulty, followsDailyPlan, dailyPlanChapter) {
         if (screen == Screen.PRACTICE) store.saveSession(
-            PracticeSession(selectedSurah, index + 1, stage, hintCount, answerWasRevealed, difficulty)
+            PracticeSession(selectedSurah, index + 1, stage, hintCount, answerWasRevealed, difficulty,
+                followsDailyPlan = followsDailyPlan, planChapter = if (followsDailyPlan) dailyPlanChapter else 0)
         )
     }
     LaunchedEffect(quranFontSize, advanced) {
@@ -331,49 +466,35 @@ private fun App() {
         voiceMessage = "التسجيل الصوتي اختياري ولا يغادر هاتفك"
     }
     LaunchedEffect(screen, selectedSurah, readerPage, insightsPage) {
+        today = LocalDate.now().toEpochDay()
         scrollState.scrollTo(0)
     }
 
-    BackHandler(enabled = screen != Screen.HOME) {
-        screen = if (screen == Screen.CHAPTERS) Screen.MUSHAF else Screen.HOME
+    fun goBack() {
+        screen = when (screen) {
+            Screen.CHAPTERS, Screen.SAVED_PLACES -> Screen.MUSHAF
+            Screen.LOCAL_TRANSCRIPTION -> if (transcriptionFromPractice) Screen.PRACTICE else Screen.HOME
+            else -> Screen.HOME
+        }
     }
+    BackHandler(enabled = screen != Screen.HOME, onBack = ::goBack)
 
-    val contentPadding = maxOf(18, (LocalConfiguration.current.screenWidthDp - 840) / 2).dp
+    val windowWidthPx = LocalWindowInfo.current.containerSize.width
+    val windowWidth = with(LocalDensity.current) { windowWidthPx.toDp() }
+    val contentPadding = maxOf(18.dp, (windowWidth - 840.dp) / 2)
     Scaffold(
         containerColor = navy,
         bottomBar = {
-            NavigationBar(containerColor = panel) {
-                NavigationBarItem(
-                    selected = screen == Screen.HOME,
-                    onClick = { screen = Screen.HOME },
-                    icon = { Icon(Icons.Rounded.Home, contentDescription = null) },
-                    label = { Text("الرئيسية") }
-                )
-                NavigationBarItem(
-                    selected = screen == Screen.PRACTICE,
-                    onClick = { screen = Screen.PRACTICE },
-                    icon = { Icon(Icons.Rounded.AutoStories, contentDescription = null) },
-                    label = { Text("الحفظ") }
-                )
-                NavigationBarItem(
-                    selected = screen == Screen.MUSHAF || screen == Screen.CHAPTERS,
-                    onClick = { screen = Screen.MUSHAF },
-                    icon = { Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = null) },
-                    label = { Text("المصحف") }
-                )
-                NavigationBarItem(
-                    selected = screen == Screen.INSIGHTS,
-                    onClick = { screen = Screen.INSIGHTS },
-                    icon = { Icon(Icons.Rounded.Insights, contentDescription = null) },
-                    label = { Text("تقدمي") }
-                )
-                NavigationBarItem(
-                    selected = screen == Screen.SETTINGS,
-                    onClick = { screen = Screen.SETTINGS },
-                    icon = { Icon(Icons.Rounded.Settings, contentDescription = null) },
-                    label = { Text("الإعدادات") }
-                )
-            }
+            AdaptiveBottomNavigation(windowWidth, listOf(
+                NavigationDestination("الرئيسية", Icons.Rounded.Home, screen == Screen.HOME) { screen = Screen.HOME },
+                NavigationDestination("الحفظ", Icons.Rounded.AutoStories, screen == Screen.PRACTICE) {
+                    followsDailyPlan = false; screen = Screen.PRACTICE
+                },
+                NavigationDestination("المصحف", Icons.AutoMirrored.Rounded.MenuBook,
+                    screen in setOf(Screen.MUSHAF, Screen.CHAPTERS, Screen.SAVED_PLACES)) { screen = Screen.MUSHAF },
+                NavigationDestination("تقدمي", Icons.Rounded.Insights, screen == Screen.INSIGHTS) { screen = Screen.INSIGHTS },
+                NavigationDestination("الإعدادات", Icons.Rounded.Settings, screen == Screen.SETTINGS) { screen = Screen.SETTINGS }
+            ))
         }
     ) { inset ->
         Column(
@@ -382,30 +503,39 @@ private fun App() {
                 .padding(horizontal = contentPadding, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF5A2930))) {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
                 Text(
                     "نسخة تطوير داخلية • غير جاهزة للمراجعة النهائية",
-                    color = Color(0xFFFFE0DE),
+                    color = MaterialTheme.colorScheme.onErrorContainer,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    fontSize = 12.sp, lineHeight = 17.sp,
+                    modifier = Modifier.fillMaxWidth().padding(8.dp),
                     textAlign = TextAlign.Center
                 )
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("حِفْظ | NEXVARY", color = gold, fontSize = 25.sp,
+                Text("حِفْظ | NEXVARY", color = gold, fontSize = 20.sp,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                if (screen != Screen.HOME) OutlinedButton(onClick = {
-                    screen = if (screen == Screen.CHAPTERS) Screen.MUSHAF else Screen.HOME
-                }) { Text("رجوع") }
+                if (screen != Screen.HOME) OutlinedButton(onClick = ::goBack) { Text("رجوع") }
             }
-            Text("مصحف تدريبي يتكيّف مع طريقة استرجاعك", color = muted, fontSize = 14.sp)
+            if (screen == Screen.HOME) Text("مصحف تدريبي يتكيّف مع طريقة استرجاعك", color = muted, fontSize = 14.sp)
             if (message.isNotEmpty() && screen != Screen.LOCAL_TRANSCRIPTION) {
-                Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF103B37))) {
-                    Text(message, modifier = Modifier.padding(12.dp), color = green)
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                    Text(message, modifier = Modifier.padding(12.dp), color = MaterialTheme.colorScheme.onSecondaryContainer)
                 }
             }
             when (screen) {
                 Screen.HOME -> {
+                    if (GentleReturnPolicy.shouldSuggest(gentleReturnEnabled, gentleReturnAnchor, today)) {
+                        Text("مرّ أسبوع دون تدريب مسجل. إن رغبت، عد بجلسة قصيرة على مهلك.", color = gold)
+                        OutlinedButton(onClick = {
+                            store.postponeGentleReturn(today); gentleReturnAnchor = today
+                        }) { Text("ذكّرني بعد أسبوع") }
+                        OutlinedButton(onClick = {
+                            store.setGentleReturn(false, today); gentleReturnEnabled = false; gentleReturnAnchor = null
+                        }) { Text("أوقف اقتراح العودة") }
+                    }
                     if (store.session() != null) {
                         OutlinedButton(onClick = {
                             val active = store.session()
@@ -413,14 +543,15 @@ private fun App() {
                                 selectedSurah = active.chapter; index = active.ayah - 1
                                 stage = active.stage; hintCount = active.hints
                                 answerWasRevealed = active.exposed; difficulty = active.difficulty
+                                followsDailyPlan = active.followsDailyPlan
+                                dailyPlanChapter = active.planChapter.takeIf { it > 0 } ?: active.chapter
                                 rangeStart = active.rangeStart; rangeEnd = active.rangeEnd
                                 revealed = false
                                 screen = if (rangeStart > 0) Screen.RANGE_PRACTICE else Screen.PRACTICE
                             }
                         }, modifier = Modifier.fillMaxWidth()) { Text("استكمل جلسة الحفظ السابقة") }
                     }
-                    Section("خطة اليوم", "سورة " + corpus.info(selectedSurah).arabicName +
-                        " • " + verses.size + " آية")
+                    Section("خطة اليوم", "مراجعات المصحف كله • الحفظ الجديد: سورة " + corpus.info(planChapter).arabicName)
                     PrimaryButton("اختبار استرجاع من غير بداية السورة", Modifier.fillMaxWidth()) {
                         val next = (index + 1) % verses.size
                         openVerse(next, PracticeKind.RECALL)
@@ -428,6 +559,8 @@ private fun App() {
                     Text("الآيات المستحقة: " + dailyPlan.dueVerseIds.size +
                         " • آيات جديدة مقترحة: " + dailyPlan.newVerseIds.size,
                         color = green, fontSize = 14.sp)
+                    Text("آيات قيّمتها اليوم: جديد " + dayWork.newVerseIds.size + "/" + learningGoal.newVerses +
+                        " • مراجعة " + dayWork.reviewVerseIds.size + "/" + learningGoal.reviews, color = muted)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         MetricCard("مراجعات مستحقة", dueCount.toString(), Modifier.weight(1f))
                         MetricCard("آيات دُرست", studied.toString() + " / " + corpus.verses.size, Modifier.weight(1f))
@@ -493,18 +626,25 @@ private fun App() {
                         }
                     }
                     if (stage == PracticeKind.BRIDGE) {
-                        Text(
-                            "من نهاية الآية السابقة:",
-                            color = muted, fontSize = 14.sp
-                        )
-                        Text(
+                        val nextCue = BridgeTrainer.headOfNext(verses, index, textForExercise = corpus::ayahText)
+                        var reverse by rememberSaveable(verse.id) { mutableStateOf(false) }
+                        val useNext = reverse && nextCue != null
+                        Text(if (useNext) "استرجع الآية التي تسبق هذه البداية" else "من نهاية الآية السابقة:",
+                            color = muted, fontSize = 14.sp)
+                        Text(if (useNext) nextCue.orEmpty() else
                             BridgeTrainer.tailOfPrevious(verses, index, textForExercise = corpus::ayahText)
                                 ?: "هذه أول آية، اختر الآية التالية لتدريب الربط.",
-                            color = green, fontFamily = quranTypeface, fontSize = 20.sp
-                        )
+                            color = green, fontFamily = quranTypeface, fontSize = 20.sp, lineHeight = 40.sp)
+                        if (nextCue != null) OutlinedButton(onClick = { reverse = !reverse },
+                            modifier = Modifier.fillMaxWidth()) {
+                            Text(if (useNext) "الرجوع إلى الربط بالسابق" else "ربط عكسي من بداية الآية التالية")
+                        }
                     }
                     val fraction = RecallLadder.concealment(stage, hintCount, revealed)
-                    val visualText = VerseMask.display(corpus.ayahText(verse), fraction, verse.id)
+                    val exercise = corpus.ayahText(verse)
+                    val visualText = if (hintCount > 0 && !revealed && stage != PracticeKind.READ)
+                        VerseMask.edgeHint(exercise, hintCount, stage, verse.id)
+                    else VerseMask.display(exercise, fraction, verse.id)
                     Card(
                         shape = RoundedCornerShape(20.dp),
                         border = BorderStroke(1.dp, gold.copy(alpha = 0.35f)),
@@ -527,7 +667,11 @@ private fun App() {
                             )
                         }
                     }
+                    if (hintCount > 0 && !revealed && stage != PracticeKind.READ) {
+                        Text(if (hintCount == 1) "تلميح بأول كلمة" else "تلميح بأول كلمة وآخر كلمة", color = muted)
+                    }
                     Text(recommendation.explanation, color = muted, fontSize = 14.sp)
+                    Text(recommendation.evidence.description, color = muted, fontSize = 13.sp)
                     if (stage != PracticeKind.READ) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (!revealed && hintCount < 2) {
@@ -579,6 +723,12 @@ private fun App() {
                         if (voicePractice.hasRecording) {
                             PrivateAudioControls(voicePractice) { voiceMessage = it }
                         }
+                        OutlinedButton(onClick = {
+                            transcriptionFromPractice = true
+                            screen = Screen.LOCAL_TRANSCRIPTION
+                        }, modifier = Modifier.fillMaxWidth(), enabled = !voicePractice.isRecording) {
+                            Text("تفريغ تجريبي للآية الحالية")
+                        }
                         Text("تمرين اختياري: اكتب ما تحفظه، ثم قارن بنفسك. لا يُستخدم لتقييم التجويد.",
                             color = muted, fontSize = 13.sp)
                         OutlinedTextField(
@@ -625,6 +775,10 @@ private fun App() {
                         color = muted, fontSize = 12.sp)
                 }
                 Screen.MUSHAF -> {
+                    var reportAyah by rememberSaveable(selectedSurah) { mutableStateOf<Int?>(null) }
+                    reportAyah?.let { ayah ->
+                        corpus.find(selectedSurah, ayah)?.let { ContentReportDialog(it) { reportAyah = null } }
+                    }
                     Section("المصحف الشريف", "تصفح آيات " + corpus.info(selectedSurah).arabicName +
                         " كما وردت من المصدر • دون تعديل أو إخفاء")
                     OutlinedButton(onClick = { screen = Screen.CHAPTERS },
@@ -633,6 +787,9 @@ private fun App() {
                     }
                     OutlinedButton(onClick = { screen = Screen.SEARCH }, modifier = Modifier.fillMaxWidth()) {
                         Text("البحث في القرآن والانتقال المباشر")
+                    }
+                    OutlinedButton(onClick = { screen = Screen.SAVED_PLACES }, modifier = Modifier.fillMaxWidth()) {
+                        Text("العلامات المرجعية")
                     }
                     Row(Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -662,8 +819,16 @@ private fun App() {
                                     store.bookmark(item.chapter, item.verse)
                                     message = "حُفظ موضع القراءة • " + item.verse
                                 }) { Text("احفظ موضع القراءة") }
+                                OutlinedButton(onClick = {
+                                    val saved = store.addSavedPlace(item.chapter, item.verse, corpus)
+                                    savedPlaces = store.savedPlaces(corpus)
+                                    message = if (saved) "أُضيفت العلامة المرجعية" else "بلغت حد العلامات؛ احذف علامة لإضافة موضع جديد"
+                                }) { Text("أضف علامة للآية ${item.verse}") }
                                 OutlinedButton(onClick = { openVerse(readerPage * 8 + pageIndex) }) {
                                     Text("تدريب الحفظ لهذه الآية")
+                                }
+                                OutlinedButton(onClick = { reportAyah = item.verse }) {
+                                    Text("أبلغ عن مشكلة في الآية ${item.verse}")
                                 }
                             }
                         }
@@ -681,6 +846,13 @@ private fun App() {
                     Text(QuranCorpus.SOURCE_CREDIT,
                         color = muted, fontSize = 12.sp)
                 }
+                Screen.SAVED_PLACES -> SavedPlacesScreen(corpus, savedPlaces,
+                    open = { jumpTo(it.chapter, it.verse) },
+                    remove = {
+                        store.removeSavedPlace(it.chapter, it.verse, corpus)
+                        savedPlaces = store.savedPlaces(corpus)
+                        message = "حُذفت العلامة المرجعية فقط"
+                    })
                 Screen.CHAPTERS -> {
                     Section("السور القرآنية", "١١٤ سورة • اختر السورة لعرض آياتها")
                     OutlinedTextField(
@@ -751,6 +923,25 @@ private fun App() {
                         MetricCard("محاولات الاسترجاع", attempts.toString(), Modifier.weight(1f))
                         MetricCard("بدون تلميح", independent.toString() + "%", Modifier.weight(1f))
                     }
+                    var observations by remember(attempts) { mutableStateOf<List<RecallObservation>?>(null) }
+                    LaunchedEffect(attempts, store, corpus) {
+                        observations = withContext(Dispatchers.IO) { corpus.verses.flatMap { store.history(it.id) } }
+                    }
+                    val retained = observations
+                    if (retained == null) Text("جارٍ قراءة المحاولات المحلية…")
+                    else {
+                        LearningPeriodCard("آخر ٧ أيام", "الأسبوع السابق",
+                            LearningTrends.week(retained, today), LearningTrends.week(retained, today - 7))
+                        LearningPeriodCard("آخر ٣٠ يومًا", "فترة الثلاثين يومًا السابقة",
+                            LearningTrends.last30Days(retained, today), LearningTrends.last30Days(retained, today - 30))
+                        Text("تقييم ذاتي من آخر ٣٠ محاولة محفوظة لكل آية؛ لا يثبت تحسنًا سببيًا أو احتفاظًا طويل المدى.")
+                        PracticeInsights(corpus, partitions.getOrNull(), cards, memories, retained, today, learningGoal, ::openCorpusVerse)
+                        LearningTrends.byMode(retained, today).forEach { (kind, summary) ->
+                            Text((if (kind == PracticeKind.BRIDGE) "ربط الآيات" else "استرجاع الآية") +
+                                " • " + summary.attempts + " محاولة • " +
+                                (summary.independentPercent?.let { "$it% دون مساعدة" } ?: "لا بيانات"))
+                        }
+                    }
                     verses.drop(insightsPage * 15).take(15).forEachIndexed { pageOffset, item ->
                         val i = insightsPage * 15 + pageOffset
                         val memory = memories[item.id] ?: MemoryFingerprint(item.id)
@@ -789,9 +980,14 @@ private fun App() {
                         }
                     }
                 }
-                Screen.LOCAL_TRANSCRIPTION -> LocalTranscriptionScreen()
+                Screen.LOCAL_TRANSCRIPTION -> LocalTranscriptionScreen(corpus, verse.takeIf { transcriptionFromPractice })
                 Screen.RECITERS -> {
                     Section("دليل قرّاء مصر والسعودية", "أسماء مبدئية • التسجيلات تحتاج مراجعة التراخيص")
+                    val library = remember(corpus) {
+                        com.nexvary.hifzai.learning.LocalRecitationLibrary.bundled(context, corpus)
+                    }
+                    RecitationRangePreview(corpus, ReciterCatalog.all.firstOrNull { it.slug == favoriteReciter },
+                        verse, today, library, recitation)
                     ReciterCatalog.all.groupBy { it.country }.forEach { (country, people) ->
                         Text(country.displayArabic, color = green, fontSize = 21.sp)
                         people.forEach { person ->
@@ -801,6 +997,10 @@ private fun App() {
                                     verticalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Text(person.nameArabic, color = gold, fontSize = 18.sp)
+                                    OutlinedButton(onClick = {
+                                        favoriteReciter = if (favoriteReciter == person.slug) null else person.slug
+                                        store.favoriteReciter = favoriteReciter
+                                    }) { Text(if (favoriteReciter == person.slug) "قارئي المفضل • إلغاء" else "اختيار قارئ مفضل") }
                                     Text("بيانات تعريفية فقط — التلاوات قيد فحص حقوق الاستخدام",
                                         color = muted, fontSize = 13.sp)
                                 }
@@ -839,16 +1039,30 @@ private fun App() {
                 }
                 Screen.TODAY -> {
                     Section("الخطة اليومية", "مراجعات المصحف كله ثم حفظ جديد في السورة المختارة")
-                    val plan = DailyMemorizationPlan.create(corpus.verses, cards, today, maxNew = 0)
-                    Text("المستحقة اليوم: " + dueCount + " • تُعرض أول ١٥ مراجعة", color = green)
+                    val plan = dailyPlan
+                    Text("المستحقة اليوم: " + dueCount + " • المعروض حسب خطتك: " + plan.dueVerseIds.size, color = green)
+                    Text("الوضع: " + learningGoal.mode.arabic + " • الحفظ الجديد: سورة " + corpus.info(planChapter).arabicName + " • الهدف: " + learningGoal.newVerses)
                     plan.dueVerseIds.forEach { id ->
                         val item = corpus.verses.first { it.id == id }
                         OutlinedButton(onClick = { openCorpusVerse(item) }, modifier = Modifier.fillMaxWidth()) {
                             Text(corpus.info(item.chapter).arabicName + " • الآية " + item.verse)
                         }
                     }
-                    if (plan.dueVerseIds.isEmpty()) Text("لا توجد مراجعات مستحقة؛ ابدأ جلسة قصيرة من السورة المختارة", color = muted)
-                    PrimaryButton("ابدأ الحفظ الجديد أو مراجعة السورة", Modifier.fillMaxWidth()) { focusToday() }
+                    if (plan.dueVerseIds.isEmpty()) Text("لا توجد مراجعات مقترحة إضافية ضمن حد اليوم. يمكنك اختيار آية يدويًا.", color = muted)
+                    Text("آيات قيّمتها اليوم: جديد " + dayWork.newVerseIds.size + " • مراجعة " + dayWork.reviewVerseIds.size +
+                        ". إعادة تقييم الآية نفسها لا يخصم موضعًا إضافيًا من حد اليوم.", color = muted)
+                    val covered = dayWork.allVerseIds
+                    val retries = corpus.verses.filter { item ->
+                        val card = cards[item.id]
+                        item.id in covered && card != null && card.lapses > 0 && card.dueEpochDay <= today
+                    }.take(15)
+                    if (retries.isNotEmpty()) Text("إعادة محاولة اختيارية لمواضع اليوم المتعثرة • أول ١٥ موضعًا", color = gold)
+                    retries.forEach { item ->
+                        OutlinedButton(onClick = { openCorpusVerse(item) }, modifier = Modifier.fillMaxWidth()) {
+                            Text("أعد المحاولة • " + corpus.info(item.chapter).arabicName + " • " + item.verse)
+                        }
+                    }
+                    PrimaryButton("ابدأ الخطة المقترحة", Modifier.fillMaxWidth()) { focusToday() }
                     Text("أسبوعي وشهري: مواعيد الآيات تُحسب من تقييمك الذاتي؛ لا تُضاعف الخوارزمية جلسات إلزامية دون حاجة.", color = muted)
                 }
                 Screen.PRIVACY -> {
@@ -883,7 +1097,7 @@ private fun App() {
                     BundledLicenseText("إشعارات وقت التشغيل الأصلي Android NDK", "licenses/Android-NDK-NOTICE.txt")
                 }
                 Screen.ABOUT -> {
-                    Section("حول NEXVARY HifzAI", "نسخة تطوير داخلية 0.5.0-dev • مفتوحة المصدر")
+                    Section("حول NEXVARY HifzAI", "نسخة تطوير داخلية 0.6.0-dev • مفتوحة المصدر")
                     Text("المصحف دون إنترنت، الحفظ التدريجي، المراجعات والتسميع الذاتي. لا اعتماد علمي أو إجازة قرآنية آلية.")
                     Text("لا يُرسل إلى اللجنة إلا ملف واحد بعد اجتياز جميع شروط القبول. هذه النسخة غير جاهزة لذلك الطلب.")
                     OutlinedButton(onClick = { openExternal("https://github.com/nexvary/NEXVARY-HifzAI") },
@@ -914,25 +1128,47 @@ private fun App() {
                         corpus.verses.filter { it.id in rangeStart..rangeEnd }
                     }
                     RangePracticeScreen(corpus, range, store, record = { item, result, hints, exposed, bridge ->
+                        today = LocalDate.now().toEpochDay()
                         val bounded = RecallLadder.boundedGrade(result, hints, exposed)
-                        val card = HifzScheduler.grade(cards[item.id] ?: ReviewCard(item.id), bounded, today)
-                        val memory = MemoryCoach.record(memories[item.id] ?: MemoryFingerprint(item.id),
+                        val beforeCard = cards[item.id] ?: ReviewCard(item.id)
+                        val beforeMemory = memories[item.id] ?: MemoryFingerprint(item.id)
+                        val card = HifzScheduler.grade(beforeCard, bounded, today)
+                        val memory = MemoryCoach.record(beforeMemory,
                             bounded, hints + if (exposed) 1 else 0, bridge)
                         cards[item.id] = card; memories[item.id] = memory
-                        store.save(card, memory)
-                        store.observe(item.id, RecallObservation(today, bounded, hints, exposed, DifficultyTag.NONE))
+                        store.recordAssessment(card, memory, RecallObservation(today, bounded, hints, exposed, DifficultyTag.NONE, if (bridge) PracticeKind.BRIDGE else PracticeKind.RECALL),
+                            firstAttempt = beforeMemory.attempts == 0 && beforeCard.repetitions == 0 && beforeCard.lapses == 0)
+                        gentleReturnAnchor = store.gentleReturnAnchorDay
                     }, finish = {
                         message = "انتهت جلسة النطاق؛ راجع خطة اليوم للمواعيد التالية"
                         screen = Screen.TODAY
                     })
                 }
-                Screen.TEACHERS -> TeacherNotebookScreen()
+                Screen.TEACHERS -> TeacherNotebookScreen(corpus, LocalDate.ofEpochDay(today))
                 Screen.EXERCISES -> VerseExercisesScreen(corpus, verses, index, ::openCorpusVerse)
                 Screen.SETTINGS -> {
-                    OutlinedButton(onClick = { screen = Screen.LOCAL_TRANSCRIPTION }, modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = {
+                        transcriptionFromPractice = false
+                        screen = Screen.LOCAL_TRANSCRIPTION
+                    }, modifier = Modifier.fillMaxWidth()) {
                         Text("تفريغ صوتي محلي تجريبي")
                     }
                     Section("الإعدادات", "خصص تجربتك واختر الصفحات التالية")
+                    AppearanceControls(appearance, changeAppearance)
+                    LearningGoalControls(learningGoal, dailyStudyMinutes, { value ->
+                        dailyStudyMinutes = value; store.dailyStudyMinutes = value
+                    }) { value ->
+                        learningGoal = value; store.learningGoal = value
+                    }
+                    Text("تذكير العودة داخل التطبيق", style = MaterialTheme.typography.titleLarge)
+                    Text("اختياري: بعد أسبوع دون تدريب مسجل نقترح جلسة قصيرة عند فتح الرئيسية. لا إشعارات أو إرسال بيانات. الإيقاف يمحو تاريخ هذا التذكير.")
+                    OutlinedButton(onClick = {
+                        gentleReturnEnabled = !gentleReturnEnabled
+                        store.setGentleReturn(gentleReturnEnabled, today)
+                        gentleReturnAnchor = store.gentleReturnAnchorDay
+                    }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (gentleReturnEnabled) "إيقاف تذكير العودة" else "تفعيل تذكير العودة الاختياري")
+                    }
                     OutlinedButton(onClick = { advanced = !advanced }, modifier = Modifier.fillMaxWidth()) {
                         Text(if (advanced) "الوضع الحالي: متقدم • التحويل إلى مبسط" else "الوضع الحالي: مبسط • التحويل إلى متقدم")
                     }
@@ -962,21 +1198,31 @@ private fun App() {
                         }
                         context.startActivity(Intent.createChooser(intent, "مشاركة التقدم"))
                     }
+                    Text("ملف CSV يحتوي على أرقام الآيات وعدادات التقدم. اختر مكان حفظ تثق به.")
+                    OutlinedButton(onClick = {
+                        if (export.beginPicking()) {
+                            try {
+                                createProgressFile.launch("hifz-progress.csv")
+                            } catch (_: android.content.ActivityNotFoundException) {
+                                export.pickerUnavailable()
+                            }
+                        }
+                    }, enabled = !exportState.busy, modifier = Modifier.fillMaxWidth()) {
+                        Text("حفظ التقدم في ملف CSV")
+                    }
+                    if (exportState != ProgressExportViewModel.Status.IDLE) {
+                        Text(exportState.message,
+                            Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    }
                     if (confirmClear) {
                         Text("تأكيد: سيُحذف التقدم والجلسة ودفتر المعلم المحلي ولا يمكن استعادتها.",
                             color = gold)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             OutlinedButton(onClick = { confirmClear = false }) { Text("إلغاء") }
                             Button(onClick = {
-                                if (store.clear() && TeacherNotebook(context).clear()) {
-                                    voicePractice.erase()
-                                    typedRecall = ""
-                                    cards.keys.toList().forEach { cards[it] = ReviewCard(it) }
-                                    memories.keys.toList().forEach { memories[it] = MemoryFingerprint(it) }
-                                    message = "حُذفت بيانات التدريب من هذا الجهاز"
-                                } else {
-                                    message = "تعذر حذف بعض البيانات؛ حاول مرة أخرى"
-                                }
+                                voicePractice.erase()
+                                typedRecall = ""
+                                if (!resetRuntime()) message = "تعذر بدء حذف البيانات؛ حاول مرة أخرى"
                                 confirmClear = false
                             }) { Text("حذف البيانات") }
                         }
@@ -1000,7 +1246,7 @@ private fun App() {
                             putExtra(Intent.EXTRA_TEXT, brief)
                         }, "مشاركة ملخص التطوير الداخلي"))
                     }
-                    Text("الإصدار التجريبي 0.5.0-dev — غير معتمد للنشر العام",
+                    Text("الإصدار التجريبي 0.6.0-dev — غير معتمد للنشر العام",
                         color = muted, fontSize = 12.sp)
                 }
             }
@@ -1012,7 +1258,7 @@ private fun App() {
 @Composable
 private fun Section(title: String, sub: String) {
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Text(title, color = gold, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+        Text(title, color = gold, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
         Text(sub, color = muted, fontSize = 14.sp)
     }
 }
@@ -1032,7 +1278,7 @@ private fun MetricCard(title: String, value: String, modifier: Modifier) {
 private fun PrimaryButton(title: String, modifier: Modifier = Modifier, action: () -> Unit) {
     Button(
         onClick = action, modifier = modifier,
-        colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = navy)
+        colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = MaterialTheme.colorScheme.onPrimary)
     ) { Text(title, fontSize = 15.sp) }
 }
 
@@ -1055,7 +1301,7 @@ private fun ScoreButton(title: String, modifier: Modifier, action: () -> Unit) {
     Button(
         onClick = action, modifier = modifier,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 2.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = navy)
+        colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = MaterialTheme.colorScheme.onPrimary)
     ) { Text(title, fontSize = 12.sp, maxLines = 1) }
 }
 
