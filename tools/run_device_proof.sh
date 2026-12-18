@@ -48,6 +48,8 @@ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell am force-stop com.nexvary.hifzai
 adb shell settings put system font_scale 1.0
 
+python3 tools/emulator_focus.py
+
 # A focused 2x-font pass verifies full navigation text rather than accepting a
 # screenshot container as evidence that labels fit. Keep its failure log too.
 adb shell am force-stop com.nexvary.hifzai
