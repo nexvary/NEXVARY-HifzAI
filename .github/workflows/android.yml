@@ -96,7 +96,7 @@ jobs:
         if: success() && github.event.repository.private == true
         uses: actions/upload-artifact@v4
         with:
-          name: NEXVARY-HifzAI-Android-0.7.0-dev-debug
+          name: NEXVARY-HifzAI-Android-0.8.0-dev-debug
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/debug/SHA256SUMS
