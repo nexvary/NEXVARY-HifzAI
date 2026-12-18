@@ -30,7 +30,7 @@
 | 019 | Implement protected secrets policy | جزئي / غير مقبول نهائيًا | SECURITY.md, AndroidManifest.xml, PrivateRecitationPractice.kt, TeacherNotebook.kt؛ تحكم محلي وغياب إذن الإنترنت؛ يحتاج تدقيقًا مستقلًا وقياسًا على أجهزة فعلية |
 | 020 | Define first end-to-end release gate | جزئي / غير مقبول نهائيًا | prepare_review_bundle.py, READINESS.json, SCHOLARLY_REVIEW_DOSSIER.md؛ بوابة مانعة موجودة؛ الحزمة والطلب النهائي والإصدار المعتمد غير مكتملة |
 | 021 | Provide first-run learning introduction | جزئي / غير مقبول نهائيًا | StartHere.kt, MainActivity.kt, ProgressStore.kt • دليل ثنائي اللغة وحصة اليوم والتقدم الذاتي، بانتظار تجربة متعلمين |
-| 022 | Let learners choose memorization goal | جزئي / غير مقبول نهائيًا | StudySchedule.kt, ScheduleControls.kt • هدف محلي لمدد ١ أو ٧ أو ٣٠ يومًا، دون اعتماد تعليمي |
+| 022 | Let learners choose memorization goal | جزئي / غير مقبول نهائيًا | StudySchedule.kt, ScheduleControls.kt, GoalCoverage.kt, ProgressStore.kt • استدراك أول فجوة متأخرة في الهدف وفق آخر 30 محاولة، بلا ادعاء إتقان |
 | 023 | Create surah and ayah selector | جزئي / غير مقبول نهائيًا | MainActivity.kt, QuranSearchIndex.kt؛ اختيار سورة وآية موجود؛ تقسيم عرض 8 آيات ليس صفحات المدينة |
 | 024 | Add read-first practice stage | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
 | 025 | Implement progressive word concealment | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
@@ -40,13 +40,13 @@
 | 029 | Implement verse transition practice | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
 | 030 | Add reverse transition prompts | جزئي / غير مقبول نهائيًا | AdaptivePractice.kt, MainActivity.kt • ربط عكسي داخل السورة فقط، بانتظار دليل الجهاز |
 | 031 | Add end-of-page continuation practice | جزئي / غير مقبول نهائيًا | QuranPartitions.kt, PartitionPickerScreen.kt, RangePracticeScreen.kt؛ نطاق أجزاء وصفحات مثبت؛ تدريب إكمال نهاية الصفحة إلى التالية وأهداف مقاطع مخصصة غير مكتملين |
-| 032 | Allow learner-supplied segment goals | جزئي / غير مقبول نهائيًا | QuranPartitions.kt, PartitionPickerScreen.kt, RangePracticeScreen.kt؛ نطاق أجزاء وصفحات مثبت؛ تدريب إكمال نهاية الصفحة إلى التالية وأهداف مقاطع مخصصة غير مكتملين |
+| 032 | Allow learner-supplied segment goals | جزئي / غير مقبول نهائيًا | QuranPartitions.kt, PartitionPickerScreen.kt, RangePracticeScreen.kt, ScheduleControls.kt, GoalCoverage.kt, ProgressStore.kt • استدراك أول فجوة متأخرة في الهدف وفق آخر 30 محاولة، بلا ادعاء إتقان |
 | 033 | Provide repetition without losing place | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
-| 034 | Support slow learners with shorter tasks | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
+| 034 | Support slow learners with shorter tasks | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt, ShortPractice.kt • اختيار آية إلى ثلاث في السورة، بانتظار تقييم مستخدمين |
 | 035 | Allow manual replay of failed items | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
 | 036 | Add review due-date display | جزئي / غير مقبول نهائيًا | ProgressCsv.kt وMainActivity.kt؛ تصدير عدادات الآيات بترتيب المصحف عبر منتقي Android، مع الملخص النصي؛ تحقق المحاكي لهذا التغيير والأجهزة الفعلية مطلوب |
 | 037 | Separate memorization from revision modes | جزئي / غير مقبول نهائيًا | LearningPlan.kt, LearningGoalControls.kt • ميزانيات مستقلة وخيارات حفظ فقط أو مراجعة فقط، دون دراسة أثر |
-| 038 | Add recovery drill for forgotten ayat | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt؛ تقييم ذاتي؛ التكيف والقيمة التعليمية يحتاجان تقييمًا مستقلًا |
+| 038 | Add recovery drill for forgotten ayat | جزئي / غير مقبول نهائيًا | RecallLadder.kt, HifzEngine.kt, MainActivity.kt, ScheduleControls.kt, GoalCoverage.kt, ProgressStore.kt • استدراك أول فجوة متأخرة في الهدف وفق آخر 30 محاولة، بلا ادعاء إتقان |
 | 039 | Enable saved stop points | جزئي / غير مقبول نهائيًا | ProgressCsv.kt وMainActivity.kt؛ تصدير عدادات الآيات بترتيب المصحف عبر منتقي Android، مع الملخص النصي؛ تحقق المحاكي لهذا التغيير والأجهزة الفعلية مطلوب |
 | 040 | Test entire memorization flow on device | جزئي / غير مقبول نهائيًا | RangePracticeScreen.kt, ScheduleControls.kt • حصة يومية مع تلميح وإعادة إنشاء وحدّ الدرجة، لا تجربة بشرية |
 | 041 | Implement single-screen focus practice | جزئي / غير مقبول نهائيًا | RangePracticeScreen.kt, MainActivity.kt • إخفاء التنقل والأدوات في النطاق، يلزم اختبار استخدام ميداني |
@@ -73,7 +73,7 @@
 | 062 | Design reciter profile schema | جزئي / غير مقبول نهائيًا | ReciterCatalog.kt, RecitationRights.kt؛ دليل أسماء وحقول حقوق فقط؛ لا مصادر تسجيلات معتمدة أو معلمين موثقين |
 | 063 | Record Egyptian reciters metadata | جزئي / غير مقبول نهائيًا | ReciterCatalog.kt, RecitationRights.kt؛ دليل أسماء وحقول حقوق فقط؛ لا مصادر تسجيلات معتمدة أو معلمين موثقين |
 | 064 | Record Saudi reciters metadata | جزئي / غير مقبول نهائيًا | ReciterCatalog.kt, RecitationRights.kt؛ دليل أسماء وحقول حقوق فقط؛ لا مصادر تسجيلات معتمدة أو معلمين موثقين |
-| 065 | Link each recording to chapter and ayah | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt • اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة |
+| 065 | Link each recording to chapter and ayah | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt, RecordingStorage.kt • فحص اختياري للبصمات والأهلية دون تغيير الملفات، لا مادة صوتية مأذونة |
 | 066 | Verify recording provenance and rights | جزئي / غير مقبول نهائيًا | THIRD_PARTY_CONTENT_REGISTER.md, RecitationRights.kt؛ حقول المنع موجودة؛ لا وثائق أذون تسجيلات فعلية |
 | 067 | Build streaming audio adapter | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 068 | Add background audio service | جزئي / غير مقبول نهائيًا | RecitationPlaybackService.kt • جلسة وسائط وأوامر اصطناعية، يلزم جهاز وسماعة وحقوق |
@@ -83,17 +83,17 @@
 | 072 | Add pause and resume state | جزئي / غير مقبول نهائيًا | LicensedRecitationPlayer.kt, LocalAudioPlayer.kt, PrivateAudioControls.kt؛ مشغل محلي فعلي: استئناف وتكرار وسرعة وانتقال وفقدان تركيز الصوت؛ اختبارات بنغمات وميكروفون، لا تلاوات خارجية مرخصة ولا تشغيل خلفية أو مزامنة آيات |
 | 073 | Support headset media controls | جزئي / غير مقبول نهائيًا | RecitationPlaybackService.kt • جلسة وسائط وأوامر اصطناعية، يلزم جهاز وسماعة وحقوق |
 | 074 | Enable approved offline downloads | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 075 | Manage offline audio storage quotas | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt • اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة |
-| 076 | Apply recording expiration conditions | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt • اختبار ببيانات اصطناعية، الحقوق والملفات الفعلية معلقة |
+| 075 | Manage offline audio storage quotas | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt, RecordingStorage.kt • فحص اختياري للبصمات والأهلية دون تغيير الملفات، لا مادة صوتية مأذونة |
+| 076 | Apply recording expiration conditions | جزئي / غير مقبول نهائيًا | LocalRecitationLibrary.kt, RecitationCatalog.kt, OfflineAudioStore.kt, ReviewedImport.kt, RecordingStorage.kt • فحص اختياري للبصمات والأهلية دون تغيير الملفات، لا مادة صوتية مأذونة |
 | 077 | Design favorite reciter setting | جزئي / غير مقبول نهائيًا | ProgressStore.kt, MainActivity.kt • تفضيل محلي، لا يمنح إذن استماع أو توزيع |
 | 078 | Support multiple authorized narrations | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 079 | Provide playable sample validation | جزئي / غير مقبول نهائيًا | RecitationPlaybackService.kt, probe_disconnected.sh • نغمة مولدة واختبار دون شبكة، لا تسجيل مأذون أو شبكة متذبذبة فعلية |
 | 080 | Test low-connectivity playback | جزئي / غير مقبول نهائيًا | RecitationPlaybackService.kt, probe_disconnected.sh • نغمة مولدة واختبار دون شبكة، لا تسجيل مأذون أو شبكة متذبذبة فعلية |
 | 081 | Define ASR evaluation corpus | جزئي / غير مقبول نهائيًا | evaluate_recitation.py • بنية مجموعة تقييم ومعدلات حسب الآية على عينات اصطناعية، لا بيانات بشرية معتمدة |
 | 082 | Collect consented recitation examples | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 083 | Measure Egyptian Arabic recitation variations | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 084 | Measure Saudi recitation variations | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 085 | Baseline word alignment accuracy | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 083 | Measure Egyptian Arabic recitation variations | جزئي / غير مقبول نهائيًا | evaluate_recitation.py, compare_recitation.py • أداة تحليل كلمات موزونة بالتساوي للمتحدثين بحسب المنطقة، أمثلة اصطناعية فقط دون قياس لهجات أو دقة فعلية |
+| 084 | Measure Saudi recitation variations | جزئي / غير مقبول نهائيًا | evaluate_recitation.py, compare_recitation.py • أداة تحليل كلمات موزونة بالتساوي للمتحدثين بحسب المنطقة، أمثلة اصطناعية فقط دون قياس لهجات أو دقة فعلية |
+| 085 | Baseline word alignment accuracy | جزئي / غير مقبول نهائيًا | evaluate_recitation.py, compare_recitation.py • أداة تحليل كلمات موزونة بالتساوي للمتحدثين بحسب المنطقة، أمثلة اصطناعية فقط دون قياس لهجات أو دقة فعلية |
 | 086 | Build offline-capable ASR prototype | جزئي / غير مقبول نهائيًا | LocalTranscription.kt, NativeWhisper.kt, LocalWhisperModel.kt, hifz_whisper.cpp, CMakeLists.txt, LOCAL_ASR_MODEL.md, WhisperWorkerService.kt • قياس زمن ومهلة وعزل العملية، ينقص قياس الذاكرة والحرارة على ARM |
 | 087 | Measure false positives by verse | جزئي / غير مقبول نهائيًا | evaluate_recitation.py • بنية مجموعة تقييم ومعدلات حسب الآية على عينات اصطناعية، لا بيانات بشرية معتمدة |
 | 088 | Measure false negatives by verse | جزئي / غير مقبول نهائيًا | evaluate_recitation.py • بنية مجموعة تقييم ومعدلات حسب الآية على عينات اصطناعية، لا بيانات بشرية معتمدة |
@@ -144,20 +144,20 @@
 | 133 | Provide teacher-assigned revision plan | جزئي / غير مقبول نهائيًا | service.py, server.py, console.html, console.js, ACADEMY_SERVICE.md, TeacherNotebook.kt؛ خادم داخلي وقاعدة وصلاحيات ومراجعة بشرية وحجز وخطط وبلاغات ولوحة ويب؛ غير مربوط بـAndroid أو منشور، ولا تحقق فعلي من الهوية أو الوصاية أو المؤهلات؛ القبول النهائي معلق |
 | 134 | Design parental consent for minors | جزئي / غير مقبول نهائيًا | service.py, server.py, console.html, console.js, ACADEMY_SERVICE.md, TeacherNotebook.kt؛ خادم داخلي وقاعدة وصلاحيات ومراجعة بشرية وحجز وخطط وبلاغات ولوحة ويب؛ غير مربوط بـAndroid أو منشور، ولا تحقق فعلي من الهوية أو الوصاية أو المؤهلات؛ القبول النهائي معلق |
 | 135 | Add safety and abuse-report workflow | جزئي / غير مقبول نهائيًا | service.py, server.py, console.html, console.js, ACADEMY_SERVICE.md, TeacherNotebook.kt؛ خادم داخلي وقاعدة وصلاحيات ومراجعة بشرية وحجز وخطط وبلاغات ولوحة ويب؛ غير مربوط بـAndroid أو منشور، ولا تحقق فعلي من الهوية أو الوصاية أو المؤهلات؛ القبول النهائي معلق |
-| 136 | Build controlled messaging policies | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 136 | Build controlled messaging policies | جزئي / غير مقبول نهائيًا | REVIEW_PROTOCOL_0100.md, TeacherQuestions.kt • سياسة منع التواصل المباشر وأسئلة خاصة، لا مراسلات فعلية |
 | 137 | Manage teacher schedule changes | جزئي / غير مقبول نهائيًا | service.py, server.py, console.html, console.js, ACADEMY_SERVICE.md, TeacherNotebook.kt؛ خادم داخلي وقاعدة وصلاحيات ومراجعة بشرية وحجز وخطط وبلاغات ولوحة ويب؛ غير مربوط بـAndroid أو منشور، ولا تحقق فعلي من الهوية أو الوصاية أو المؤهلات؛ القبول النهائي معلق |
-| 138 | Issue completion attestations not ijazat | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 139 | Define documented ijazah verification | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 138 | Issue completion attestations not ijazat | جزئي / غير مقبول نهائيًا | TeacherNotebookScreen.kt, TeacherNotebook.kt • بطاقة محلية تزول بإعادة فتح المهمة، لا إجازة أو توثيق رسمي |
+| 139 | Define documented ijazah verification | جزئي / غير مقبول نهائيًا | REVIEW_PROTOCOL_0100.md • إجراء مكتوب فقط، الاختبارات لقيود مساندة ولا لجنة مشكلة أو مؤهل تم التحقق منه |
 | 140 | Pilot with approved Quran teachers | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 141 | Establish scholarly review board guidelines | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 141 | Establish scholarly review board guidelines | جزئي / غير مقبول نهائيًا | REVIEW_PROTOCOL_0100.md • إجراء مكتوب فقط، الاختبارات لقيود مساندة ولا لجنة مشكلة أو مؤهل تم التحقق منه |
 | 142 | Specify Quran text provenance checks | جزئي / غير مقبول نهائيًا | QuranCorpus.kt, OFFICIAL_CORPUS_COMPARISON.json؛ مطابقة الأصل الرسمي مثبتة؛ تدقيق العرض العلمي الداخلي لم يكتمل |
 | 143 | Register teaching methodology sources | جزئي / غير مقبول نهائيًا | OPEN_SOURCE_RESEARCH.md, RecitationAssessment.kt, RELEASE_GATES.md؛ وثائق وحدود معلنة؛ لا تقييم علمي مستقل أو موافقات قانونية موثقة |
 | 144 | Define metadata for classical reciters | جزئي / غير مقبول نهائيًا | reciter_editor.py, LOCAL_REVIEW_090.md • تاريخ تحرير مستقل وبصمات لمراجع السيرة، لا تحقق بشري أو سير منشورة |
 | 145 | Define metadata for contemporary reciters | جزئي / غير مقبول نهائيًا | reciter_editor.py, LOCAL_REVIEW_090.md • تاريخ تحرير مستقل وبصمات لمراجع السيرة، لا تحقق بشري أو سير منشورة |
 | 146 | Add verified biography editor | جزئي / غير مقبول نهائيًا | reciter_editor.py, LOCAL_REVIEW_090.md • تاريخ تحرير مستقل وبصمات لمراجع السيرة، لا تحقق بشري أو سير منشورة |
 | 147 | Track editorial changes and approvals | جزئي / غير مقبول نهائيًا | reciter_editor.py, LOCAL_REVIEW_090.md • تاريخ تحرير مستقل وبصمات لمراجع السيرة، لا تحقق بشري أو سير منشورة |
-| 148 | Build tafsir content attribution layer | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 149 | Create carefully scoped verse explanation view | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 148 | Build tafsir content attribution layer | جزئي / غير مقبول نهائيًا | VerseReference.kt, VerseReferencePanel.kt • طبقة نسبة وعرض مشروط مستقل، لا نص تفسير مأذون في الحزمة |
+| 149 | Create carefully scoped verse explanation view | جزئي / غير مقبول نهائيًا | VerseReference.kt, VerseReferencePanel.kt • طبقة نسبة وعرض مشروط مستقل، لا نص تفسير مأذون في الحزمة |
 | 150 | Validate narration-specific differences | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 151 | Document qiraat handling boundaries | جزئي / غير مقبول نهائيًا | OPEN_SOURCE_RESEARCH.md, RecitationAssessment.kt, RELEASE_GATES.md؛ وثائق وحدود معلنة؛ لا تقييم علمي مستقل أو موافقات قانونية موثقة |
 | 152 | Avoid blending incompatible riwayat | جزئي / غير مقبول نهائيًا | OPEN_SOURCE_RESEARCH.md, RecitationAssessment.kt, RELEASE_GATES.md؛ وثائق وحدود معلنة؛ لا تقييم علمي مستقل أو موافقات قانونية موثقة |
@@ -196,7 +196,7 @@
 | 185 | Test TalkBack paths | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 186 | Run Arabic typography review | جزئي / غير مقبول نهائيًا | amiri_quran.ttf, MainActivity.kt, NOTICE.md؛ تغطية المحارف لا تثبت سلامة تركيب كل علامة على كل جهاز |
 | 187 | Validate Quran checksum in release CI | جزئي / غير مقبول نهائيًا | QuranCorpus.kt, OFFICIAL_CORPUS_COMPARISON.json؛ مطابقة الأصل الرسمي مثبتة؛ تدقيق العرض العلمي الداخلي لم يكتمل |
-| 188 | Add battery and memory benchmarks | جزئي / غير مقبول نهائيًا | WhisperWorkerService.kt • زمن وذروة ذاكرة عملية الاستدلال حيث تتوفر، البطارية والحرارة تتطلبان جهازًا فعليًا |
+| 188 | Add battery and memory benchmarks | جزئي / غير مقبول نهائيًا | WhisperWorkerService.kt, ProgressStore.kt, verify_device_matrix.py • قياس 20 و6236 سجلًا وهدف محدود، البطارية والحرارة بحاجة إلى عتاد فعلي |
 | 189 | Test offline reading with no internet | جزئي / غير مقبول نهائيًا | android-ui-proof.yml, verify_screenshot_proof.py؛ صور فعلية فقط بعد نجاح PNG validation؛ ليست مقارنة baseline أو اعتمادًا بصريًا |
 | 190 | Test long background audio sessions | جزئي / غير مقبول نهائيًا | RecitationPlaybackService.kt • فحص دقيقة في الخلفية، لا يمتد لساعات أو عتاد حقيقي |
 | 191 | Test corrupted local preferences | جزئي / غير مقبول نهائيًا | RuntimeResetStore.kt, LocalDataReset.kt, ProgressStore.kt؛ حماية من فساد سجل الحذف مع بقاء البيانات واختبارات فساد التقدم/المظهر الموجودة؛ CI مطابق مطلوب. |
@@ -206,7 +206,7 @@
 | 195 | Audit dependency vulnerabilities | جزئي / غير مقبول نهائيًا | DEPENDENCY_AUDIT_2026-10-14.json؛ لا سجلات ثغرات أعيدت وقت الفحص؛ نطاق الفحص لا يشمل plugins أو نظام Android أو تدقيق أمان مستقل |
 | 196 | Check APK signing pipeline | جزئي / غير مقبول نهائيًا | android.yml • تحقق توقيع Debug فقط دون توقيع إصدار عام |
 | 197 | Pilot learner interviews | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 198 | Design randomized retention comparison | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 198 | Design randomized retention comparison | جزئي / غير مقبول نهائيًا | RESEARCH_0100.md, retention_design.py • بروتوكول وحساب حساسية مجمع، لم تبدأ دراسة بشرية |
 | 199 | Measure recall at 1 7 and 14 days | جزئي / غير مقبول نهائيًا | RecallFollowUp.kt, FollowUpPanel.kt • مجموعة آيات ذات نجاح محفوظ، قياس الأيام ١ و٧ و١٤ ضمن آخر ٣٠ محاولة لكل آية فقط |
 | 200 | Publish accurate measured limitations | جزئي / غير مقبول نهائيًا | OPEN_SOURCE_RESEARCH.md, RecitationAssessment.kt, RELEASE_GATES.md؛ وثائق وحدود معلنة؛ لا تقييم علمي مستقل أو موافقات قانونية موثقة |
 | 201 | Establish alpha release naming | جزئي / غير مقبول نهائيًا | build.gradle.kts, android.yml؛ نسخة تطوير غير نهائية؛ APK لا ينشر في المستودع العام |
@@ -215,14 +215,14 @@
 | 204 | Create dependency lock policy | جزئي / غير مقبول نهائيًا | dependency_inventory.gradle, verify_android_inputs.py, ANDROID_INPUTS_080.lock • تثبيت مدخلات Debug ومسار بناء Gradle محلولة، لا يحمي قبل تحميل الإضافات |
 | 205 | Publish APK checksum and artifact link | جزئي / غير مقبول نهائيًا | build.gradle.kts, android.yml؛ نسخة تطوير غير نهائية؛ APK لا ينشر في المستودع العام |
 | 206 | Configure Play internal test track | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 207 | Write localized store description | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 207 | Write localized store description | جزئي / غير مقبول نهائيًا | LOCALIZATION_0100.md • مسودات ثنائية وخطط اتجاه وجمع واختبار للغات الست، لا توطين شامل أو نشر |
 | 208 | Add Arabic and English localization | جزئي / غير مقبول نهائيًا | ShortPractice.kt, ChildProfiles.kt • أزرار كبيرة وتبديل العربية والإنجليزية في التدريب القصير وإعداد الهدف، يلزم تدقيق شامل |
-| 209 | Plan Turkish and Urdu localization | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 210 | Plan French and German localization | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 211 | Plan Persian and Spanish localization | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
-| 212 | Create website landing page | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 209 | Plan Turkish and Urdu localization | جزئي / غير مقبول نهائيًا | LOCALIZATION_0100.md • مسودات ثنائية وخطط اتجاه وجمع واختبار للغات الست، لا توطين شامل أو نشر |
+| 210 | Plan French and German localization | جزئي / غير مقبول نهائيًا | LOCALIZATION_0100.md • مسودات ثنائية وخطط اتجاه وجمع واختبار للغات الست، لا توطين شامل أو نشر |
+| 211 | Plan Persian and Spanish localization | جزئي / غير مقبول نهائيًا | LOCALIZATION_0100.md • مسودات ثنائية وخطط اتجاه وجمع واختبار للغات الست، لا توطين شامل أو نشر |
+| 212 | Create website landing page | جزئي / غير مقبول نهائيًا | index.html • صفحة تعريف محلية ثابتة دون نشر أو تنزيل |
 | 213 | Prepare terms and educational disclaimers | جزئي / غير مقبول نهائيًا | OPEN_SOURCE_RESEARCH.md, RecitationAssessment.kt, RELEASE_GATES.md؛ وثائق وحدود معلنة؛ لا تقييم علمي مستقل أو موافقات قانونية موثقة |
-| 214 | Set up support ticket process | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
+| 214 | Set up support ticket process | جزئي / غير مقبول نهائيًا | LocalSupport.kt, SupportTopic.kt, ProgressStore.kt • تشخيص وحفظ نوع المشكلة ومتابعتها محليًا، لا إرسال أو مكتب دعم متصل |
 | 215 | Create monitoring for backend health | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 216 | Build anonymous opt-in crash reports | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |
 | 217 | Add in-app update check | غير منفذ أو بلا دليل | لا دليل تنفيذ؛ لم يتم إثبات تنفيذ هذا المتطلب؛ يلزم التنفيذ واختبار القبول |

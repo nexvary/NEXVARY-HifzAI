@@ -229,3 +229,7 @@ A separate visual inspection found English final punctuation on the wrong side. 
 ## 0.9.0-dev
 
 نجحت اختبارات LongRecallTest وRecallFollowUpTest وLearningPlanTest، واختبارات ReferencePolicyTest للمراجع وتكافؤ البحث، وتجميع اختبارات Android. نجحت اختبارات test_reciter_editor الأربعة على مدخلات مولّدة. طابقت استجابة استعلام OSV السابقة للإحداثيات نفسها. لا نتائج بشرية أو جهاز ARM. يُسجَّل التأهيل الشامل واللقطات ونتيجة الترقية في وصف مسودة work/local-090 ونتائج Actions لمعرّف الشجرة المطابق، لتجنّب إسناد نتائج رأس إلى رأس آخر. راجع [خطة التحقق](LOCAL_090.md).
+
+## 0.10.0-dev
+
+اجتازت مجموعات GoalCoverageTest وLocalRecitationLibraryTest وVerseReferenceTest التشغيل الموجّه ونجح تجميع اختبارات Android. اجتازت اختبارات المقارنة والتفريغ الاصطناعية وتحليل حساسية فقد المتابعات وبنية دليل الأداء والمعاينة المحلية. عادت واجهة محاكي API 26 المحلي بعد تأخر System UI أثناء الإقلاع قبل فتح التطبيق. تُسجّل نتائج الانحدار الشامل والترقية والتوقيت وأرشيفات الصور في مسودة work/local-0100 مع رأسها وشجرة الفحص الفعلية. لا تُنقل بين المعرفات. [إعادة التحقق](LOCAL_0100.md).
