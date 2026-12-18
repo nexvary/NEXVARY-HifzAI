@@ -124,6 +124,14 @@ class ProgressStore(context: Context) {
             prefs.edit().putString("favorite_reciter", value).apply()
         }
 
+    var returnInterval: Int
+        get() = if (!gentleReturnEnabled) 7 else intValue("return_interval_v1", 7)
+            .takeIf { it in GentleReturnPolicy.choices } ?: 7
+        set(days) {
+            require(gentleReturnEnabled && days in GentleReturnPolicy.choices)
+            prefs.edit().putInt("return_interval_v1", days).apply()
+        }
+
     val gentleReturnEnabled: Boolean
         get() = runCatching { prefs.getBoolean("gentle_return_enabled", false) }.getOrDefault(false)
     val gentleReturnAnchorDay: Long?
@@ -135,7 +143,7 @@ class ProgressStore(context: Context) {
         require(today >= 0)
         val editor = prefs.edit().putBoolean("gentle_return_enabled", enabled)
         if (enabled) editor.putLong("gentle_return_anchor", today)
-        else editor.remove("gentle_return_anchor")
+        else editor.remove("gentle_return_anchor").remove("return_interval_v1")
         editor.apply()
     }
     fun postponeGentleReturn(today: Long = LocalDate.now().toEpochDay()) {

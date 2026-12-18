@@ -64,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.graphics.Color
@@ -281,6 +282,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     var dailyStudyMinutes by remember { mutableStateOf(store.dailyStudyMinutes) }
     var savedPlaces by remember { mutableStateOf(store.savedPlaces(corpus)) }
     var favoriteReciter by remember { mutableStateOf(store.favoriteReciter) }
+    var interval by remember { mutableIntStateOf(store.returnInterval) }
     var gentleReturnEnabled by remember { mutableStateOf(store.gentleReturnEnabled) }
     var gentleReturnAnchor by remember { mutableStateOf(store.gentleReturnAnchorDay) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -465,6 +467,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_START) {
                 today = LocalDate.now().toEpochDay()
+                interval = store.returnInterval
                 gentleReturnEnabled = store.gentleReturnEnabled
                 gentleReturnAnchor = store.gentleReturnAnchorDay
             }
@@ -573,11 +576,15 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                 Screen.HOME -> {
                     StartHere(store, { screen = Screen.TODAY }, { focusToday() })
                     store.schedule?.let { TodayPortion(it, corpus, today, dayWork, ::startRange) { screen = Screen.TODAY } }
-                    if (GentleReturnPolicy.shouldSuggest(gentleReturnEnabled, gentleReturnAnchor, today)) {
-                        Text("مرّ أسبوع دون تدريب مسجل. إن رغبت، عد بجلسة قصيرة على مهلك.", color = gold)
+                    if (GentleReturnPolicy.shouldSuggest(gentleReturnEnabled, gentleReturnAnchor, today, interval)) {
+                        Text(if (interval == 7) "مرّ أسبوع دون تدريب مسجل. إن رغبت، عد بجلسة قصيرة على مهلك."
+                            else "مضت مدة التذكير المختارة ($interval يومًا). يمكنك العودة على مهلك.", color = gold)
+                        OutlinedButton(onClick = { startRange(verses.drop(index).take(3)) }) {
+                            Text("عودة قصيرة من موضعي")
+                        }
                         OutlinedButton(onClick = {
                             store.postponeGentleReturn(today); gentleReturnAnchor = today
-                        }) { Text("ذكّرني بعد أسبوع") }
+                        }) { Text(if (interval == 7) "ذكّرني بعد أسبوع" else "ذكّرني بعد $interval يومًا") }
                         OutlinedButton(onClick = {
                             store.setGentleReturn(false, today); gentleReturnEnabled = false; gentleReturnAnchor = null
                         }) { Text("أوقف اقتراح العودة") }
@@ -1255,10 +1262,17 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                         learningGoal = value; store.learningGoal = value
                     }
                     Text("تذكير العودة داخل التطبيق", style = MaterialTheme.typography.titleLarge)
-                    Text("اختياري: بعد أسبوع دون تدريب مسجل نقترح جلسة قصيرة عند فتح الرئيسية. لا إشعارات أو إرسال بيانات. الإيقاف يمحو تاريخ هذا التذكير.")
+                    if (gentleReturnEnabled) GentleReturnPolicy.choices.forEach { days ->
+                        OutlinedButton(onClick = { store.returnInterval = days; interval = days },
+                            modifier = Modifier.fillMaxWidth().semantics { selected = days == interval }) {
+                            Text("التذكير بعد $days يومًا" + if (days == interval) " • محدد" else "")
+                        }
+                    }
+                    Text("اختر المدة دون تدريب مسجل لاقتراح جلسة قصيرة عند فتح الرئيسية. لا إشعارات أو إرسال بيانات. الإيقاف يمحو تاريخ هذا التذكير.")
                     OutlinedButton(onClick = {
                         gentleReturnEnabled = !gentleReturnEnabled
                         store.setGentleReturn(gentleReturnEnabled, today)
+                        interval = store.returnInterval
                         gentleReturnAnchor = store.gentleReturnAnchorDay
                     }, modifier = Modifier.fillMaxWidth()) {
                         Text(if (gentleReturnEnabled) "إيقاف تذكير العودة" else "تفعيل تذكير العودة الاختياري")

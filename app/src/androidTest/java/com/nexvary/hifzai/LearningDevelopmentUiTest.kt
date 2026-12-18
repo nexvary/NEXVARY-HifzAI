@@ -287,6 +287,21 @@ class LearningDevelopmentUiTest {
         }
     }
 
+    @Test fun reminderIntervalRequiresConsentPersistsAndIsForgottenWhenDisabled() {
+        val store = ProgressStore(context)
+        assertTrue(runCatching { store.returnInterval = 14 }.isFailure)
+        click("الإعدادات")
+        click("تفعيل تذكير العودة الاختياري")
+        click("التذكير بعد 14 يومًا")
+        assertEquals(14, ProgressStore(context).returnInterval)
+        rule.activityRule.scenario.recreate()
+        rule.awaitHifzReady()
+        rule.onNodeWithText("التذكير بعد 14 يومًا • محدد").assertExists()
+        click("إيقاف تذكير العودة")
+        assertEquals(7, store.returnInterval)
+        assertNull(store.gentleReturnAnchorDay)
+    }
+
     @Test fun optedInSuggestionAppearsOnReturnAndCanBePostponedOrDisabled() {
         click("الإعدادات")
         click("تفعيل تذكير العودة الاختياري")
