@@ -61,3 +61,10 @@ class EmbeddedQuranIntegrityTests(unittest.TestCase):
         self.assertIn("2|1|", self.text)
         self.assertIn("9|1|", self.text)
         self.assertNotIn("\ufffd", self.text)
+
+    def test_surah_index_and_amiri_font_pins(self):
+        self.assertEqual(hashlib.sha256(METADATA.read_bytes()).hexdigest(),
+                         "ec86874d26dd3bcd5474b9dd6afb92541484e13b8c8d0da8138e070885bc5b51")
+        font = ROOT / "app/src/main/res/font/amiri_quran.ttf"
+        self.assertEqual(hashlib.sha256(font.read_bytes()).hexdigest(),
+                         "8fa95faaf7bd18b71789f6f57312003e30c5029218a035e5baf613a0222ab82d")

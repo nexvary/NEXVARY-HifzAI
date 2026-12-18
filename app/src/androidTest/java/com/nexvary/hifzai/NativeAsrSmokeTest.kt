@@ -1,6 +1,7 @@
 package com.nexvary.hifzai
 
 import android.os.SystemClock
+import com.nexvary.hifzai.learning.WhisperRequest
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nexvary.hifzai.learning.LocalWhisperModel
@@ -20,15 +21,17 @@ class NativeAsrSmokeTest {
         val model = LocalWhisperModel.verifiedFile(context)
         assertEquals(77691713L,model.length())
         val input = FloatArray(16000) { (sin(2*Math.PI*440*it/16000)*0.02).toFloat() }
-        val session = NativeWhisper.createSession()
-        assertTrue(session != 0L)
         val start = SystemClock.elapsedRealtime()
+        val inferenceMillis: Long
+        val abstained: Boolean
         try {
-            val result = NativeWhisper.transcribe(session,model.absolutePath,input)
-            assertNotNull("CPU inference must succeed; native status=${NativeWhisper.status(session)}, elapsed=${SystemClock.elapsedRealtime()-start}ms",result)
+            val result = WhisperRequest(context).run(input, input.size)
+            assertNotNull("CPU inference must succeed; elapsed=${SystemClock.elapsedRealtime()-start}ms",result)
             assertTrue(result!!.size <= 8192)
+            inferenceMillis = SystemClock.elapsedRealtime() - start
+            abstained = result.isEmpty()
             result.fill(0)
-        } finally { NativeWhisper.release(session); input.fill(0f) }
+        } finally { input.fill(0f) }
         val cancelled = NativeWhisper.createSession()
         try {
             NativeWhisper.cancel(cancelled)
@@ -40,6 +43,7 @@ class NativeAsrSmokeTest {
             .put("model_sha256",LocalWhisperModel.SHA256)
             .put("model_revision","5359861c739e955e79d9a303bcbc70fb988958b1")
             .put("native_revision","d1be6fde11ac6e0407606b4e42fe72d34add8037")
+            .put("worker_elapsed_ms", inferenceMillis).put("abstained", abstained)
             .put("elapsed_ms",SystemClock.elapsedRealtime()-start).toString(2))
     }
 }
