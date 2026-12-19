@@ -57,6 +57,28 @@ class LocalTranscriptionUiTest {
         assertEquals(before, progress.all)
     }
 
+    @Test fun continuousModeRequiresConsentAndCancellationDoesNotChangePractice() {
+        rule.onNodeWithText("الإعدادات").performClick()
+        click("حذف تقدم الحفظ من الجهاز")
+        click("حذف البيانات")
+        rule.awaitHifzReady()
+        rule.onNodeWithText("الحفظ").performClick()
+        repeat(3) { click("المرحلة التالية في سُلّم الاسترجاع") }
+        click("تفريغ تجريبي للآية الحالية")
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val prefs = context.getSharedPreferences("hifz_progress_v1", Context.MODE_PRIVATE)
+        val before = prefs.all.toMap()
+        click("متابعة مستمرة داخل السورة")
+        val active = "الميكروفون يعمل • متابعة مستمرة"
+        assertFalse(has(active))
+        click("ابدأ المتابعة المستمرة")
+        rule.waitUntil(10000) { has(active) || has("الذاكرة المتاحة لا تكفي لتشغيل النموذج بأمان الآن") }
+        click("إلغاء ومحو المسودة")
+        assertFalse(has(active))
+        assertTrue(has("لا تسجيل ولا تفريغ محفوظ في هذه الصفحة."))
+        assertEquals(before, prefs.all)
+    }
+
     @Test fun longerCaptureRequiresExplicitSelectionAndDoesNotSurviveLeaving() {
         rule.onNodeWithText("الإعدادات").performClick()
         click("تفريغ صوتي محلي تجريبي")

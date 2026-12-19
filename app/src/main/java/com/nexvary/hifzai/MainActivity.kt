@@ -92,6 +92,8 @@ import com.nexvary.hifzai.learning.PracticeSession
 import com.nexvary.hifzai.learning.RecallObservation
 import com.nexvary.hifzai.learning.QuranPartitions
 import com.nexvary.hifzai.learning.QuranSearchIndex
+import com.nexvary.hifzai.learning.reviewDate
+import com.nexvary.hifzai.learning.attemptSummary
 import com.nexvary.hifzai.learning.BridgeTrainer
 import com.nexvary.hifzai.learning.DailyMemorizationPlan
 import com.nexvary.hifzai.learning.DifficultyTag
@@ -658,6 +660,21 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     OutlinedButton(onClick = { screen = Screen.SIMILAR },
                         modifier = Modifier.fillMaxWidth()) {
                         Text("تدرّب على الآيات المتشابهة لفظيًا")
+                    }
+                    var showVerseLog by remember(verse.id) { mutableStateOf(false) }
+                    OutlinedButton(onClick = { showVerseLog = !showVerseLog }, modifier = Modifier.fillMaxWidth()) {
+                        Text(if (showVerseLog) "إغلاق سجل الآية" else "سجل الآية وموعد المراجعة")
+                    }
+                    if (showVerseLog) {
+                        Text(reviewDate(currentCard)?.let { "موعد المراجعة • $it" } ?: "لا موعد مسجّل بعد")
+                        Text("المحاولات ${fingerprint.attempts} • استرجاع مستقل ${fingerprint.recalled} • بمساعدة ${fingerprint.hinted}")
+                        Text("تعثّر الربط ${fingerprint.transitionsMissed} • مرات النسيان ${currentCard.lapses} • تكرارات متتالية ${currentCard.repetitions}")
+                        if (currentHistory.isNotEmpty()) {
+                            Text("التقييمات الذاتية، بدءًا بالأحدث")
+                            currentHistory.takeLast(5).asReversed().forEachIndexed { i, event ->
+                                Text("${i + 1} • ${attemptSummary(event)}")
+                            }
+                        }
                     }
                     if (advanced) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         StageButton("١ قراءة", stage == PracticeKind.READ, Modifier.weight(1f)) {
@@ -1238,7 +1255,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     OutlinedButton(onClick = { focusRange = !focusRange }, modifier = Modifier.fillMaxWidth()) {
                         Text(if (focusRange) "إظهار أدوات الجلسة" else "تدريب بلا مشتتات")
                     }
-                    RangePracticeScreen(corpus, range, store, focused = focused, record = { item, result, hints, exposed, bridge ->
+                    RangePracticeScreen(corpus, range, store, cards, partitions.getOrNull(), focused = focused, record = { item, result, hints, exposed, bridge ->
                         today = LocalDate.now().toEpochDay()
                         val bounded = RecallLadder.boundedGrade(result, hints, exposed)
                         val beforeCard = cards[item.id] ?: ReviewCard(item.id)

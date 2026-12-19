@@ -15,7 +15,8 @@ import com.nexvary.hifzai.learning.*
 
 @Composable
 internal fun RangePracticeScreen(
-    corpus: QuranCorpus, verses: List<VerifiedVerse>, store: ProgressStore, focused: Boolean = false,
+    corpus: QuranCorpus, verses: List<VerifiedVerse>, store: ProgressStore,
+    cards: Map<Int, ReviewCard>, partitions: QuranPartitions?, focused: Boolean = false,
     record: (VerifiedVerse, RecallGrade, Int, Boolean, Boolean) -> Unit, finish: () -> Unit
 ) {
     if (verses.isEmpty()) { Text("تعذر تحميل نطاق الحفظ"); return }
@@ -51,12 +52,14 @@ internal fun RangePracticeScreen(
         " • " + (index+1) + " من " + verses.size + " في النطاق")
     if (!focused) Text("تعبر الجلسة السور عند الحاجة وتتوقف عند نهاية الجزء أو الصفحة؛ النص الأصلي لا يتغير.")
     var sample by remember(verses) { mutableStateOf(emptyList<Int>()) }
+    var recovery by remember(verses) { mutableStateOf(false) }
     if (sample.isNotEmpty()) {
         var at by remember { mutableIntStateOf(0) }
         var cue by remember(at) { mutableStateOf(false) }
         var shown by remember(at) { mutableStateOf(false) }
         val prompt = verses[sample[at]]
-        Text("اختبار بلا درجات • ${at + 1} من ${sample.size}")
+        Text(if (recovery) "استدراك بلا درجات • ${at + 1} من ${sample.size}"
+            else "اختبار بلا درجات • ${at + 1} من ${sample.size}")
         Text("استرجع من سورة ${corpus.info(prompt.chapter).arabicName} الآية ${prompt.verse}")
         if (shown) CanonicalQuranText(corpus, prompt)
         else {
@@ -70,6 +73,9 @@ internal fun RangePracticeScreen(
                 if (prompt.id == verse.id) exposed = true
                 shown = true
             }) { Text("أنهيت المحاولة • اعرض الآية للمراجعة") }
+        }
+        if (shown) OutlinedButton(onClick = { shown = false; cue = false }) {
+            Text("أعد تسميع هذا الموضع")
         }
         if (at < sample.lastIndex) Button(onClick = { at++ }) { Text("الموضع التالي") }
         OutlinedButton(onClick = { sample = emptyList() }) { Text("العودة إلى جلسة النطاق") }
@@ -123,7 +129,30 @@ internal fun RangePracticeScreen(
     }
     OutlinedButton(onClick = { next() }, modifier = Modifier.fillMaxWidth()) { Text("تجاوز دون تسجيل تقييم") }
     if (verses.size > 1) OutlinedButton(onClick = {
+        recovery = false
         sample = drillPositions(verses.size)
     }, modifier = Modifier.fillMaxWidth()) { Text("اختبار عشوائي بلا درجات • حتى خمسة مواضع") }
+    if (!focused) {
+        val missed = recoveryPositions(verses, cards)
+        if (missed.isNotEmpty()) OutlinedButton(onClick = {
+            recovery = true
+            sample = missed
+        }, modifier = Modifier.fillMaxWidth()) { Text("استدراك الآيات المتعثرة • ${missed.size}") }
+        val across = pageContinuation(verse,
+            partitions?.ofKind(PartitionKind.PAGE)?.any { it.lastId == verse.id } == true,
+            corpus.find(verse.chapter, verse.verse + 1))
+        if (across != null) {
+            var challenge by remember(verse.id) { mutableIntStateOf(0) }
+            if (challenge > 0) Text("استرجع أول آية من الصفحة التالية دون تسجيل تقييم")
+            if (challenge == 2) CanonicalQuranText(corpus, across)
+            OutlinedButton(onClick = { challenge = (challenge + 1) % 3 }) {
+                Text(when (challenge) {
+                    0 -> "تدريب وصل الصفحتين"
+                    1 -> "أنهيت الوصل • راجع الآية التالية"
+                    else -> "أغلق تدريب الوصل"
+                })
+            }
+        }
+    }
     if (!focused) Text("التلميح والكشف يظلان مساعدة للمحاولة. التسجيل الصوتي الذاتي متاح في جلسة الآية؛ جلسة النطاق لا تطلب الميكروفون.")
 }

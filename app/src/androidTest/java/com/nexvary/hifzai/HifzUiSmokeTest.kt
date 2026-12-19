@@ -395,6 +395,42 @@ class HifzUiSmokeTest {
         check(ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext).schedule == saved)
     }
 
+    @Test fun pageBoundaryPracticeKeepsOriginalEndAndProgress() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        click("الحفظ بالأجزاء والصفحات")
+        rule.onNodeWithText("رقم الصفحة").performTextInput("2")
+        click("ابدأ حفظ هذا النطاق")
+        repeat(4) { click("تجاوز دون تسجيل تقييم") }
+        val saved = store.session()
+        org.junit.Assert.assertEquals(2005, saved!!.rangeEnd)
+        click("تدريب وصل الصفحتين")
+        rule.onNodeWithText("أغلق تدريب الوصل").assertDoesNotExist()
+        click("أنهيت الوصل • راجع الآية التالية")
+        click("أغلق تدريب الوصل")
+        org.junit.Assert.assertEquals(saved, store.session())
+        org.junit.Assert.assertTrue(store.history(2006).isEmpty())
+    }
+
+    @Test fun recoveryLoopPreservesRangePositionAndDoesNotGradeReplays() {
+        val store = ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext)
+        click("الحفظ بالأجزاء والصفحات")
+        rule.onNodeWithText("رقم الصفحة").performTextInput("1")
+        click("ابدأ حفظ هذا النطاق")
+        repeat(3) { click("تابع سُلّم حفظ النطاق") }
+        click("نسيت")
+        click("تجاوز دون تسجيل تقييم")
+        val before = store.session()
+        org.junit.Assert.assertEquals(2, before!!.ayah)
+        click("استدراك الآيات المتعثرة • 1")
+        click("أنهيت المحاولة • اعرض الآية للمراجعة")
+        click("أعد تسميع هذا الموضع")
+        rule.onNodeWithText("استرجع من سورة الفاتحة الآية 1").assertExists()
+        click("العودة إلى جلسة النطاق")
+        org.junit.Assert.assertEquals(before, store.session())
+        org.junit.Assert.assertEquals(1, store.history(1001).size)
+        org.junit.Assert.assertTrue(store.history(1002).isEmpty())
+    }
+
     @Test fun chapterRangeDrillAndAssistedReviewSurviveRecreation() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         click("الحفظ بالأجزاء والصفحات")

@@ -13,12 +13,13 @@ import android.os.SystemClock
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
 
-/** Captures at most 55s of PCM in RAM, transcribes locally, never persists or grades it. */
+/** Captures bounded windows of PCM in RAM, transcribes locally, never persists or grades it. */
 internal class LocalTranscription(context: Context, private val changed: (State) -> Unit) {
     sealed class State {
         data object Idle : State()
         data object Preparing : State()
         data object Recording : State()
+        data class Following(val update: LiveUpdate) : State()
         data class Processing(val part: Int = 1, val total: Int = 1) : State()
         data class Unable(val reason: String) : State()
         data class Draft(val text: String, val processingMillis: Long, val signal: SignalWindow?) : State()
@@ -35,7 +36,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
     private fun emit(id: Int, value: State) { main.post {
         if (!closed && generation.get()==id) changed(value)
     } }
-    @Synchronized fun start(longCapture: Boolean = false) {
+    @Synchronized fun start(longCapture: Boolean = false, follow: (() -> ChapterLocator)? = null) {
         if (closed) return
         // Cancel stops the previous capture. The serial worker releases its recorder
         // before starting a replacement, even when the user retries immediately.
@@ -56,6 +57,8 @@ internal class LocalTranscription(context: Context, private val changed: (State)
             var samples: FloatArray? = null
             var active: AudioRecord? = null
             try {
+                val locator = follow?.invoke()
+                if (generation.get() != id) return@execute
                 val minimum = AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
                 check(minimum > 0)
                 val input = AudioRecord.Builder().setAudioSource(MediaRecorder.AudioSource.MIC)
@@ -67,10 +70,46 @@ internal class LocalTranscription(context: Context, private val changed: (State)
                 recorder = input
                 if (generation.get()!=id) return@execute
                 if (stopCapture) { emit(id,State.Unable("التسجيل قصير جدًا للتفريغ")); return@execute }
-                val buffer = FloatArray(if (longCapture) LONG_CAPTURE else AudioInputGate.MAX_SAMPLES)
-                samples = buffer
                 input.startRecording()
                 check(input.recordingState == AudioRecord.RECORDSTATE_RECORDING)
+                if (locator != null) {
+                    emit(id, State.Following(LiveUpdate()))
+                    var second = false
+                    var reuseUntil = 0L
+                    val summary = followCapture(locator,
+                        read = { chunk, n -> input.read(chunk, 0, n, AudioRecord.READ_BLOCKING) },
+                        stopInput = { input.stop() },
+                        stopping = { stopCapture || generation.get() != id },
+                        cancelled = { generation.get() != id },
+                        decode = decode@{ pcm ->
+                            val job = synchronized(this) {
+                                if (generation.get() != id || closed) return@decode null
+                                if (second && SystemClock.elapsedRealtime() >= reuseUntil) {
+                                    request?.cancel()
+                                    request = null
+                                    second = false
+                                }
+                                request ?: WhisperRequest(app).also { request = it }
+                            }
+                            val started = SystemClock.elapsedRealtime()
+                            val bytes = job.run(pcm, pcm.size, more = !second)
+                            reuseUntil = started + WhisperWorkerService.LIMIT_MS - 5000
+                            val text = try { bytes?.toString(Charsets.UTF_8)?.trim() }
+                                finally { bytes?.fill(0) }
+                            second = !second && !text.isNullOrBlank() && text.length <= 2000
+                            if (!second) {
+                                job.cancel()
+                                synchronized(this) { if (request === job) request = null }
+                            }
+                            text?.takeIf { it.isNotEmpty() && it.length <= 2000 }
+                        },
+                        update = { emit(id, State.Following(it)) })
+                    emit(id, if (summary == null) State.Unable("انقطع تسجيل الميكروفون. توقفت المتابعة.")
+                        else State.Following(summary))
+                    return@execute
+                }
+                val buffer = FloatArray(if (longCapture) LONG_CAPTURE else AudioInputGate.MAX_SAMPLES)
+                samples = buffer
                 emit(id, State.Recording)
                 val count = readLocalPcm(buffer, shouldStop = { stopCapture || generation.get() != id }) { chunk, length ->
                     input.read(chunk, 0, length, AudioRecord.READ_BLOCKING)
@@ -140,5 +179,5 @@ internal class LocalTranscription(context: Context, private val changed: (State)
         runCatching { recorder?.stop() }
         request?.cancel()
     }
-    @Synchronized fun close() { cancel(); closed = true; worker.shutdownNow() }
+    @Synchronized fun close() { cancel(); closed = true; worker.shutdown() }
 }

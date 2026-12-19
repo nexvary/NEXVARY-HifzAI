@@ -187,6 +187,34 @@ class LocalDataAndAudioTest {
         } finally { store.clear() }
     }
 
+    @Test fun recallLedgerPersistsIndependentHintedAndFailedTransitionsByVerse() {
+        val store = ProgressStore(context)
+        store.clear()
+        try {
+            val day = java.time.LocalDate.of(2024, 2, 28).toEpochDay()
+            fun attempt(grade: RecallGrade, hints: Int, kind: PracticeKind) {
+                val fresh = ProgressStore(context)
+                val bounded = RecallLadder.boundedGrade(grade, hints, false)
+                fresh.recordAssessment(HifzScheduler.grade(fresh.card(1001), bounded, day),
+                    MemoryCoach.record(fresh.memory(1001), bounded, hints, kind == PracticeKind.BRIDGE),
+                    RecallObservation(day, bounded, hints, false, DifficultyTag.NONE, kind),
+                    firstAttempt = fresh.memory(1001).attempts == 0)
+            }
+            attempt(RecallGrade.GOOD, 0, PracticeKind.RECALL)
+            attempt(RecallGrade.EASY, 1, PracticeKind.RECALL)
+            assertEquals(2, ProgressStore(context).card(1001).repetitions)
+            attempt(RecallGrade.AGAIN, 0, PracticeKind.BRIDGE)
+            val recovered = ProgressStore(context)
+            assertEquals(MemoryFingerprint(1001, 3, 1, 1, 1), recovered.memory(1001))
+            assertEquals(MemoryFingerprint(1002), recovered.memory(1002))
+            assertEquals(0, recovered.card(1001).repetitions)
+            assertEquals(1, recovered.card(1001).lapses)
+            assertEquals("2024-02-28", reviewDate(recovered.card(1001)))
+            assertEquals(listOf("جيد • دون مساعدة", "صعب • تلميح", "ربط • نسيت • دون مساعدة"),
+                recovered.history(1001).map(::attemptSummary))
+        } finally { store.clear() }
+    }
+
     @Test fun progressSessionHistoryAndCorruptedPreferences() {
         val store = ProgressStore(context)
         store.clear()
