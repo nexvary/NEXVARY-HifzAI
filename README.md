@@ -1,10 +1,32 @@
+## 0.11.0-dev
+
+[نطاق التسميع واختبار الحفظ ونتائج القياس](docs/LOCAL_0110.md)
+
+## 0.10.0-dev
+
+[تسليم الإصدار المحلي](docs/LOCAL_0100.md) · [مصفوفة الأدلة](docs/PHASE_EVIDENCE.md) · [سجل الاختبارات](docs/TEST_RESULTS.md)
+
 > **قرار المشروع (14 أكتوبر 2026): إكمال التطبيق واختباره بالكامل قبل التقديم العلمي الوحيد إلى لجنة العلماء.** النسخة الحالية تطويرية وليست جاهزة للتقديم أو للنشر العام. راجع [خطة التنفيذ](docs/WORK_PLAN_SINGLE_REVIEW.md)، [مواصفات التصميم](docs/LUXURY_UI_UX_SPEC.md)، و[الترخيص المفتوح MIT](LICENSE). حقوق نص القرآن والتسجيلات مستقلة: [NOTICE](NOTICE.md).
 
 # حِفْظ | NEXVARY HifzAI
 
+المستودع عام لمشاركة كود التطوير؛ إتاحة المصدر لا تعني إصدار التطبيق أو اعتماده. يمنع مسار البناء رفع APK غير معتمد من المستودع العام، وتبقى بوابة الإصدار النهائي فعالة.
+
+## تطوير النطاق 061–150 — نوفمبر 2026
+
+أُضيفت خطة جلسة قابلة للتخصيص (حفظ/مراجعة)، وملخصات أسبوعية حسب المحاولات المحفوظة، وقارئ مفضل، ومهام مراجعة محلية للطلاب وتعديل المواعيد. حذف البيانات يعيد ضبط حالة التطبيق أيضًا. أُضيفت أدوات تقييم تفريغ محلية وضوابط انتهاء حقوق الصوت؛ لا صوتيات خارجية أو تقييم دقة حقيقي أو تصحيح تجويد معتمد.
+
+قائمة اليوم وزر بدء الجلسة يستخدمان الخطة نفسها: المراجعات المستحقة من المصحف كله، ثم الحفظ الجديد في السورة التي اخترتها. تحفظ الجلسة هذه السورة عند الانتقال بين المراجعات وإعادة فتح التطبيق، وتلتزم بالوضع والحد اليومي المقترح مع بقاء التدريب اليدوي متاحًا.
+
+يتضمن دفتر المعلم [جدولًا محليًا للمواعيد والمهام](docs/LOCAL_NOTEBOOK_AGENDA.md)، مع تصفية الأيام وحالة الاكتمال واختيار الطالب وصفحات من خمسة سجلات. اكتمال مهمة في الدفتر لا يغيّر تقدم حفظك الشخصي.
+
+[التغييرات والاختبارات والحدود](docs/LOCAL_DEVELOPMENT_061_150.md) · [حالة المراحل الـ90](docs/PHASES_061_150_STATUS.md) · [بروتوكول التقييم](docs/RECITATION_EVALUATION_PROTOCOL.md).
+
+هذه إضافات جزئية ضمن النطاق، وليست إعلان اكتمال 90 مرحلة. يلزم فحص CI المطابق لطلب السحب قبل اعتماد البناء الجديد؛ اعتماد اللجنة والنشر العام ما زالا محجوبين.
+
 **Adaptive Quran Memorization** — تطبيق أندرويد عربي لتدريب الحفظ بالاسترجاع والمراجعة المتباعدة، مع نموذج أولي لبصمة الذاكرة.
 
-> **الوضع الحالي (0.5.0-dev):** مصحف كامل مصدره Tanzil Uthmani 1.1 محليًا مع تحقق تقني من الملف، وقارئ 114 سورة وتمارين حفظ؛ لا يُعد نشرًا مُعتمدًا ولا شهادة بصحة العرض على كل الأجهزة. التلاوات والتسميع الصوتي وأكاديمية المعلمين لم تكتمل.
+> **الوضع الحالي (0.8.0-dev):** مصحف كامل مصدره Tanzil Uthmani 1.1 محليًا مع تحقق تقني من الملف، وقارئ 114 سورة وتمارين حفظ؛ لا يُعد نشرًا مُعتمدًا ولا شهادة بصحة العرض على كل الأجهزة. التلاوات والتسميع الصوتي وأكاديمية المعلمين لم تكتمل.
 
 ## الوظائف التي تم رفع كودها
 
@@ -33,7 +55,9 @@
 
 ## البناء والتحقق
 
-عند نجاح [Android CI](../../actions/workflows/android.yml)، اذهب إلى تشغيل البناء الناجح وحمّل الملف من قسم **Artifacts** باسم `NEXVARY-HifzAI-Android-0.5.0-dev-debug`. لا يُعد وجود Workflow وحده دليلًا على نجاح البناء.
+تحقق من [Android CI](../../actions/workflows/android.yml) المطابق لرأس فرعك. المستودع العام **لا يرفع APK غير معتمد**؛ نجاح المسار يتيح أدلة الاختبارات وLint والتغليف، ولا يعني وجود رابط تنزيل للتطبيق. النسخ الداخلية فقط وفق [سياسة النقل](docs/PRIVATE_INTERNAL_BUILD_TRANSPORT.md) وبوابات المشروع.
+
+آخر تدقيق: [PROJECT_AUDIT](docs/PROJECT_AUDIT.md) · [حالة التنفيذ](docs/IMPLEMENTATION_STATUS.md) · [الأعمال](docs/DEVELOPMENT_BACKLOG.md) · [المراحل 61–150](docs/PHASE_COMPLETION_REPORT.md) · [الاختبارات](docs/TEST_RESULTS.md) · [جاهزية الإصدار](docs/RELEASE_READINESS.md).
 
 **المفاتيح:** لا تضع API secrets في التطبيق أو GitHub؛ تستخدم Quran Foundation Content APIs خادمًا وسيطًا مع اعتماد الإنتاج. إصدار Pre-live لا يحتوي على المصحف الكامل. انظر [توثيق Quran Foundation](https://api-docs.quran.com/docs/quickstart/).
 
@@ -87,3 +111,10 @@ A local notebook is not a live academy; an ASR comparator is not an evaluated re
 
 ### Partition learning
 An unmodified official Tanzil metadata asset now supplies 30 juz and 604 page verse boundaries. Range sessions use original references, cross surahs, retain assistance, resume locally and stop at the selected boundary. They do not reproduce the printed page layout. Coverage/order/boundary tests are present. The metadata root specifies cc-by without a license version; this remains a final rights-clarification item. Device proof is configured for API 26 and 35 at normal and 1.5x system font; consult matching Actions outcomes before claiming that matrix passed.
+
+### دفعة الاستكمال — PR19 وPR20
+
+تنقل يتكيف مع الخط وعرض النافذة، وخيار وقت يومي بمعاينة وتطبيق صريح، وأداة مقارنة ASR زوجية محلية. أضيفت بنية خدمة تلاوات مع إشعار وأزرار وسائط، منفصلة عن التسجيل الخاص المؤقت؛ لا تزال واجهة المكتبة والتسجيلات المأذونة ناقصة. راجع [تفاصيل الدفعة](docs/CONTINUATION_2026-11-03.md)، [الخدمة وحدودها](docs/BACKGROUND_RECITATION.md)، [الفجوات المقارنة](docs/COMPETITOR_GAPS_2026-11-03.md)، ونتائج CI المطابقة في PR19/PR20. لا اعتماد نهائي أو إصدار عام من هذه الإضافات.
+
+## 0.7.0-dev
+See docs/LOCAL_070.md for current scope, partial evidence, device checks and unresolved fields. Prioritize build advisory triage, shared-device review, ARM profiling and accessible rendering. All release gates remain closed.
