@@ -1,6 +1,11 @@
 package com.nexvary.hifzai
 
 import android.Manifest
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import com.nexvary.hifzai.learning.draftRange
 import android.content.pm.PackageManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -36,6 +41,24 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
         onDispose { activity?.lifecycle?.removeObserver(observer); engine.close() }
     }
     Text("تفريغ صوتي محلي تجريبي", style=MaterialTheme.typography.headlineSmall)
+    var start by rememberSaveable { mutableStateOf("") }
+    var end by rememberSaveable { mutableStateOf("") }
+    val targets = remember(reference, start, end, corpus) {
+        if (reference != null) listOf(reference)
+        else if (start.isBlank() && end.isBlank()) emptyList()
+        else draftRange(start, end, corpus::find)
+    }
+    if (reference == null && (state == LocalTranscription.State.Idle || state is LocalTranscription.State.Unable)) {
+        Text("للمقارنة اختر حتى ثلاث آيات متتابعة من سورة واحدة. اترك الحقلين فارغين للتفريغ الحر.")
+        OutlinedTextField(start, { start = it.take(16) }, singleLine = true,
+            label = { Text("البداية، مثال ٢:١") })
+        OutlinedTextField(end, { end = it.take(16) }, singleLine = true,
+            label = { Text("النهاية، اختياري مثل ٢:٣") })
+        if (targets == null) Text("تحقق من السورة وترتيب الآيات وحدّ الثلاث آيات.")
+    }
+    if (reference == null && !targets.isNullOrEmpty()) {
+        Text("نطاق المقارنة • ${corpus.info(targets.first().chapter).arabicName} من ${targets.first().verse} إلى ${targets.last().verse}")
+    }
     if (reference != null) Text("الآية المتوقعة: ${corpus.info(reference.chapter).arabicName} • ${reference.verse}")
     Text("المعالجة على هاتفك بنموذج Whisper Tiny، دون خادم. تحدث حتى 30 ثانية، ثم أوقف التسجيل لعرض مسودة التفريغ.")
     Text("غير قادر على التأكد من صحة التسميع: لم تُقَس دقة هذا النموذج للقرآن بشكل مستقل. لا درجات آلية أو حكم تجويد أو تعديل للمصحف.", color=MaterialTheme.colorScheme.primary)
@@ -45,7 +68,7 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
             LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
         }
         LocalTranscription.State.Recording -> {
-            Text("الميكروفون يعمل الآن • الصوت في الذاكرة المؤقتة فقط")
+            Text("الميكروفون يعمل الآن • الصوت في الذاكرة المؤقتة فقط", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             Button(onClick={ engine.finishCapture(); state=LocalTranscription.State.Processing },modifier=Modifier.fillMaxWidth()) { Text("أوقف التسجيل وافرغ محليًا") }
         }
         LocalTranscription.State.Processing -> {
@@ -57,8 +80,18 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
             Text("مسودة آلية قد تخطئ أو تضيف كلامًا لم يُنطق • ليست نصًا قرآنيًا معتمدًا")
             Text(value.text, fontFamily=FontFamily.SansSerif)
             Text("زمن تجهيز النموذج والتفريغ على هذا الجهاز: ${value.processingMillis} مللي ثانية")
+            if (!targets.isNullOrEmpty()) key(value) {
+                DraftWordReview(targets.joinToString(" ", transform = corpus::ayahText), value.text, targets.size > 1)
+                if (targets.size > 1) targets.forEach { target ->
+                    OutlinedButton(onClick = {
+                        engine.cancel()
+                        state = LocalTranscription.State.Idle
+                        start = "${target.chapter}:${target.verse}"
+                        end = ""
+                    }) { Text("امحُ المسودة وتدرّب على الآية ${target.verse} وحدها") }
+                }
+            }
             if (reference != null) key(value) {
-                DraftWordReview(corpus.ayahText(reference), value.text)
                 AskTeacher(remember(context) { com.nexvary.hifzai.learning.ProgressStore(context) }, corpus, reference)
             }
         }
@@ -66,7 +99,7 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
         else -> Text("لا تسجيل ولا تفريغ محفوظ في هذه الصفحة.")
     }
     val busy = state == LocalTranscription.State.Preparing || state == LocalTranscription.State.Recording || state == LocalTranscription.State.Processing
-    if (!busy) Button(onClick={
+    if (!busy) Button(enabled = targets != null, onClick={
         state=LocalTranscription.State.Idle
         if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED) engine.start()
         else permission.launch(Manifest.permission.RECORD_AUDIO)
@@ -76,7 +109,7 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
 }
 
 @Composable
-internal fun DraftWordReview(reference: String, draft: String) {
+internal fun DraftWordReview(reference: String, draft: String, multiple: Boolean = false) {
     var show by remember { mutableStateOf(false) }
     OutlinedButton(onClick = { show = !show }, modifier = Modifier.fillMaxWidth()) {
         Text(if (show) "إخفاء مواضع المراجعة" else "عرض مواضع المراجعة المحتملة")
@@ -87,7 +120,7 @@ internal fun DraftWordReview(reference: String, draft: String) {
     }
 
     val comparison = remember(reference, draft) { LexicalAligner.inspectDraft(reference, draft) }
-    Text("مواضع غير مؤكدة: قد تعكس أخطاء التفريغ. الأرقام تبدأ من أول كلمة في الآية أو المسودة.")
+    Text("مواضع غير مؤكدة: قد تعكس أخطاء التفريغ. الأرقام تبدأ من أول كلمة في النطاق أو المسودة بعد التطبيع.")
     if (comparison == null) {
         Text("تعذرت محاذاة المسودة بالآية. أعد المحاولة.")
         return
@@ -97,8 +130,9 @@ internal fun DraftWordReview(reference: String, draft: String) {
     val substitutions = comparison.edits.filter { it.kind == WordEditKind.SUBSTITUTED }
     val additions = comparison.edits.filter { it.kind == WordEditKind.INSERTED }
         .mapNotNull { it.heardIndex }.filterNot { it in comparison.possibleRepetitions }
-    ReviewPositions("حذف محتمل · كلمات الآية", omissions.mapNotNull { it.referenceIndex })
-    ReviewPositions("استبدال محتمل · كلمات الآية", substitutions.mapNotNull { it.referenceIndex })
+    val source = if (multiple) "النطاق" else "الآية"
+    ReviewPositions("حذف محتمل · كلمات $source", omissions.mapNotNull { it.referenceIndex })
+    ReviewPositions("استبدال محتمل · كلمات $source", substitutions.mapNotNull { it.referenceIndex })
     ReviewPositions("تكرار محتمل · كلمات المسودة", comparison.possibleRepetitions)
     ReviewPositions("إضافة محتملة · كلمات المسودة", additions)
 }

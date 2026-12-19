@@ -19,10 +19,11 @@ class QuranSearchIndex(verses: List<VerifiedVerse>, textForIndex: (VerifiedVerse
     }
 
     companion object {
+        private val spaces = Regex("\\s+")
         private val marks = Regex("[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]")
         fun normalize(text: String): String = text.replace(marks, "")
             .replace('ٱ', 'ا').replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
-            .replace('ى', 'ي').replace(Regex("\\s+"), " ")
+            .replace('ى', 'ي').replace(spaces, " ")
 
         fun address(text: String): Pair<Int, Int>? {
             val western = buildString {

@@ -50,6 +50,22 @@ internal fun RangePracticeScreen(
     Text("سورة " + corpus.info(verse.chapter).arabicName + " • الآية " + verse.verse +
         " • " + (index+1) + " من " + verses.size + " في النطاق")
     if (!focused) Text("تعبر الجلسة السور عند الحاجة وتتوقف عند نهاية الجزء أو الصفحة؛ النص الأصلي لا يتغير.")
+    var sample by remember(verses) { mutableStateOf(emptyList<Int>()) }
+    if (sample.isNotEmpty()) {
+        var at by remember { mutableIntStateOf(0) }
+        var shown by remember(at) { mutableStateOf(false) }
+        val prompt = verses[sample[at]]
+        Text("اختبار بلا درجات • ${at + 1} من ${sample.size}")
+        Text("استرجع من سورة ${corpus.info(prompt.chapter).arabicName} الآية ${prompt.verse}")
+        if (shown) CanonicalQuranText(corpus, prompt)
+        else OutlinedButton(onClick = {
+            if (prompt.id == verse.id) exposed = true
+            shown = true
+        }) { Text("اعرض الآية للمراجعة") }
+        if (at < sample.lastIndex) Button(onClick = { at++ }) { Text("الموضع التالي") }
+        OutlinedButton(onClick = { sample = emptyList() }) { Text("العودة إلى جلسة النطاق") }
+        return
+    }
     if (stage == PracticeKind.BRIDGE) {
         val nextCue = BridgeTrainer.headOfNext(verses, index, textForExercise = corpus::ayahText)
         var reverse by rememberSaveable(verse.id) { mutableStateOf(false) }
@@ -97,5 +113,8 @@ internal fun RangePracticeScreen(
         Text("تابع سُلّم حفظ النطاق")
     }
     OutlinedButton(onClick = { next() }, modifier = Modifier.fillMaxWidth()) { Text("تجاوز دون تسجيل تقييم") }
+    if (verses.size > 1) OutlinedButton(onClick = {
+        sample = drillPositions(verses.size)
+    }, modifier = Modifier.fillMaxWidth()) { Text("اختبار عشوائي بلا درجات • حتى خمسة مواضع") }
     if (!focused) Text("التلميح والكشف يظلان مساعدة للمحاولة. التسجيل الصوتي الذاتي متاح في جلسة الآية؛ جلسة النطاق لا تطلب الميكروفون.")
 }

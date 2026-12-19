@@ -1206,7 +1206,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     BundledLicenseText("إشعارات وقت التشغيل الأصلي Android NDK", "licenses/Android-NDK-NOTICE.txt")
                 }
                 Screen.ABOUT -> {
-                    Section("حول NEXVARY HifzAI", "نسخة تطوير داخلية 0.10.0-dev • مفتوحة المصدر")
+                    Section("حول NEXVARY HifzAI", "نسخة تطوير داخلية 0.11.0-dev • مفتوحة المصدر")
                     Text("المصحف دون إنترنت، الحفظ التدريجي، المراجعات والتسميع الذاتي. لا اعتماد علمي أو إجازة قرآنية آلية.")
                     Text("لا يُرسل إلى اللجنة إلا ملف واحد بعد اجتياز جميع شروط القبول. هذه النسخة غير جاهزة لذلك الطلب.")
                     OutlinedButton(onClick = { openExternal("https://github.com/nexvary/NEXVARY-HifzAI") },
@@ -1383,7 +1383,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                             putExtra(Intent.EXTRA_TEXT, brief)
                         }, "مشاركة ملخص التطوير الداخلي"))
                     }
-                    Text("الإصدار التجريبي 0.10.0-dev — غير معتمد للنشر العام",
+                    Text("الإصدار التجريبي 0.11.0-dev — غير معتمد للنشر العام",
                         color = muted, fontSize = 12.sp)
                 }
             }

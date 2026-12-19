@@ -15,6 +15,8 @@ data class LexicalAlignment(
 
 /** Derived experimental word positions only; never changes, grades or renders Quran text. */
 object LexicalAligner {
+    private val punctuation = Regex("[\\p{P}\\p{S}]")
+
     fun align(reference: String, heard: String): LexicalAlignment {
         require(reference.length <= 20_000 && heard.length <= 20_000)
         val a = words(reference); val b = words(heard)
@@ -58,8 +60,9 @@ object LexicalAligner {
     }
 
     internal fun inspectDraft(reference: String, draft: String): LexicalAlignment? {
+        if (draft.length > 20_000) return null
         val result = try {
-            align(reference, draft.replace(Regex("[\\p{P}\\p{S}]"), " "))
+            align(reference, draft.replace(punctuation, " "))
         } catch (_: IllegalArgumentException) {
             return null
         }
@@ -70,5 +73,5 @@ object LexicalAligner {
     }
 
     private fun words(text: String) = QuranSearchIndex.normalize(text).trim()
-        .split(Regex("\\s+")).filter { it.isNotEmpty() }
+        .split(' ').filter { it.isNotEmpty() }
 }
