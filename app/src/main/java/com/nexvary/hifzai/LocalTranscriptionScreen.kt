@@ -79,6 +79,9 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
         is LocalTranscription.State.Draft -> {
             Text("مسودة آلية قد تخطئ أو تضيف كلامًا لم يُنطق • ليست نصًا قرآنيًا معتمدًا")
             Text(value.text, fontFamily=FontFamily.SansSerif)
+            value.signal?.let { signal ->
+                Text("نشاط صوتي تقريبي من ${signal.startMs} إلى ${signal.endMs} مللي ثانية. فترات هدوء داخلية لثانيتين فأكثر: ${signal.quietGaps}. قد يشمل ضوضاء ولا يقيّم القراءة.")
+            }
             Text("زمن تجهيز النموذج والتفريغ على هذا الجهاز: ${value.processingMillis} مللي ثانية")
             if (!targets.isNullOrEmpty()) key(value) {
                 DraftWordReview(targets.joinToString(" ", transform = corpus::ayahText), value.text, targets.size > 1)

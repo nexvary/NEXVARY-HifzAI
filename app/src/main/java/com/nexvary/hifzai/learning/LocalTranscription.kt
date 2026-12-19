@@ -21,7 +21,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
         data object Recording : State()
         data object Processing : State()
         data class Unable(val reason: String) : State()
-        data class Draft(val text: String, val processingMillis: Long) : State()
+        data class Draft(val text: String, val processingMillis: Long, val signal: SignalWindow?) : State()
     }
     private val app = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
@@ -82,6 +82,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
                     return@execute
                 }
                 if (!AudioInputGate.usable(buffer, count)) { emit(id,State.Unable("غير قادر على التأكد: التسجيل قصير أو منخفض الصوت")); return@execute }
+                val signal = signalWindow(buffer, count)
                 val processingStarted = SystemClock.elapsedRealtime()
                 emit(id,State.Processing)
                 val job = synchronized(this) {
@@ -95,7 +96,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
                 val result = when {
                     elapsed >= WhisperWorkerService.LIMIT_MS -> State.Unable("انتهت مهلة التفريغ. جرّب تسجيلًا أقصر.")
                     draft.isNullOrBlank() || draft.length > 2000 -> State.Unable("غير قادر على التأكد من التفريغ")
-                    else -> State.Draft(draft, elapsed)
+                    else -> State.Draft(draft, elapsed, signal)
                 }
                 emit(id, result)
             } catch (_: Throwable) {
