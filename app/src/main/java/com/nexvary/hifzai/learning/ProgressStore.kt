@@ -2,6 +2,7 @@ package com.nexvary.hifzai.learning
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -12,7 +13,7 @@ class ProgressStore(context: Context) {
 
     var introduced: Boolean
         get() = runCatching { prefs.getBoolean("guide_seen_v1", false) }.getOrDefault(false)
-        set(value) { prefs.edit().putBoolean("guide_seen_v1", value).apply() }
+        set(value) { prefs.edit { putBoolean("guide_seen_v1", value) } }
 
     fun flags(corpus: QuranCorpus) = runCatching {
         prefs.getStringSet("review_flags_v1", emptySet()).orEmpty()
@@ -51,7 +52,7 @@ class ProgressStore(context: Context) {
         set(value) {
             val json = value?.let { JSONObject().put("unit", it.unit.name).put("first", it.firstId)
                 .put("last", it.lastId).put("start", it.starts).put("days", it.days).toString() }
-            prefs.edit().putString("study_schedule_v1", json).apply()
+            prefs.edit { putString("study_schedule_v1", json) }
         }
 
     fun card(id: Int): ReviewCard = ReviewCard(
@@ -76,9 +77,9 @@ class ProgressStore(context: Context) {
     )
 
     fun save(card: ReviewCard, memory: MemoryFingerprint) {
-        val editor = prefs.edit()
-        writeCard(editor, card, memory)
-        editor.apply()
+        prefs.edit {
+            writeCard(this, card, memory)
+        }
     }
 
     private fun writeCard(editor: SharedPreferences.Editor, card: ReviewCard, memory: MemoryFingerprint) {
@@ -105,30 +106,30 @@ class ProgressStore(context: Context) {
 
     var appearance: AppAppearance
         get() = AppAppearance.fromStored(runCatching { prefs.getString("appearance", null) }.getOrNull())
-        set(value) { prefs.edit().putString("appearance", value.name).apply() }
+        set(value) { prefs.edit { putString("appearance", value.name) } }
 
     var fontSize: Int
         get() = intValue("font_size", 30).coerceIn(24, 44)
-        set(value) { prefs.edit().putInt("font_size", value.coerceIn(24, 44)).apply() }
+        set(value) { prefs.edit { putInt("font_size", value.coerceIn(24, 44)) } }
     var advanced: Boolean
         get() = runCatching { prefs.getBoolean("advanced", false) }.getOrDefault(false)
-        set(value) { prefs.edit().putBoolean("advanced", value).apply() }
+        set(value) { prefs.edit { putBoolean("advanced", value) } }
 
     var learningGoal: LearningGoal
         get() = runCatching {
             LearningGoal(intValue("goal_new", 2).coerceIn(0, 20), intValue("goal_reviews", 15).coerceIn(1, 100),
                 StudyMode.valueOf(prefs.getString("goal_mode", StudyMode.BALANCED.name)!!))
         }.getOrDefault(LearningGoal())
-        set(value) { prefs.edit().putInt("goal_new", value.newVerses).putInt("goal_reviews", value.reviews)
-            .putString("goal_mode", value.mode.name).apply() }
+        set(value) { prefs.edit { putInt("goal_new", value.newVerses).putInt("goal_reviews", value.reviews)
+            .putString("goal_mode", value.mode.name) } }
 
     var dailyStudyMinutes: Int?
         get() = intValue("daily_study_minutes", 0).takeIf { it in StudyTimeBudget.choices }
         set(value) {
             require(value == null || value in StudyTimeBudget.choices)
-            prefs.edit().apply {
+            prefs.edit {
                 if (value == null) remove("daily_study_minutes") else putInt("daily_study_minutes", value)
-            }.apply()
+            }
         }
 
     var favoriteReciter: String?
@@ -136,7 +137,7 @@ class ProgressStore(context: Context) {
             ?.takeIf { slug -> ReciterCatalog.all.any { it.slug == slug } }
         set(value) {
             require(value == null || ReciterCatalog.all.any { it.slug == value })
-            prefs.edit().putString("favorite_reciter", value).apply()
+            prefs.edit { putString("favorite_reciter", value) }
         }
 
     var returnInterval: Int
@@ -144,7 +145,7 @@ class ProgressStore(context: Context) {
             .takeIf { it in GentleReturnPolicy.choices } ?: 7
         set(days) {
             require(gentleReturnEnabled && days in GentleReturnPolicy.choices)
-            prefs.edit().putInt("return_interval_v1", days).apply()
+            prefs.edit { putInt("return_interval_v1", days) }
         }
 
     val gentleReturnEnabled: Boolean
@@ -156,19 +157,20 @@ class ProgressStore(context: Context) {
 
     fun setGentleReturn(enabled: Boolean, today: Long = LocalDate.now().toEpochDay()) {
         require(today >= 0)
-        val editor = prefs.edit().putBoolean("gentle_return_enabled", enabled)
-        if (enabled) editor.putLong("gentle_return_anchor", today)
-        else editor.remove("gentle_return_anchor").remove("return_interval_v1")
-        editor.apply()
+        prefs.edit {
+            putBoolean("gentle_return_enabled", enabled)
+            if (enabled) putLong("gentle_return_anchor", today)
+            else remove("gentle_return_anchor").remove("return_interval_v1")
+        }
     }
     fun postponeGentleReturn(today: Long = LocalDate.now().toEpochDay()) {
         require(today >= 0)
-        if (gentleReturnEnabled) prefs.edit().putLong("gentle_return_anchor", today).apply()
+        if (gentleReturnEnabled) prefs.edit { putLong("gentle_return_anchor", today) }
     }
 
     fun bookmark(chapter: Int, ayah: Int) {
         require(chapter in 1..114 && ayah in 1..286)
-        prefs.edit().putInt("bookmark_chapter", chapter).putInt("bookmark_ayah", ayah).apply()
+        prefs.edit { putInt("bookmark_chapter", chapter).putInt("bookmark_ayah", ayah) }
     }
     fun bookmark(): Pair<Int, Int>? {
         val c = intValue("bookmark_chapter", 0)
@@ -208,7 +210,7 @@ class ProgressStore(context: Context) {
     private fun writeSavedPlaces(places: List<VerifiedVerse>) {
         val array = JSONArray()
         places.forEach { array.put(JSONObject().put("chapter", it.chapter).put("ayah", it.verse)) }
-        prefs.edit().putString("saved_places_v1", array.toString()).apply()
+        prefs.edit { putString("saved_places_v1", array.toString()) }
     }
 
     fun saveSession(session: PracticeSession) {
@@ -218,7 +220,7 @@ class ProgressStore(context: Context) {
             .put("rangeStart", session.rangeStart).put("rangeEnd", session.rangeEnd)
             .put("followsDailyPlan", session.followsDailyPlan)
             .put("planChapter", session.planChapter)
-        prefs.edit().putString("session", json.toString()).apply()
+        prefs.edit { putString("session", json.toString()) }
     }
     fun session(): PracticeSession? = runCatching {
         val j = JSONObject(prefs.getString("session", null) ?: return null)
@@ -231,7 +233,7 @@ class ProgressStore(context: Context) {
             j.optInt("rangeStart", 0), j.optInt("rangeEnd", 0), followsPlan,
             planChapter)
     }.getOrNull()
-    fun clearSession() = prefs.edit().remove("session").apply()
+    fun clearSession() = prefs.edit { remove("session") }
 
     /** Only the current stored day is retained. Legacy histories do not invent first-study dates. */
     fun workload(today: Long): DailyWork = runCatching {
@@ -291,18 +293,18 @@ class ProgressStore(context: Context) {
         }
     }.getOrDefault(emptyList())
     fun observe(id: Int, observation: RecallObservation, firstAttempt: Boolean? = null) {
-        val editor = prefs.edit()
-        writeObservation(editor, id, observation, firstAttempt)
-        editor.apply()
+        prefs.edit {
+            writeObservation(this, id, observation, firstAttempt)
+        }
     }
 
     /** One preferences transaction for progress, retained history, day counts and consented anchor. */
     fun recordAssessment(card: ReviewCard, memory: MemoryFingerprint, observation: RecallObservation,
         firstAttempt: Boolean) {
-        val editor = prefs.edit()
-        writeCard(editor, card, memory)
-        writeObservation(editor, card.verseId, observation, firstAttempt)
-        editor.apply()
+        prefs.edit {
+            writeCard(this, card, memory)
+            writeObservation(this, card.verseId, observation, firstAttempt)
+        }
     }
 
     private fun writeObservation(editor: SharedPreferences.Editor, id: Int,

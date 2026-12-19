@@ -13,13 +13,13 @@ import android.os.SystemClock
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicInteger
 
-/** Captures at most 30s of PCM in RAM, transcribes locally, never persists or grades it. */
+/** Captures at most 55s of PCM in RAM, transcribes locally, never persists or grades it. */
 internal class LocalTranscription(context: Context, private val changed: (State) -> Unit) {
     sealed class State {
         data object Idle : State()
         data object Preparing : State()
         data object Recording : State()
-        data object Processing : State()
+        data class Processing(val part: Int = 1, val total: Int = 1) : State()
         data class Unable(val reason: String) : State()
         data class Draft(val text: String, val processingMillis: Long, val signal: SignalWindow?) : State()
     }
@@ -35,7 +35,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
     private fun emit(id: Int, value: State) { main.post {
         if (!closed && generation.get()==id) changed(value)
     } }
-    @Synchronized fun start() {
+    @Synchronized fun start(longCapture: Boolean = false) {
         if (closed) return
         // Cancel stops the previous capture. The serial worker releases its recorder
         // before starting a replacement, even when the user retries immediately.
@@ -67,7 +67,7 @@ internal class LocalTranscription(context: Context, private val changed: (State)
                 recorder = input
                 if (generation.get()!=id) return@execute
                 if (stopCapture) { emit(id,State.Unable("التسجيل قصير جدًا للتفريغ")); return@execute }
-                val buffer = FloatArray(AudioInputGate.MAX_SAMPLES)
+                val buffer = FloatArray(if (longCapture) LONG_CAPTURE else AudioInputGate.MAX_SAMPLES)
                 samples = buffer
                 input.startRecording()
                 check(input.recordingState == AudioRecord.RECORDSTATE_RECORDING)
@@ -77,32 +77,59 @@ internal class LocalTranscription(context: Context, private val changed: (State)
                 }
                 runCatching { input.stop() }; input.release(); active = null; recorder = null
                 if (generation.get()!=id) return@execute
-                if (count == null) {
-                    emit(id, State.Unable("انقطع تسجيل الميكروفون. أعد المحاولة."))
+                val signal = count?.let { signalWindow(buffer, it) }
+                val reason = when (captureEnd(count, buffer.size, stopCapture, signal)) {
+                    CaptureEnd.LIMIT -> "بلغ التسجيل الحد الزمني وقد تكون التلاوة مبتورة. لن تُعرض فروق. جرّب مقطعًا أقصر."
+                    CaptureEnd.INTERRUPTED -> "انقطع تسجيل الميكروفون. أعد المحاولة."
+                    CaptureEnd.SHORT -> "التسجيل غير مكتمل. سجّل نصف ثانية على الأقل."
+                    CaptureEnd.QUIET -> "لم يظهر نشاط صوتي كافٍ. تحقق من الميكروفون."
+                    CaptureEnd.USER -> null
+                }
+                if (reason != null) { emit(id, State.Unable(reason)); return@execute }
+                val ends = captureEnds(buffer, checkNotNull(count))
+                if (ends == null) {
+                    emit(id, State.Unable("تعذّر فصل التسجيل بأمان. جرّب وقفة أوضح قرب المنتصف في مكان هادئ."))
                     return@execute
                 }
-                if (!AudioInputGate.usable(buffer, count)) { emit(id,State.Unable("غير قادر على التأكد: التسجيل قصير أو منخفض الصوت")); return@execute }
-                val signal = signalWindow(buffer, count)
                 val processingStarted = SystemClock.elapsedRealtime()
-                emit(id,State.Processing)
+                var from = 0
+                val parts = mutableListOf<String>()
                 val job = synchronized(this) {
                     if (generation.get() != id || closed) return@execute
                     WhisperRequest(app).also { request = it }
                 }
-                val bytes = try { job.run(buffer, count) }
-                    finally { synchronized(this) { if (request === job) request = null } }
-                val elapsed = SystemClock.elapsedRealtime() - processingStarted
-                val draft = try { bytes?.toString(Charsets.UTF_8)?.trim() } finally { bytes?.fill(0) }
-                val result = when {
-                    elapsed >= WhisperWorkerService.LIMIT_MS -> State.Unable("انتهت مهلة التفريغ. جرّب تسجيلًا أقصر.")
-                    draft.isNullOrBlank() || draft.length > 2000 -> State.Unable("غير قادر على التأكد من التفريغ")
-                    else -> State.Draft(draft, elapsed, signal)
+                for ((index, end) in ends.withIndex()) {
+                    emit(id, State.Processing(index + 1, ends.size))
+                    val started = SystemClock.elapsedRealtime()
+                    val bytes = try { job.run(buffer, end - from, offset = from, more = index < ends.lastIndex) }
+                        finally {
+                            buffer.fill(0f, from, end)
+                        }
+                    val draft = try { bytes?.toString(Charsets.UTF_8)?.trim() } finally { bytes?.fill(0) }
+                    if (generation.get() != id) return@execute
+                    if (SystemClock.elapsedRealtime() - started >= WhisperWorkerService.LIMIT_MS) {
+                        emit(id, State.Unable("انتهت مهلة التفريغ. جرّب تسجيلًا أقصر.")); return@execute
+                    }
+                    if (draft == null) {
+                        emit(id, State.Unable("تعذّر تشغيل التعرّف للمقطع ${index + 1}. جرّب تسجيلًا أقصر."))
+                        return@execute
+                    }
+                    if (draft.isBlank() || draft.length > 2000) {
+                        emit(id, State.Unable("لم ينجح التفريغ بثقة كافية للمقطع ${index + 1}. لن نقارن تسجيلًا ناقصًا."))
+                        return@execute
+                    }
+                    parts.add(draft)
+                    from = end
                 }
-                emit(id, result)
+                emit(id, State.Draft(parts.joinToString(" "), SystemClock.elapsedRealtime() - processingStarted, signal))
             } catch (_: Throwable) {
                 // Native loading/resource failures are not a successful assessment.
                 emit(id,State.Unable("غير قادر على التأكد؛ تعذر تشغيل التفريغ المحلي على هذا الجهاز"))
             } finally {
+                synchronized(this) {
+                    request?.cancel()
+                    request = null
+                }
                 runCatching { active?.stop() }; active?.release(); recorder = null; samples?.fill(0f)
             }
         }

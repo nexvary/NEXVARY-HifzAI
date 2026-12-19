@@ -69,7 +69,23 @@ object LexicalAligner {
         // Conservative display heuristic only, never a calibrated confidence score.
         val matches = result.edits.count { it.kind == WordEditKind.MATCH }
         val longer = maxOf(result.referenceWords, result.referenceWords + result.insertions - result.omissions)
-        return result.takeIf { matches > 0 && matches * 2 >= longer }
+        if (matches == 0 || matches * 2 < longer) return null
+        // A prefix or suffix is not evidence of a learner omission. Require both anchors.
+        val anchored = result.edits.filter { it.referenceIndex != null }
+        if (anchored.first().kind != WordEditKind.MATCH || anchored.last().kind != WordEditKind.MATCH) return null
+        // A repeated closing phrase can align a clipped prefix to the wrong occurrence.
+        if (result.omissions > 0) {
+            val ref = words(reference)
+            val heard = words(draft.replace(punctuation, " "))
+            if (heard.size < ref.size && ref.take(heard.size) == heard) return null
+            val tail = ref.takeLast(2)
+            if (ref.dropLast(1).windowed(tail.size).contains(tail)) return null
+            for (edit in anchored) if (edit.kind == WordEditKind.OMITTED) {
+                val at = checkNotNull(edit.referenceIndex)
+                if (ref[at] == ref.getOrNull(at - 1) || ref[at] == ref.getOrNull(at + 1)) return null
+            }
+        }
+        return result
     }
 
     private fun words(text: String) = QuranSearchIndex.normalize(text).trim()

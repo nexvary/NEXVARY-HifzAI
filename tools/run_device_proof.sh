@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p ui-proof
+stage=setup
 failure_diagnostics() {
   local result=$?
   if [ "$result" -ne 0 ]; then
+    printf 'stage=%s exit=%s\n' "$stage" "$result" > ui-proof/setup-failure.txt
+    adb shell df /data >> ui-proof/setup-failure.txt 2>&1 || true
     adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp|mTopFocusedDisplayId' || true
     adb logcat -d -v threadtime > ui-proof/logcat-failure.txt || true
     tail -n 180 ui-proof/logcat-failure.txt || true
@@ -29,6 +32,7 @@ fi
 # Run instrumentation explicitly so AGP cannot uninstall the app before PNG extraction.
 # Maven Central occasionally returns 429 on first-run cache misses; retry up to 3
 # times so subsequent attempts only re-download failed artifacts from local cache.
+stage=assemble
 for _gradle_attempt in 1 2 3; do
   if gradle :app:assembleDebug :app:assembleDebugAndroidTest \
        -PhifzTestAbi=x86_64 --no-daemon --stacktrace; then
@@ -40,10 +44,14 @@ for _gradle_attempt in 1 2 3; do
     exit 1
   fi
 done
+stage=native-verification
 python3 tools/verify_native_asr_apk.py app/build/outputs/apk/debug/app-debug.apk --abi x86_64
 cp build/native-asr/packaging.json ui-proof/native-packaging.json
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+stage=install-reader
+adb install -r app/build/outputs/apk/debug/app-debug.apk 2>&1 | tee ui-proof/install-reader.txt
+stage=install-tests
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk 2>&1 | tee ui-proof/install-tests.txt
+stage=instrumentation
 adb shell am force-stop com.nexvary.hifzai
 adb shell settings put system font_scale 1.0
 

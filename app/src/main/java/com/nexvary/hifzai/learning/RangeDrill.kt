@@ -21,3 +21,11 @@ internal fun draftRange(start: String, end: String, find: (Int, Int) -> Verified
     if (last.first != first.first || last.second - first.second !in 0..2) return null
     return (first.second..last.second).map { find(first.first, it) ?: return null }
 }
+
+/** Only an exact opening slice. Never disclose a complete one-word answer. */
+internal fun completionCue(text: String): String? {
+    val source = text.trim()
+    val boundary = source.indexOfFirst { it.isWhitespace() }
+    if (boundary <= 0 || QuranSearchIndex.normalize(source.substring(boundary)).isBlank()) return null
+    return source.substring(0, boundary)
+}

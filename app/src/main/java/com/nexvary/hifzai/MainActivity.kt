@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import android.os.Bundle
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -350,7 +350,7 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
     destination?.let { url ->
         SourceConfirmation(url, { destination = null }) {
             destination = null
-            try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            try { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
             catch (_: SecurityException) { message = "تعذّر فتح الرابط على هذا الجهاز" }
             catch (_: android.content.ActivityNotFoundException) {
                 message = "لا يوجد متصفح لفتح الرابط؛ ثبّت متصفحًا ثم أعد المحاولة"
@@ -1117,7 +1117,10 @@ private fun VerifiedAppContent(corpus: QuranCorpus, appearance: AppAppearance, e
                     }
                     OutlinedTextField(value = searchQuery, onValueChange = { searchQuery = it.take(100) },
                         label = { Text("ابحث بكلمتين أو جزء من آية") }, modifier = Modifier.fillMaxWidth())
-                    val found = remember(searchQuery, corpus) { corpus.searchIndex.allMatches(searchQuery) }
+                    val found = remember(searchQuery, corpus) {
+                        if (QuranSearchIndex.normalize(searchQuery).trim().length < 2) emptyList()
+                        else corpus.searchIndex.allMatches(searchQuery)
+                    }
                     var page by rememberSaveable(searchQuery) { mutableIntStateOf(0) }
                     val lastPage = found.lastIndex.coerceAtLeast(0) / 8
                     val currentPage = page.coerceIn(0, lastPage)

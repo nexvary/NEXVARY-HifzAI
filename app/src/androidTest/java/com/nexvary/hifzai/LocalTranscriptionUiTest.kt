@@ -57,6 +57,19 @@ class LocalTranscriptionUiTest {
         assertEquals(before, progress.all)
     }
 
+    @Test fun longerCaptureRequiresExplicitSelectionAndDoesNotSurviveLeaving() {
+        rule.onNodeWithText("الإعدادات").performClick()
+        click("تفريغ صوتي محلي تجريبي")
+        val longer = "تسجيل أطول • حتى ٥٥ ثانية"
+        click(longer)
+        assertTrue(has("العودة إلى ٣٠ ثانية"))
+        assertTrue(has("لا تسجيل ولا تفريغ محفوظ في هذه الصفحة."))
+        rule.activityRule.scenario.recreate()
+        rule.awaitHifzReady()
+        rule.onNodeWithText(longer).assertExists()
+        assertFalse(has("العودة إلى ٣٠ ثانية"))
+    }
+
     @Test fun cancelledCaptureCanBeRestartedImmediately() {
         rule.onNodeWithText("الإعدادات").performClick()
         click("تفريغ صوتي محلي تجريبي")

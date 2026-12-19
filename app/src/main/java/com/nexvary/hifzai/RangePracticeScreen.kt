@@ -53,15 +53,24 @@ internal fun RangePracticeScreen(
     var sample by remember(verses) { mutableStateOf(emptyList<Int>()) }
     if (sample.isNotEmpty()) {
         var at by remember { mutableIntStateOf(0) }
+        var cue by remember(at) { mutableStateOf(false) }
         var shown by remember(at) { mutableStateOf(false) }
         val prompt = verses[sample[at]]
         Text("اختبار بلا درجات • ${at + 1} من ${sample.size}")
         Text("استرجع من سورة ${corpus.info(prompt.chapter).arabicName} الآية ${prompt.verse}")
         if (shown) CanonicalQuranText(corpus, prompt)
-        else OutlinedButton(onClick = {
-            if (prompt.id == verse.id) exposed = true
-            shown = true
-        }) { Text("اعرض الآية للمراجعة") }
+        else {
+            val opening = completionCue(corpus.ayahText(prompt))
+            if (cue && opening != null) Text(opening, fontFamily = quranTypeface, fontSize = 24.sp)
+            else if (opening != null) OutlinedButton(onClick = {
+                if (prompt.id == verse.id) exposed = true
+                cue = true
+            }) { Text("أكمل الآية من أول كلمة") }
+            OutlinedButton(onClick = {
+                if (prompt.id == verse.id) exposed = true
+                shown = true
+            }) { Text("أنهيت المحاولة • اعرض الآية للمراجعة") }
+        }
         if (at < sample.lastIndex) Button(onClick = { at++ }) { Text("الموضع التالي") }
         OutlinedButton(onClick = { sample = emptyList() }) { Text("العودة إلى جلسة النطاق") }
         return

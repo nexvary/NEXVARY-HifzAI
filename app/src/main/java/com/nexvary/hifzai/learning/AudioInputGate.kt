@@ -20,7 +20,7 @@ object AudioInputGate {
 internal data class SignalWindow(val startMs: Int, val endMs: Int, val quietGaps: Int)
 
 internal fun signalWindow(samples: FloatArray, count: Int): SignalWindow? {
-    require(count in 0..minOf(samples.size, AudioInputGate.MAX_SAMPLES))
+    require(count in 0..minOf(samples.size, LONG_CAPTURE))
     val frame = AudioInputGate.SAMPLE_RATE / 50
     var first = -1
     var last = -1

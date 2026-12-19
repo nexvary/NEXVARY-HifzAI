@@ -15,6 +15,9 @@ internal class WhisperWorkerService : Service() {
     private val stop = Runnable { terminateWorker() }
     private var samples: FloatArray? = null
     private var offset = 0
+    private var session = 0L
+    private var awaitingSecond = false
+    private var keepForSecond = false
     @Volatile private var owner = 0
 
     private fun terminateWorker() {
@@ -23,7 +26,7 @@ internal class WhisperWorkerService : Service() {
     }
 
     private val endpoint = object : Binder() {
-        override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
+        @Synchronized override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
             if (code !in BEGIN..RUN) return super.onTransact(code, data, reply, flags)
             check(getCallingUid() == Process.myUid() && getCallingPid() != Process.myPid())
             val out = requireNotNull(reply)
@@ -32,7 +35,12 @@ internal class WhisperWorkerService : Service() {
                     val count = data.readInt()
                     val timeout = data.readLong()
                     require(count in 8000..AudioInputGate.MAX_SAMPLES && timeout in 1..LIMIT_MS)
-                    check(busy.compareAndSet(false, true))
+                    keepForSecond = data.readInt() == 1
+                    if (awaitingSecond) {
+                        check(!keepForSecond && owner == getCallingPid() && busy.get())
+                        awaitingSecond = false
+                        main.removeCallbacks(stop)
+                    } else check(busy.compareAndSet(false, true))
                     owner = getCallingPid()
                     main.postDelayed(stop, timeout)
                     samples = FloatArray(count)
@@ -53,31 +61,37 @@ internal class WhisperWorkerService : Service() {
                         val before = SystemClock.elapsedRealtime()
                         val model = LocalWhisperModel.verifiedFile(applicationContext)
                         val verified = SystemClock.elapsedRealtime()
-                        val session = NativeWhisper.createSession()
+                        if (session == 0L) session = NativeWhisper.createSession()
                         check(session != 0L)
+                        val bytes = NativeWhisper.transcribe(session, model.absolutePath, pcm)
                         try {
-                            val bytes = NativeWhisper.transcribe(session, model.absolutePath, pcm)
-                            try {
-                                out.writeNoException()
-                                out.writeByteArray(bytes)
-                                out.writeLong(verified - before)
-                                out.writeLong(SystemClock.elapsedRealtime() - verified)
-                                // Process high-water mark, including model loading and JVM.
-                                // Missing procfs counters must never invalidate a transcription.
-                                val peak = runCatching {
-                                    java.io.File("/proc/self/status").useLines { lines ->
-                                        lines.firstOrNull { it.startsWith("VmHWM:") }
-                                            ?.substringAfter(':')?.trim()?.substringBefore(' ')?.toLongOrNull()
-                                    }
-                                }.getOrNull()
-                                out.writeLong(peak ?: -1L)
-                            } finally { bytes?.fill(0) }
-                        } finally { NativeWhisper.release(session) }
+                            out.writeNoException()
+                            out.writeByteArray(bytes)
+                            out.writeLong(verified - before)
+                            out.writeLong(SystemClock.elapsedRealtime() - verified)
+                            // Process high-water mark, including model loading and JVM.
+                            // Missing procfs counters must never invalidate a transcription.
+                            val peak = runCatching {
+                                java.io.File("/proc/self/status").useLines { lines ->
+                                    lines.firstOrNull { it.startsWith("VmHWM:") }
+                                        ?.substringAfter(':')?.trim()?.substringBefore(' ')?.toLongOrNull()
+                                }
+                            }.getOrNull()
+                            out.writeLong(peak ?: -1L)
+                            awaitingSecond = keepForSecond && bytes != null && bytes.isNotEmpty()
+                        } finally { bytes?.fill(0) }
                     } finally {
                         pcm.fill(0f)
                         samples = null
-                        main.removeCallbacks(stop)
-                        busy.set(false)
+                        // Keep the watchdog armed between parts. Unbind kills an unfinished session.
+                        if (!awaitingSecond) {
+                            if (session != 0L) {
+                                NativeWhisper.release(session)
+                                session = 0L
+                            }
+                            main.removeCallbacks(stop)
+                            busy.set(false)
+                        }
                     }
                     return true
                 }
@@ -105,7 +119,7 @@ internal class WhisperWorkerService : Service() {
     }
 }
 
-/** Single use. Called by a serial background worker. Binding and cancellation are bounded. */
+/** One capture, optionally two sequential parts. Called by a serial background worker. Binding and cancellation are bounded. */
 internal class WhisperRequest(private val app: Context) : ServiceConnection {
     data class Timing(val verificationMs: Long, val inferenceMs: Long, val processPeakKiB: Long)
     var timing: Timing? = null
@@ -148,25 +162,27 @@ internal class WhisperRequest(private val app: Context) : ServiceConnection {
         }
     }
 
-    fun run(samples: FloatArray, count: Int, timeout: Long = WhisperWorkerService.LIMIT_MS): ByteArray? {
-        require(count in 8000..minOf(samples.size, AudioInputGate.MAX_SAMPLES))
+    fun run(samples: FloatArray, count: Int, timeout: Long = WhisperWorkerService.LIMIT_MS, offset: Int = 0, more: Boolean = false): ByteArray? {
+        require(offset in 0..samples.size && count in 8000..minOf(samples.size - offset, AudioInputGate.MAX_SAMPLES))
         require(timeout in 1..WhisperWorkerService.LIMIT_MS)
         val start = SystemClock.elapsedRealtime()
         try {
             synchronized(this) {
-                check(!cancelled && !bound)
-                bound = app.bindService(Intent(app, WhisperWorkerService::class.java), this, Context.BIND_AUTO_CREATE)
-                check(bound)
+                check(!cancelled)
+                if (!bound) {
+                    bound = app.bindService(Intent(app, WhisperWorkerService::class.java), this, Context.BIND_AUTO_CREATE)
+                    check(bound)
+                }
             }
             if (!connected.await(minOf(timeout, 5000L), TimeUnit.MILLISECONDS)) return null
             val remaining = timeout - (SystemClock.elapsedRealtime() - start)
             if (remaining <= 0L) return null
-            send(WhisperWorkerService.BEGIN) { it.writeInt(count); it.writeLong(remaining) }
+            send(WhisperWorkerService.BEGIN) { it.writeInt(count); it.writeLong(remaining); it.writeInt(if (more) 1 else 0) }
             for (i in 0 until count step WhisperWorkerService.BLOCK) {
                 val n = minOf(WhisperWorkerService.BLOCK, count - i)
                 send(WhisperWorkerService.CHUNK) { parcel ->
                     parcel.writeInt(n)
-                    repeat(n) { parcel.writeFloat(samples[i + it]) }
+                    repeat(n) { parcel.writeFloat(samples[offset + i + it]) }
                 }
             }
             val result = send(WhisperWorkerService.RUN)
@@ -177,6 +193,6 @@ internal class WhisperRequest(private val app: Context) : ServiceConnection {
             return result
         } catch (_: Exception) {
             return null
-        } finally { cancel() }
+        } finally { if (!more) cancel() }
     }
 }

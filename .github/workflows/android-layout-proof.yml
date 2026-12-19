@@ -85,6 +85,8 @@ jobs:
             ui-proof/instrumentation-large-font.txt
             ui-proof/instrumentation-navigation-2x.txt
             ui-proof/hifz-navigation*.png
+            ui-proof/setup-failure.txt
+            ui-proof/install-*.txt
             ui-proof/logcat-failure.txt
             ui-proof/launcher-before-tests.txt
             ui-proof/hifz-export-picker-failure.*

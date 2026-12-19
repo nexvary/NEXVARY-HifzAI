@@ -395,6 +395,31 @@ class HifzUiSmokeTest {
         check(ProgressStore(InstrumentationRegistry.getInstrumentation().targetContext).schedule == saved)
     }
 
+    @Test fun chapterRangeDrillAndAssistedReviewSurviveRecreation() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        click("الحفظ بالأجزاء والصفحات")
+        rule.onNodeWithText("رقم الصفحة").performTextInput("1")
+        click("ابدأ حفظ هذا النطاق")
+        click("اختبار عشوائي بلا درجات • حتى خمسة مواضع")
+        click("أكمل الآية من أول كلمة")
+        click("أنهيت المحاولة • اعرض الآية للمراجعة")
+        click("العودة إلى جلسة النطاق")
+        val store = ProgressStore(context)
+        org.junit.Assert.assertTrue(store.history(1001).isEmpty())
+        repeat(3) { click("تابع سُلّم حفظ النطاق") }
+        click("تلميح للنطاق")
+        rule.activityRule.scenario.recreate()
+        rule.awaitHifzReady()
+        click("سهل")
+        val history = ProgressStore(context).history(1001).single()
+        org.junit.Assert.assertEquals(1, history.hints)
+        org.junit.Assert.assertEquals(RecallGrade.HARD, history.grade)
+        org.junit.Assert.assertEquals(history.epochDay + 1, store.card(1001).dueEpochDay)
+        repeat(6) { click("تجاوز دون تسجيل تقييم") }
+        rule.onNodeWithText("الخطة اليومية").assertExists()
+        org.junit.Assert.assertNull(ProgressStore(context).session())
+    }
+
     @Test
     fun navigateEveryPageAndCaptureRealScreens() {
         rule.waitForIdle()

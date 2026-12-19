@@ -29,8 +29,9 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
     val context = LocalContext.current
     var state by remember { mutableStateOf<LocalTranscription.State>(LocalTranscription.State.Idle) }
     val engine = remember(context) { LocalTranscription(context) { state = it } }
+    var longCapture by remember { mutableStateOf(false) }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) engine.start() else state = LocalTranscription.State.Unable("لم يُمنح إذن الميكروفون")
+        if (granted) engine.start(longCapture) else state = LocalTranscription.State.Unable("لم يُمنح إذن الميكروفون")
     }
     DisposableEffect(engine,context) {
         val activity = context as? ComponentActivity
@@ -60,7 +61,7 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
         Text("نطاق المقارنة • ${corpus.info(targets.first().chapter).arabicName} من ${targets.first().verse} إلى ${targets.last().verse}")
     }
     if (reference != null) Text("الآية المتوقعة: ${corpus.info(reference.chapter).arabicName} • ${reference.verse}")
-    Text("المعالجة على هاتفك بنموذج Whisper Tiny، دون خادم. تحدث حتى 30 ثانية، ثم أوقف التسجيل لعرض مسودة التفريغ.")
+    Text("المعالجة على هاتفك بنموذج Whisper Tiny، دون خادم. أوقف التسجيل بنفسك قبل حد ${if (longCapture) 55 else 30} ثانية. بلوغ الحد يلغي المقارنة.")
     Text("غير قادر على التأكد من صحة التسميع: لم تُقَس دقة هذا النموذج للقرآن بشكل مستقل. لا درجات آلية أو حكم تجويد أو تعديل للمصحف.", color=MaterialTheme.colorScheme.primary)
     when (val value = state) {
         LocalTranscription.State.Preparing -> {
@@ -69,11 +70,11 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
         }
         LocalTranscription.State.Recording -> {
             Text("الميكروفون يعمل الآن • الصوت في الذاكرة المؤقتة فقط", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-            Button(onClick={ engine.finishCapture(); state=LocalTranscription.State.Processing },modifier=Modifier.fillMaxWidth()) { Text("أوقف التسجيل وافرغ محليًا") }
+            Button(onClick={ engine.finishCapture(); state=LocalTranscription.State.Processing() },modifier=Modifier.fillMaxWidth()) { Text("أوقف التسجيل وافرغ محليًا") }
         }
-        LocalTranscription.State.Processing -> {
+        is LocalTranscription.State.Processing -> {
             Text("جارٍ تجهيز النموذج والتفريغ على الجهاز…")
-            Text("مهلة المعالجة دقيقة واحدة. يمكنك الإلغاء في أي وقت.")
+            Text("المقطع ${value.part} من ${value.total} • مهلة كل مقطع دقيقة واحدة. يمكنك الإلغاء في أي وقت.")
             LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
         }
         is LocalTranscription.State.Draft -> {
@@ -101,10 +102,16 @@ internal fun LocalTranscriptionScreen(corpus: QuranCorpus, reference: VerifiedVe
         is LocalTranscription.State.Unable -> Text(value.reason)
         else -> Text("لا تسجيل ولا تفريغ محفوظ في هذه الصفحة.")
     }
-    val busy = state == LocalTranscription.State.Preparing || state == LocalTranscription.State.Recording || state == LocalTranscription.State.Processing
+    val busy = state == LocalTranscription.State.Preparing || state == LocalTranscription.State.Recording || state is LocalTranscription.State.Processing
+    if (!busy) {
+        OutlinedButton(onClick = { longCapture = !longCapture }) {
+            Text(if (longCapture) "العودة إلى ٣٠ ثانية" else "تسجيل أطول • حتى ٥٥ ثانية")
+        }
+        if (longCapture) Text("للتسجيل فوق ٣٠ ثانية، اترك وقفة هادئة نصف ثانية قرب الثانية ٢٧ لفصل المقطعين.")
+    }
     if (!busy) Button(enabled = targets != null, onClick={
         state=LocalTranscription.State.Idle
-        if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED) engine.start()
+        if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED) engine.start(longCapture)
         else permission.launch(Manifest.permission.RECORD_AUDIO)
     },modifier=Modifier.fillMaxWidth()) { Text("ابدأ تسميعًا محليًا تجريبيًا") }
     OutlinedButton(onClick={ engine.cancel(); state=LocalTranscription.State.Idle },modifier=Modifier.fillMaxWidth()) { Text("إلغاء ومحو المسودة") }
@@ -125,7 +132,7 @@ internal fun DraftWordReview(reference: String, draft: String, multiple: Boolean
     val comparison = remember(reference, draft) { LexicalAligner.inspectDraft(reference, draft) }
     Text("مواضع غير مؤكدة: قد تعكس أخطاء التفريغ. الأرقام تبدأ من أول كلمة في النطاق أو المسودة بعد التطبيع.")
     if (comparison == null) {
-        Text("تعذرت محاذاة المسودة بالآية. أعد المحاولة.")
+        Text("قد تكون المسودة ناقصة أو غير واضحة. لن نعرض فروقًا. أعد المحاولة في مكان هادئ.")
         return
     }
     if (comparison.distance == 0) Text("لم تظهر فروق لفظية في المسودة.")

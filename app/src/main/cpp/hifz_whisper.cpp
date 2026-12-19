@@ -11,6 +11,9 @@
 #include "draft_gate.h"
 
 struct Session {
+    // Lifetime is one capture, never shared across users or retries.
+    std::unique_ptr<whisper_context, decltype(&whisper_free)> model{nullptr, whisper_free};
+    std::string path;
     std::atomic<bool> cancelled{false};
     std::atomic<int> status{0}; // Technical state only; never transcript/audio.
     std::chrono::steady_clock::time_point deadline;
@@ -66,8 +69,11 @@ Java_com_nexvary_hifzai_learning_NativeWhisper_transcribe(JNIEnv * env, jclass,
         s->status.store(2);
         whisper_log_set(quiet_log, nullptr);
         auto cp = whisper_context_default_params(); cp.use_gpu = false;
-        std::unique_ptr<whisper_context, decltype(&whisper_free)> ctx(
-            whisper_init_from_file_with_params(model_path.c_str(), cp), whisper_free);
+        auto &ctx = s->model;
+        if (!ctx) {
+            s->path = model_path;
+            ctx.reset(whisper_init_from_file_with_params(model_path.c_str(), cp));
+        } else if (s->path != model_path) return nullptr;
         if (!ctx) return nullptr;
         if (s->cancelled.load()) { s->status.store(4); return nullptr; }
         s->deadline = std::chrono::steady_clock::now()+std::chrono::seconds(60);
@@ -89,6 +95,8 @@ Java_com_nexvary_hifzai_learning_NativeWhisper_transcribe(JNIEnv * env, jclass,
         s->status.store(6);
         std::string draft;
         for (int i=0; i<whisper_full_n_segments(ctx.get()); i++) {
+            // A full token budget can truncate even a user-stopped recording.
+            if (whisper_full_n_tokens(ctx.get(), i) >= p.max_tokens) return env->NewByteArray(0);
             DraftGate gate;
             for (int j = 0; j < whisper_full_n_tokens(ctx.get(), i); ++j) {
                 const auto token = whisper_full_get_token_id(ctx.get(), i, j);
